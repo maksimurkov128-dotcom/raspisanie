@@ -1,4 +1,4 @@
-const CACHE_NAME = 'school-diary-shell-v18';
+const CACHE_NAME = 'school-diary-shell-v19';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
