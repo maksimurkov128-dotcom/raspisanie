@@ -18,13 +18,13 @@
     :root {
       --bg: #070d17;
       --bg-glow: rgba(56, 189, 248, 0.18);
-      --bg-sunset:
-        radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.24), transparent 42%),
-        radial-gradient(circle at 86% 22%, rgba(99, 102, 241, 0.22), transparent 46%),
-        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.12), transparent 55%);
+      --bg-mesh:
+        radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 22%, rgba(99, 102, 241, 0.22), transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.14), transparent 55%);
       --card-bg: rgba(17, 29, 48, 0.68);
-      --card-border: rgba(125, 211, 252, 0.22);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --card-border: rgba(125, 211, 252, 0.24);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
       --text: #f0f9ff;
       --hint: #93afd1;
       --accent: #38bdf8;
@@ -44,7 +44,7 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
       background-color: var(--bg);
-      background-image: var(--bg-sunset);
+      background-image: var(--bg-mesh);
       background-attachment: fixed;
       color: var(--text);
       margin: 0;
@@ -88,7 +88,7 @@
       background: var(--card-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(125, 211, 252, 0.45);
+      border: 1px solid var(--card-border);
       box-shadow: var(--glass-highlight);
       color: var(--gold);
       font-weight: 700;
@@ -105,7 +105,7 @@
     }
     .profile-btn:active { transform: scale(0.95); }
     .profile-btn.teacher-badge-btn { border-color: rgba(88, 166, 255, 0.55); color: #79c0ff; }
-    .profile-btn.starosta-badge-btn { border-color: rgba(125, 211, 252, 0.55); color: var(--gold); }
+    .profile-btn.starosta-badge-btn { border-color: var(--card-border); color: var(--gold); }
 
     #profile-btn-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 105px; }
 
@@ -166,13 +166,13 @@
     }
     .lesson-timer-banner { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.35); color: var(--text); }
     .vacation-banner { background: var(--card-bg); border: 1px solid var(--card-border); }
-    .bday-banner { background: var(--card-bg); border: 1px solid rgba(125, 211, 252, 0.38); color: var(--text); display: none; }
-    .bday-banner.today-bday { background: linear-gradient(135deg, rgba(56, 189, 248, 0.85), rgba(2, 132, 199, 0.85)); border-color: var(--gold); color: var(--btn-text); font-weight: 700; }
+    .bday-banner { background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text); display: none; }
+    .bday-banner.today-bday { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); border-color: var(--gold); color: var(--btn-text); font-weight: 700; }
 
     .advent-banner {
-      background: linear-gradient(135deg, rgba(19, 42, 36, 0.78), rgba(17, 29, 48, 0.78));
+      background: var(--card-bg);
       border: 1px solid rgba(251, 191, 36, 0.55);
-      color: #fef3c7;
+      color: var(--text);
       cursor: pointer;
     }
 
@@ -210,8 +210,8 @@
       width: 100%;
       max-width: 24px;
       border-radius: 6px;
-      background: rgba(125, 211, 252, 0.35);
-      border: 1px solid rgba(125, 211, 252, 0.45);
+      background: var(--bg-glow);
+      border: 1px solid var(--card-border);
       min-height: 4px;
       transition: height 0.25s ease;
     }
@@ -220,8 +220,8 @@
       border-color: rgba(253, 164, 175, 0.7);
     }
     .load-bar.med {
-      background: rgba(56, 189, 248, 0.45);
-      border-color: rgba(125, 211, 252, 0.7);
+      background: var(--accent-glow);
+      border-color: var(--card-border);
     }
     .load-day-lbl { font-size: 9px; color: var(--hint); font-weight: 700; }
 
@@ -229,7 +229,7 @@
       background: var(--card-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(125, 211, 252, 0.35);
+      border: 1px solid var(--card-border);
       box-shadow: var(--glass-highlight);
       border-radius: 15px;
       padding: 10px 12px;
@@ -237,10 +237,10 @@
     }
     .event-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
     .event-title { font-size: 13px; font-weight: 800; color: var(--gold); }
-    .event-reward-pill { font-size: 10px; font-weight: 700; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--gold); color: var(--gold); padding: 2px 7px; border-radius: 8px; white-space: nowrap; }
+    .event-reward-pill { font-size: 10px; font-weight: 700; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--card-border); color: var(--gold); padding: 2px 7px; border-radius: 8px; white-space: nowrap; }
     .event-desc { font-size: 12px; color: var(--text); opacity: 0.9; line-height: 1.35; margin-bottom: 7px; }
     .event-progress-row { display: flex; align-items: center; gap: 8px; }
-    .event-progress-track { flex: 1; height: 6px; background: rgba(7, 13, 23, 0.65); border-radius: 6px; overflow: hidden; }
+    .event-progress-track { flex: 1; height: 6px; background: rgba(0, 0, 0, 0.35); border-radius: 6px; overflow: hidden; }
     .event-progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--accent)); border-radius: 6px; transition: width 0.3s ease; }
     .event-progress-fill.done { background: #10b981; }
     .event-progress-text { font-size: 11px; font-weight: 700; color: var(--gold); white-space: nowrap; }
@@ -260,7 +260,7 @@
       gap: 4px;
     }
     .week-btn { flex: 1; padding: 8px 0; text-align: center; font-size: 13px; font-weight: 600; color: var(--hint); border-radius: 10px; cursor: pointer; user-select: none; }
-    .week-btn.active { background: rgba(56, 189, 248, 0.16); color: var(--gold); border: 1px solid rgba(125, 211, 252, 0.55); }
+    .week-btn.active { background: var(--bg-glow); color: var(--gold); border: 1px solid var(--card-border); }
 
     .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 12px; }
     .day-cell {
@@ -278,14 +278,14 @@
     .day-cell:active { transform: scale(0.93); }
     .day-cell .day-name { font-size: 11px; color: var(--hint); text-transform: uppercase; margin-bottom: 4px; font-weight: 600; }
     .day-cell .day-num { font-size: 14px; font-weight: 700; color: var(--text); }
-    .day-cell.active { background: linear-gradient(145deg, rgba(56, 189, 248, 0.9), rgba(2, 132, 199, 0.9)); border-color: rgba(255, 255, 255, 0.55); box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35); }
+    .day-cell.active { background: linear-gradient(145deg, var(--accent), var(--accent-dark)); border-color: rgba(255, 255, 255, 0.5); box-shadow: 0 6px 18px var(--accent-glow); }
     .day-cell.active .day-name, .day-cell.active .day-num { color: var(--btn-text); }
 
     .duty-card {
       background: var(--card-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px dashed rgba(125, 211, 252, 0.5);
+      border: 1px dashed var(--card-border);
       border-radius: 13px;
       padding: 8px 12px;
       font-size: 13px;
@@ -308,7 +308,7 @@
       margin-bottom: 10px;
     }
     .progress-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
-    .progress-track { width: 100%; height: 8px; background: rgba(7, 13, 23, 0.7); border-radius: 10px; overflow: hidden; }
+    .progress-track { width: 100%; height: 8px; background: rgba(0, 0, 0, 0.35); border-radius: 10px; overflow: hidden; }
     .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--accent)); border-radius: 10px; transition: width 0.25s ease; }
     .progress-bar-fill.all-done { background: #10b981; }
 
@@ -349,7 +349,7 @@
     }
     .card:active { opacity: 0.9; }
     .card.now-active { border: 1px solid rgba(52, 211, 153, 0.65); }
-    .card.has-note { border: 1px solid rgba(125, 211, 252, 0.55); }
+    .card.has-note { border: 1px solid var(--card-border); }
     .card.is-exam-card { border: 1px solid rgba(244, 63, 94, 0.75); }
     .card.completed { opacity: 0.55; border-color: rgba(16, 185, 129, 0.35); }
     .card.completed .homework-text { text-decoration: line-through; color: var(--hint); }
@@ -357,22 +357,18 @@
     .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; gap: 8px; }
     .subject-box { display: flex; flex-direction: column; gap: 3px; }
     .lesson-time-sub { font-size: 11px; color: var(--hint); font-weight: 600; display: flex; align-items: center; gap: 5px; }
-    .now-indicator-pill { font-size: 10px; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; padding: 1px 6px; border-radius: 6px; font-weight: 700; }
 
     .subject { font-size: 16px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .note-indicator { font-size: 12px; color: var(--gold); }
     .subgroup-pill { font-size: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); color: var(--text); opacity: 0.85; padding: 1px 6px; border-radius: 6px; font-weight: 600; }
 
     .exam-badge { font-size: 10px; padding: 2px 7px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: inline-flex; align-items: center; gap: 4px; }
     .exam-badge.kr { background: rgba(244, 63, 94, 0.2); border: 1px solid rgba(244, 63, 94, 0.7); color: #fda4af; }
-    .exam-badge.sr { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--gold); color: var(--gold); }
+    .exam-badge.sr { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--card-border); color: var(--gold); }
 
     .my-grade-badge { background: linear-gradient(135deg, rgba(5, 150, 105, 0.85), rgba(6, 95, 70, 0.85)); border: 1px solid #34d399; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; }
     .badge-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-    .room-badge { font-size: 11px; color: #7dd3fc; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(125, 211, 252, 0.3); padding: 3px 7px; border-radius: 8px; font-weight: 600; }
-    .class-tag-badge { font-size: 11px; color: var(--gold); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--gold); padding: 2px 7px; border-radius: 8px; font-weight: 700; }
-    .activ-tag-badge { font-size: 11px; color: #6ee7b7; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.45); padding: 2px 7px; border-radius: 8px; font-weight: 700; }
-    .edit-lesson-btn { background: rgba(7, 13, 23, 0.72); border: 1px solid rgba(125, 211, 252, 0.5); color: var(--gold); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; cursor: pointer; }
+    .room-badge { font-size: 11px; color: var(--gold); background: var(--bg-glow); border: 1px solid var(--card-border); padding: 3px 7px; border-radius: 8px; font-weight: 600; }
+    .edit-lesson-btn { background: rgba(0, 0, 0, 0.35); border: 1px solid var(--card-border); color: var(--gold); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; cursor: pointer; }
 
     .homework-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 6px; }
     .custom-check { margin-top: 3px; width: 18px; height: 18px; border: 2px solid var(--hint); border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
@@ -383,19 +379,18 @@
     .homework-content { flex: 1; }
     .homework-title { font-size: 11px; color: var(--hint); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
     .homework-text { font-size: 14px; line-height: 1.48; color: var(--text); opacity: 0.92; white-space: pre-line; }
-    .deadline-row { margin-top: 8px; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--danger); font-weight: 600; }
 
     .card-tools-bar {
       margin-top: 10px;
       padding-top: 8px;
-      border-top: 1px dashed rgba(125, 211, 252, 0.16);
+      border-top: 1px dashed var(--card-border);
       display: flex;
       gap: 7px;
       flex-wrap: wrap;
     }
     .mini-tool-chip {
-      background: rgba(7, 13, 23, 0.55);
-      border: 1px solid rgba(125, 211, 252, 0.25);
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--card-border);
       color: var(--gold);
       font-size: 11px;
       font-weight: 700;
@@ -406,15 +401,15 @@
     .mini-tool-chip:active { transform: scale(0.96); }
 
     .empty-state { text-align: center; padding: 36px 16px; color: var(--hint); font-size: 14px; background: var(--card-bg); backdrop-filter: blur(14px); border: 1px dashed var(--card-border); border-radius: 16px; }
-    .weekend-state { text-align: center; padding: 36px 16px; color: var(--gold); font-size: 15px; font-weight: 600; background: var(--card-bg); backdrop-filter: blur(14px); border: 1px dashed var(--gold); border-radius: 16px; }
+    .weekend-state { text-align: center; padding: 36px 16px; color: var(--gold); font-size: 15px; font-weight: 600; background: var(--card-bg); backdrop-filter: blur(14px); border: 1px dashed var(--card-border); border-radius: 16px; }
 
     .modal-overlay { position: fixed; inset: 0; background: rgba(3, 7, 14, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 16px; }
     .modal-overlay.open { display: flex; }
     .modal-sheet {
-      background: rgba(11, 20, 35, 0.92);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(125, 211, 252, 0.32);
+      background: var(--card-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--card-border);
       box-shadow: var(--glass-highlight), 0 18px 40px rgba(0, 0, 0, 0.65);
       border-radius: 22px;
       width: 100%;
@@ -427,46 +422,45 @@
 
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
     .modal-header h3 { margin: 0; font-size: 18px; color: var(--text); }
-    .close-btn { background: var(--card-bg); border: 1px solid var(--card-border); color: var(--hint); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; flex-shrink: 0; }
+    .close-btn { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--card-border); color: var(--hint); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; flex-shrink: 0; }
 
-    .detail-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 13px; padding: 11px 12px; margin-bottom: 10px; }
+    .detail-item { background: rgba(0, 0, 0, 0.24); border: 1px solid var(--card-border); border-radius: 13px; padding: 11px 12px; margin-bottom: 10px; }
     .detail-label { font-size: 11px; color: var(--hint); text-transform: uppercase; margin-bottom: 4px; font-weight: 600; }
     .detail-val { font-size: 14px; color: var(--text); line-height: 1.4; white-space: pre-line; }
 
-    .teacher-link { display: inline-flex; align-items: center; gap: 6px; color: #58a6ff; text-decoration: none; font-weight: 600; margin-top: 4px; background: rgba(88, 166, 255, 0.1); padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(88, 166, 255, 0.25); }
-    .note-textarea { width: 100%; height: 70px; background: rgba(7, 13, 23, 0.72); border: 1px solid var(--card-border); border-radius: 10px; padding: 8px 10px; color: var(--text); font-family: inherit; font-size: 13px; resize: none; outline: none; margin-top: 6px; }
+    .note-textarea { width: 100%; height: 70px; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--card-border); border-radius: 10px; padding: 8px 10px; color: var(--text); font-family: inherit; font-size: 13px; resize: none; outline: none; margin-top: 6px; }
     .note-textarea:focus { border-color: var(--gold); }
 
     .hw-chips-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-    .hw-chip { background: var(--card-bg); border: 1px solid var(--card-border); color: var(--gold); font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 8px; cursor: pointer; user-select: none; }
+    .hw-chip { background: rgba(0, 0, 0, 0.28); border: 1px solid var(--card-border); color: var(--gold); font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 8px; cursor: pointer; user-select: none; }
 
     .form-group { margin-bottom: 11px; display: flex; flex-direction: column; gap: 5px; }
     .form-group label { font-size: 12px; color: var(--hint); font-weight: 600; }
-    .form-input { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 14px; outline: none; }
+    .form-input { background: rgba(0, 0, 0, 0.32); border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 14px; outline: none; }
     .form-input:focus { border-color: var(--gold); }
 
     .submit-btn { background: linear-gradient(145deg, var(--accent), var(--accent-dark)); border: none; color: var(--btn-text); font-weight: 800; padding: 12px; border-radius: 12px; cursor: pointer; margin-top: 8px; width: 100%; }
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .secondary-btn { background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text); font-weight: 600; padding: 10px; border-radius: 10px; cursor: pointer; margin-top: 6px; width: 100%; }
+    .secondary-btn { background: rgba(0, 0, 0, 0.28); border: 1px solid var(--card-border); color: var(--text); font-weight: 600; padding: 10px; border-radius: 10px; cursor: pointer; margin-top: 6px; width: 100%; }
     .danger-btn { background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.45); color: #fda4af; font-weight: 700; padding: 10px; border-radius: 10px; cursor: pointer; margin-top: 6px; width: 100%; }
-    .teacher-action-btn { background: var(--card-bg); border: 1px solid rgba(125, 211, 252, 0.45); color: var(--gold); font-weight: 700; padding: 11px; border-radius: 12px; cursor: pointer; margin-top: 8px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .logout-btn { background: var(--card-bg); border: 1px solid var(--danger); color: var(--danger); font-weight: 700; padding: 10px; border-radius: 12px; cursor: pointer; margin-top: 14px; width: 100%; }
+    .teacher-action-btn { background: rgba(0, 0, 0, 0.28); border: 1px solid var(--card-border); color: var(--gold); font-weight: 700; padding: 11px; border-radius: 12px; cursor: pointer; margin-top: 8px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .logout-btn { background: rgba(0, 0, 0, 0.28); border: 1px solid var(--danger); color: var(--danger); font-weight: 700; padding: 10px; border-radius: 12px; cursor: pointer; margin-top: 14px; width: 100%; }
 
-    .news-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 13px; margin-bottom: 10px; }
+    .news-card { background: rgba(0, 0, 0, 0.24); border: 1px solid var(--card-border); border-radius: 12px; padding: 13px; margin-bottom: 10px; }
     .news-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .news-date { font-size: 11px; color: var(--gold); font-weight: 700; }
     .news-text { font-size: 14px; line-height: 1.45; color: var(--text); white-space: pre-wrap; }
 
-    .changelog-card { background: var(--card-bg); border: 1px solid var(--card-border); border-left: 3px solid var(--gold); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .changelog-card { background: rgba(0, 0, 0, 0.24); border: 1px solid var(--card-border); border-left: 3px solid var(--gold); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
     .changelog-ver { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 14px; color: var(--gold); margin-bottom: 6px; }
     .changelog-date { font-size: 11px; color: var(--hint); font-weight: 600; }
     .changelog-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; color: var(--text); opacity: 0.92; }
 
     /* ФЛЕШ-КАРТОЧКИ И БАНК КОНСПЕКТОВ */
     .flashcard-box {
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.14), rgba(19, 31, 48, 0.85));
-      border: 1px solid rgba(125, 211, 252, 0.45);
+      background: var(--bg-glow);
+      border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 16px 14px;
       text-align: center;
@@ -478,31 +472,16 @@
       gap: 6px;
       margin-bottom: 10px;
     }
-    .note-bank-item {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-    }
-    .like-chip {
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
+    .note-bank-item { background: rgba(0, 0, 0, 0.24); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+    .like-chip { background: var(--bg-glow); border: 1px solid var(--card-border); color: var(--gold); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; cursor: pointer; }
 
     /* АДВЕНТ-КАЛЕНДАРЬ */
     .advent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
-    .advent-cell { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 4px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; position: relative; user-select: none; }
+    .advent-cell { background: rgba(0, 0, 0, 0.28); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 4px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; position: relative; user-select: none; }
     .advent-cell.today-open { background: linear-gradient(145deg, #065f46, #047857); border: 2px solid #fbbf24; box-shadow: 0 0 12px rgba(251, 191, 36, 0.45); animation: pulseGift 2s infinite; }
     @keyframes pulseGift { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
-    .advent-cell.special-dec15 { border-color: #f43f5e; background: linear-gradient(145deg, #3b0d1e, #1a1026); }
-    .advent-cell.claimed { background: rgba(16, 185, 129, 0.12); border-color: #10b981; opacity: 0.85; }
+    .advent-cell.special-dec15 { border-color: #f43f5e; background: linear-gradient(145deg, rgba(59, 13, 30, 0.85), rgba(26, 16, 38, 0.85)); }
+    .advent-cell.claimed { background: rgba(16, 185, 129, 0.14); border-color: #10b981; opacity: 0.88; }
     .advent-cell.missed { opacity: 0.38; cursor: not-allowed; }
     .advent-cell.locked { opacity: 0.6; cursor: not-allowed; }
     .advent-day-num { font-size: 12px; font-weight: 800; color: var(--text); }
@@ -526,40 +505,38 @@
     .name-color-rgb { background: linear-gradient(90deg, #ff4d4d, #f9cb28, #4ade80, #38bdf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
 
     /* МАГАЗИН XP */
-    .shop-balance-banner { background: linear-gradient(135deg, var(--card-bg), rgba(7, 13, 23, 0.75)); border: 1px solid var(--gold); border-radius: 12px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .shop-item-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .shop-balance-banner { background: var(--bg-glow); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .shop-item-card { background: rgba(0, 0, 0, 0.24); border: 1px solid var(--card-border); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .shop-item-card.vice-exclusive { background: linear-gradient(135deg, rgba(36, 11, 54, 0.85), rgba(20, 8, 36, 0.85)); border: 1px solid #ff2a85; }
     .vice-title-grad { background: linear-gradient(90deg, #ff2a85, #ff9e00, #00f5d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
     .exclusive-timer-badge { display: inline-block; margin-top: 4px; font-size: 10px; font-weight: 800; color: #00f5d4; background: rgba(0, 245, 212, 0.12); border: 1px solid rgba(0, 245, 212, 0.4); padding: 2px 6px; border-radius: 6px; }
     .shop-buy-btn { background: linear-gradient(145deg, var(--accent), var(--accent-dark)); border: none; color: var(--btn-text); font-weight: 800; font-size: 12px; padding: 7px 12px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
-    .shop-buy-btn.owned { background: var(--bg); border: 1px solid var(--green); color: #6ee7b7; }
-    .shop-buy-btn.equipped { background: var(--bg); border: 1px solid var(--gold); color: var(--gold); }
+    .shop-buy-btn.owned { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--green); color: #6ee7b7; }
+    .shop-buy-btn.equipped { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--gold); color: var(--gold); }
     .shop-buy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     /* ТАБЕЛЬ ЧЕТВЕРТИ */
-    .tabel-row { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; }
+    .tabel-row { background: rgba(0, 0, 0, 0.24); border: 1px solid var(--card-border); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; }
     .tabel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
     .tabel-hint { font-size: 11px; color: var(--hint); }
 
     .grades-table-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .grade-select { background: var(--bg); border: 1px solid var(--card-border); color: var(--gold); padding: 6px 10px; border-radius: 8px; font-weight: 700; outline: none; }
+    .grade-select { background: rgba(0, 0, 0, 0.35); border: 1px solid var(--card-border); color: var(--gold); padding: 6px 10px; border-radius: 8px; font-weight: 700; outline: none; }
 
-    .leaderboard-filter-tabs { display: flex; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 3px; margin-bottom: 12px; gap: 4px; flex-wrap: wrap; }
+    .leaderboard-filter-tabs { display: flex; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border); border-radius: 10px; padding: 3px; margin-bottom: 12px; gap: 4px; flex-wrap: wrap; }
     .leaderboard-filter-tab { flex: 1; text-align: center; padding: 6px 4px; font-size: 11px; font-weight: 700; color: var(--hint); border-radius: 8px; cursor: pointer; user-select: none; }
-    .leaderboard-filter-tab.active { background: rgba(56, 189, 248, 0.16); color: var(--gold); border: 1px solid var(--gold); }
+    .leaderboard-filter-tab.active { background: var(--bg-glow); color: var(--gold); border: 1px solid var(--card-border); }
 
-    .leaderboard-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--card-bg); border: 1px solid var(--card-border); margin-bottom: 8px; }
+    .leaderboard-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.24); border: 1px solid var(--card-border); margin-bottom: 8px; }
     .leaderboard-row.top-1 { border-color: var(--gold); }
-    .leaderboard-row.my-row { border-color: var(--green); }
 
     .leader-rank { font-weight: 800; font-size: 15px; width: 28px; color: var(--gold); }
     .leader-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
     .leader-name { font-size: 14px; font-weight: 700; color: var(--text); }
     .leader-class { font-size: 11px; color: var(--hint); }
     .leader-score { font-size: 15px; font-weight: 800; color: var(--gold); }
-    .self-log-badge { display: inline-block; background: rgba(244, 162, 97, 0.16); border: 1px solid var(--gold); color: var(--gold); font-size: 10px; padding: 1px 5px; border-radius: 5px; margin-left: 4px; }
 
-    .subject-avg-card { display: flex; justify-content: space-between; align-items: center; background: var(--bg); border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+    .subject-avg-card { display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.28); border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
     .avg-pill { font-size: 13px; font-weight: 800; padding: 3px 9px; border-radius: 8px; }
     .avg-5 { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #34d399; }
     .avg-4 { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid #7dd3fc; }
@@ -568,23 +545,21 @@
 
     .sim-controls { display: flex; gap: 8px; margin: 8px 0; }
     .sim-grade-btns { display: flex; gap: 6px; flex: 1; }
-    .sim-g-btn { flex: 1; padding: 8px 0; background: var(--bg); border: 1px solid var(--card-border); color: var(--text); font-weight: 700; border-radius: 8px; cursor: pointer; }
+    .sim-g-btn { flex: 1; padding: 8px 0; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--card-border); color: var(--text); font-weight: 700; border-radius: 8px; cursor: pointer; }
     .sim-g-btn.selected { background: var(--accent); border-color: var(--gold); color: var(--btn-text); }
 
     .sim-tags-container { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .sim-tag { background: var(--bg); border: 1px solid var(--gold); color: var(--gold); font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .sim-tag { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--card-border); color: var(--gold); font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
 
-    .absence-item-card { background: var(--card-bg); border: 1px solid var(--card-border); border-left: 3px solid #58a6ff; border-radius: 12px; padding: 12px; margin-bottom: 8px; }
+    .absence-item-card { background: rgba(0, 0, 0, 0.24); border: 1px solid var(--card-border); border-left: 3px solid #58a6ff; border-radius: 12px; padding: 12px; margin-bottom: 8px; }
     .absence-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
     .absence-student-name { font-weight: 700; font-size: 14px; color: var(--text); }
     .absence-date-pill { font-size: 11px; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
     .absence-reason-text { font-size: 13px; color: var(--text); opacity: 0.85; line-height: 1.4; }
 
-    .dispute-btn { background: rgba(244, 63, 94, 0.15); border: 1px solid rgba(244, 63, 94, 0.4); color: #fda4af; font-size: 11px; padding: 2px 6px; border-radius: 6px; cursor: pointer; margin-left: 6px; }
-
     .theme-selector-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .theme-option-btn { background: var(--bg); border: 1px solid var(--card-border); color: var(--text); font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 9px; cursor: pointer; }
-    .theme-option-btn.active { border-color: var(--gold); color: var(--gold); background: var(--card-bg); }
+    .theme-option-btn { background: rgba(0, 0, 0, 0.28); border: 1px solid var(--card-border); color: var(--text); font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 9px; cursor: pointer; }
+    .theme-option-btn.active { border-color: var(--gold); color: var(--gold); background: var(--bg-glow); }
 
     .toast-container {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 2000;
@@ -592,7 +567,7 @@
     }
 
     .toast-pill {
-      background: rgba(17, 29, 48, 0.92); backdrop-filter: blur(14px); border: 1px solid var(--gold); color: var(--text); padding: 11px 14px;
+      background: var(--card-bg); backdrop-filter: blur(16px); border: 1px solid var(--card-border); color: var(--text); padding: 11px 14px;
       border-radius: 14px; font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
       display: flex; align-items: center; gap: 8px; animation: toastSlideUp 0.3s ease;
     }
@@ -656,7 +631,6 @@
     </div>
   </div>
 
-  <!-- ИНДЕКС ЗАГРУЖЕННОСТИ НЕДЕЛИ -->
   <div id="weekly-load-strip" class="load-strip glass-surface" style="display: none;">
     <div class="load-strip-head">
       <span>📈 Загруженность недели</span>
@@ -698,7 +672,7 @@
   <div id="loader" class="loader" style="display: none;">Синхронизация с таблицей...</div>
   <div id="cards-container" class="cards-container"></div>
 
-  <!-- МОДАЛКА: БАНК КОНСПЕКТОВ УРОКА -->
+  <!-- МОДАЛКА: БАНК КОНСПЕКТОВ -->
   <div id="notes-bank-modal" class="modal-overlay" onclick="closeNotesBankModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -708,7 +682,7 @@
       <div style="overflow-y: auto; max-height: 68vh; padding-right: 2px;">
         <form onsubmit="addLessonBankNote(event)" style="margin-bottom: 12px;">
           <div class="form-group">
-            <label>Добавить конспект или ссылку на тетрадь/материал</label>
+            <label>Добавить конспект или ссылку на материал</label>
             <input type="text" id="bank-note-input" class="form-input" placeholder="Краткий разбор темы или ссылка..." required>
           </div>
           <button type="submit" class="submit-btn" style="margin-top: 0; padding: 9px; font-size: 13px;">+ Добавить в банк класса</button>
@@ -718,7 +692,7 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА: ФЛЕШ-КАРТОЧКИ ДЛЯ ПОВТОРЕНИЯ -->
+  <!-- МОДАЛКА: ФЛЕШ-КАРТОЧКИ -->
   <div id="flashcards-modal" class="modal-overlay" onclick="closeFlashcardsModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -1174,7 +1148,6 @@
         <h3>📋 Журнал отсутствующих</h3>
         <button class="close-btn" onclick="closeTeacherAbsencesModal()">✕</button>
       </div>
-      <div id="absence-class-tabs" class="leaderboard-filter-tabs"></div>
       <div id="teacher-absences-list" style="overflow-y: auto; max-height: 50vh;"></div>
       <button type="button" class="secondary-btn" style="margin-top: 10px;" onclick="closeTeacherAbsencesModal(); openAbsenceModal();">
         + Отметиться об отсутствии самому
@@ -1182,7 +1155,7 @@
     </div>
   </div>
 
-  <!-- ЛИДЕРБОРД + БИТВА КЛАССОВ + СКРЫТАЯ ЛЕНТА -->
+  <!-- ЛИДЕРБОРД + БИТВА КЛАССОВ -->
   <div id="leaderboard-modal" class="modal-overlay" onclick="closeLeaderboardModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -1226,7 +1199,6 @@
         <div class="detail-item">
           <div class="detail-label">👩‍🏫 Учитель</div>
           <div id="modal-teacher" class="detail-val">—</div>
-          <div id="modal-teacher-link-box"></div>
         </div>
         <div class="detail-item">
           <div class="detail-label">📚 Домашнее задание</div>
@@ -1300,7 +1272,7 @@
     </div>
   </div>
 
-  <!-- ПРЯМОЙ ЖУРНАЛ ОЦЕНОК (ЛЮБАЯ ДАТА И ПРЕДМЕТ) -->
+  <!-- ПРЯМОЙ ЖУРНАЛ ОЦЕНОК -->
   <div id="direct-grades-modal" class="modal-overlay" onclick="closeDirectGradeBookModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -1411,7 +1383,7 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzoRZ_Fd9Yv2FJq79lpF4HPg-NETJm4gSCqLVxU7_6pp2CHNON2A09U1X0eYRE4cyQ5/exec';
     const EVENT_CREATOR_LOGIN = 'yurkov998';
     const DEV_FULL_NAME = 'Юрков Максим';
-    const CACHE_KEY = 'diary_cached_data_v24_glass';
+    const CACHE_KEY = 'diary_cached_data_v25_glass';
 
     const GRADE_THRESHOLDS = { 5: 4.56, 4: 3.56, 3: 2.56 };
 
@@ -1442,12 +1414,12 @@
 
     const APP_CHANGELOG = [
       {
-        version: 'v3.1 — Стеклянный редизайн и Умные учебные инструменты',
+        version: 'v3.3 — Цельный стеклянный редизайн всех тем',
         date: '07.12.2026',
         changes: [
-          'Тотальный редизайн в стиле Midnight Frosted Glass с мягким свечением и стеклянными карточками.',
-          'Добавлен «Банк конспектов» и «Флеш-карточки» прямо в карточках уроков.',
-          'Добавлен «Индекс загруженности недели» и счётчик оставшихся уроков до каникул.'
+          'Восстановлена стабильная загрузка расписания, оценок, объявлений и дежурств из таблицы.',
+          'Стеклянный стиль (размытие, свечение и тонкие грани) работает во всех темах оформления.',
+          'Добавлены Банк конспектов, Флеш-карточки, Индекс загруженности и уроки до каникул.'
         ]
       }
     ];
@@ -1456,43 +1428,45 @@
       default: {
         name: '❄️ Зимнее стекло',
         price: 0,
-        shopDesc: 'Глубокое ночное стекло с голубым свечением',
+        shopDesc: 'Глубокое ночное стекло с ледяным свечением',
         particles: '❄️,❅,❆,✨',
         vars: {
           '--bg': '#070d17',
           '--bg-glow': 'rgba(56, 189, 248, 0.18)',
-          '--bg-sunset': 'radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.24), transparent 42%), radial-gradient(circle at 86% 22%, rgba(99, 102, 241, 0.22), transparent 46%), radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.12), transparent 55%)',
+          '--bg-mesh': 'radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.24), transparent 44%), radial-gradient(circle at 86% 22%, rgba(99, 102, 241, 0.22), transparent 48%), radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.14), transparent 55%)',
           '--card-bg': 'rgba(17, 29, 48, 0.68)',
-          '--card-border': 'rgba(125, 211, 252, 0.22)',
+          '--card-border': 'rgba(125, 211, 252, 0.24)',
+          '--glass-highlight': 'inset 0 1px 0 rgba(255, 255, 255, 0.14)',
           '--text': '#f0f9ff',
           '--hint': '#93afd1',
           '--accent': '#38bdf8',
           '--accent-dark': '#0284c7',
           '--accent-glow': 'rgba(56, 189, 248, 0.45)',
           '--gold': '#7dd3fc',
-          '--gold-glow:': 'rgba(125, 211, 252, 0.4)',
+          '--gold-glow': 'rgba(125, 211, 252, 0.4)',
           '--btn-text': '#051320'
         }
       },
       new_year: {
         name: '🎄 Новогодняя сказка',
         price: 0,
-        shopDesc: 'Эксклюзивная награда Адвент-календаря (15 декабря)',
+        shopDesc: 'Изумрудно-рубиновое стекло с золотым отблеском',
         particles: '🎄,🎁,✨,❄️',
         vars: {
           '--bg': '#071712',
-          '--bg-glow': 'rgba(239, 68, 68, 0.16)',
-          '--bg-sunset': 'radial-gradient(circle at 50% -10%, rgba(220, 38, 38, 0.25), rgba(16, 185, 129, 0.12) 45%, rgba(7, 23, 18, 0) 75%)',
-          '--card-bg': 'rgba(14, 38, 30, 0.72)',
-          '--card-border': 'rgba(251, 191, 36, 0.32)',
+          '--bg-glow': 'rgba(16, 185, 129, 0.18)',
+          '--bg-mesh': 'radial-gradient(circle at 20% 10%, rgba(239, 68, 68, 0.22), transparent 45%), radial-gradient(circle at 82% 25%, rgba(16, 185, 129, 0.22), transparent 48%), radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.14), transparent 55%)',
+          '--card-bg': 'rgba(14, 38, 30, 0.7)',
+          '--card-border': 'rgba(251, 191, 36, 0.28)',
+          '--glass-highlight': 'inset 0 1px 0 rgba(254, 252, 232, 0.15)',
           '--text': '#fefce8',
           '--hint': '#9bc4b5',
-          '--accent': '#ef4444',
-          '--accent-dark': '#b91c1c',
-          '--accent-glow': 'rgba(239, 68, 68, 0.5)',
+          '--accent': '#10b981',
+          '--accent-dark': '#047857',
+          '--accent-glow': 'rgba(16, 185, 129, 0.45)',
           '--gold': '#fbbf24',
-          '--gold-glow': 'rgba(251, 191, 36, 0.5)',
-          '--btn-text': '#ffffff'
+          '--gold-glow': 'rgba(251, 191, 36, 0.45)',
+          '--btn-text': '#051a13'
         }
       },
       vice_city: {
@@ -1500,36 +1474,38 @@
         price: 199,
         exclusive: true,
         expiresAt: '2026-12-24T23:59:59',
-        shopDesc: 'Закат Оушен-Драйв, неон Вайс-Сити и пальмы',
+        shopDesc: 'Неоновое стекло заката Оушен-Драйв',
         particles: '🌴,🦩,🌅,✨',
         vars: {
           '--bg': '#11071c',
-          '--bg-glow': 'rgba(255, 42, 133, 0.18)',
-          '--bg-sunset': 'radial-gradient(circle at 50% -10%, rgba(255, 110, 64, 0.28), rgba(255, 42, 133, 0.16) 40%, rgba(17, 7, 28, 0) 75%)',
-          '--card-bg': 'rgba(28, 12, 46, 0.74)',
-          '--card-border': 'rgba(255, 42, 133, 0.35)',
+          '--bg-glow': 'rgba(255, 42, 133, 0.2)',
+          '--bg-mesh': 'radial-gradient(circle at 15% 10%, rgba(255, 42, 133, 0.26), transparent 45%), radial-gradient(circle at 85% 20%, rgba(0, 245, 212, 0.18), transparent 48%), radial-gradient(circle at 50% 85%, rgba(251, 146, 60, 0.16), transparent 55%)',
+          '--card-bg': 'rgba(30, 13, 50, 0.72)',
+          '--card-border': 'rgba(255, 42, 133, 0.34)',
+          '--glass-highlight': 'inset 0 1px 0 rgba(255, 240, 247, 0.16)',
           '--text': '#fff0f7',
           '--hint': '#c792df',
           '--accent': '#ff2a85',
-          '--accent-dark': '#c91865',
-          '--accent-glow': 'rgba(255, 42, 133, 0.55)',
+          '--accent-dark': '#be185d',
+          '--accent-glow': 'rgba(255, 42, 133, 0.5)',
           '--gold': '#00f5d4',
-          '--gold-glow': 'rgba(0, 245, 212, 0.5)',
+          '--gold-glow': 'rgba(0, 245, 212, 0.45)',
           '--btn-text': '#ffffff'
         }
       },
       star_gold: {
         name: '⭐ Звёздный статус',
         price: 0,
-        shopDesc: 'Эксклюзив за выполнение события',
+        shopDesc: 'Тёмно-золотое стекло за события',
         vars: {
-          '--bg': '#090805',
-          '--bg-glow': 'rgba(250, 204, 21, 0.12)',
-          '--bg-sunset': 'radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.18), transparent 65%)',
-          '--card-bg': 'rgba(20, 18, 11, 0.74)',
-          '--card-border': 'rgba(253, 224, 71, 0.28)',
+          '--bg': '#0c0a05',
+          '--bg-glow': 'rgba(250, 204, 21, 0.16)',
+          '--bg-mesh': 'radial-gradient(circle at 25% 10%, rgba(250, 204, 21, 0.22), transparent 46%), radial-gradient(circle at 80% 30%, rgba(245, 158, 11, 0.14), transparent 50%)',
+          '--card-bg': 'rgba(28, 23, 10, 0.72)',
+          '--card-border': 'rgba(253, 224, 71, 0.3)',
+          '--glass-highlight': 'inset 0 1px 0 rgba(254, 252, 232, 0.16)',
           '--text': '#fefce8',
-          '--hint': '#a89f81',
+          '--hint': '#b8ad8a',
           '--accent': '#eab308',
           '--accent-dark': '#ca8a04',
           '--accent-glow': 'rgba(234, 179, 8, 0.45)',
@@ -1541,16 +1517,17 @@
       neon: {
         name: '🌌 Неоновый киберпанк',
         price: 150,
-        shopDesc: 'Кислотно-розовый и неоново-голубой стиль',
+        shopDesc: 'Кибер-стекло с фиолетово-бирюзовым свечением',
         particles: '⚡,💠,✨,🔮',
         vars: {
           '--bg': '#090714',
-          '--bg-glow': 'rgba(236, 72, 153, 0.14)',
-          '--bg-sunset': 'radial-gradient(circle at 20% 10%, rgba(236, 72, 153, 0.2), transparent 45%), radial-gradient(circle at 80% 30%, rgba(34, 211, 238, 0.18), transparent 50%)',
-          '--card-bg': 'rgba(18, 14, 38, 0.72)',
-          '--card-border': 'rgba(236, 72, 153, 0.3)',
+          '--bg-glow': 'rgba(236, 72, 153, 0.18)',
+          '--bg-mesh': 'radial-gradient(circle at 18% 12%, rgba(236, 72, 153, 0.24), transparent 45%), radial-gradient(circle at 82% 25%, rgba(34, 211, 238, 0.22), transparent 48%)',
+          '--card-bg': 'rgba(20, 15, 42, 0.72)',
+          '--card-border': 'rgba(168, 85, 247, 0.32)',
+          '--glass-highlight': 'inset 0 1px 0 rgba(243, 232, 255, 0.15)',
           '--text': '#f3e8ff',
-          '--hint': '#9d8ec7',
+          '--hint': '#a494cf',
           '--accent': '#ec4899',
           '--accent-dark': '#be185d',
           '--accent-glow': 'rgba(236, 72, 153, 0.5)',
@@ -1562,16 +1539,17 @@
       sakura: {
         name: '🌸 Сакура',
         price: 200,
-        shopDesc: 'Ночное цветение и лепестки сакуры',
+        shopDesc: 'Нежно-розовое вечернее стекло',
         particles: '🌸,💮,🌸,✨',
         vars: {
-          '--bg': '#170d12',
-          '--bg-glow': 'rgba(244, 114, 182, 0.12)',
-          '--bg-sunset': 'radial-gradient(circle at 50% 0%, rgba(244, 114, 182, 0.2), transparent 65%)',
-          '--card-bg': 'rgba(36, 20, 28, 0.72)',
+          '--bg': '#150b11',
+          '--bg-glow': 'rgba(244, 114, 182, 0.18)',
+          '--bg-mesh': 'radial-gradient(circle at 20% 10%, rgba(244, 114, 182, 0.24), transparent 45%), radial-gradient(circle at 85% 28%, rgba(251, 207, 232, 0.14), transparent 50%)',
+          '--card-bg': 'rgba(38, 20, 30, 0.72)',
           '--card-border': 'rgba(244, 114, 182, 0.3)',
+          '--glass-highlight': 'inset 0 1px 0 rgba(253, 242, 248, 0.16)',
           '--text': '#fdf2f8',
-          '--hint': '#c49ab0',
+          '--hint': '#c79db3',
           '--accent': '#f472b6',
           '--accent-dark': '#db2777',
           '--accent-glow': 'rgba(244, 114, 182, 0.45)',
@@ -1583,18 +1561,19 @@
       mono_bw: {
         name: '🏁 Чёрно-белый стиль',
         price: 250,
-        shopDesc: 'Строгий контрастный монохром',
+        shopDesc: 'Строгое дымчатое стекло в монохроме',
         particles: '◽,◾,▫️,▪️',
         vars: {
           '--bg': '#080808',
-          '--bg-glow': 'rgba(255, 255, 255, 0.06)',
-          '--bg-sunset': 'radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.1), transparent 65%)',
-          '--card-bg': 'rgba(20, 20, 20, 0.75)',
-          '--card-border': 'rgba(255, 255, 255, 0.2)',
+          '--bg-glow': 'rgba(255, 255, 255, 0.1)',
+          '--bg-mesh': 'radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.14), transparent 46%), radial-gradient(circle at 80% 30%, rgba(163, 163, 163, 0.1), transparent 50%)',
+          '--card-bg': 'rgba(22, 22, 22, 0.75)',
+          '--card-border': 'rgba(255, 255, 255, 0.22)',
+          '--glass-highlight': 'inset 0 1px 0 rgba(255, 255, 255, 0.18)',
           '--text': '#ffffff',
-          '--hint': '#999999',
+          '--hint': '#a3a3a3',
           '--accent': '#ffffff',
-          '--accent-dark': '#cccccc',
+          '--accent-dark': '#d4d4d4',
           '--accent-glow': 'rgba(255, 255, 255, 0.35)',
           '--gold': '#e5e5e5',
           '--gold-glow': 'rgba(229, 229, 229, 0.3)',
@@ -1636,7 +1615,7 @@
     let allItems = [], allNews = [], allDuty = [], allBirthdays = [], allStudents = [], allGrades = [], allAbsences = [], allEvents = [], allPurchases = [];
     let globalTop50 = [], globalClassBattle = [], allSchoolClasses = [];
     let twoWeeks = [], currentWeekIndex = 0, selectedDateInfo = null, currentRenderedDayLessons = [];
-    let currentEditingLessonKey = null, currentTeacherLessonItem = null, currentLeaderboardMode = 'all', currentAbsenceFilterClass = 'ALL';
+    let currentEditingLessonKey = null, currentTeacherLessonItem = null, currentLeaderboardMode = 'all';
 
     let activeCalcSubject = '', activeCalcRealGrades = [], activeCalcSimGrades = [], selectedSimGradeVal = 5, selectedFeedbackRating = 5;
     let activeBankSubject = '', activeFlashSubject = '', flashcardsList = [], flashIndex = 0, flashShowingBack = false;
@@ -1695,7 +1674,7 @@
       else tag.innerText = '';
     }
 
-    /* 2. БАНК КОНСПЕКТОВ КЛАССА */
+    /* БАНК КОНСПЕКТОВ КЛАССА */
     function getBankStorageKey(subj) {
       const cls = normalizeClassStr(currentUser && currentUser.className ? currentUser.className : '8А');
       return `diary_notes_bank_${cls}_${subj.toLowerCase()}`;
@@ -1710,30 +1689,18 @@
       document.getElementById('notes-bank-modal').classList.add('open');
     }
 
-    function closeNotesBankModal(e) {
-      if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return;
-      document.getElementById('notes-bank-modal').classList.remove('open');
-    }
+    function closeNotesBankModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('notes-bank-modal').classList.remove('open'); }
 
     function renderNotesBankList() {
       const list = document.getElementById('notes-bank-list');
       const items = JSON.parse(localStorage.getItem(getBankStorageKey(activeBankSubject)) || '[]');
-      if (!items.length) {
-        list.innerHTML = '<div class="empty-state">Конспектов пока нет — добавь первый разбор!</div>';
-        return;
-      }
+      if (!items.length) { list.innerHTML = '<div class="empty-state">Конспектов пока нет — добавь первый разбор!</div>'; return; }
       list.innerHTML = '';
       items.slice().reverse().forEach((n, idx) => {
         const realIdx = items.length - 1 - idx;
         const card = document.createElement('div');
         card.className = 'note-bank-item';
-        card.innerHTML = `
-          <div style="font-size:13px; color:var(--text); line-height:1.4; margin-bottom:6px;">${n.text}</div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:11px; color:var(--hint);">${n.author || 'Ученик'}</span>
-            <button type="button" class="like-chip" onclick="likeBankNote(${realIdx})">👍 ${n.likes || 0}</button>
-          </div>
-        `;
+        card.innerHTML = `<div style="font-size:13px; color:var(--text); line-height:1.4; margin-bottom:6px;">${n.text}</div><div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:11px; color:var(--hint);">${n.author || 'Ученик'}</span><button type="button" class="like-chip" onclick="likeBankNote(${realIdx})">👍 ${n.likes || 0}</button></div>`;
         list.appendChild(card);
       });
     }
@@ -1759,7 +1726,7 @@
       renderNotesBankList();
     }
 
-    /* 5. ФЛЕШ-КАРТОЧКИ ДЛЯ ПОВТОРЕНИЯ */
+    /* ФЛЕШ-КАРТОЧКИ */
     function getFlashStorageKey(subj) {
       const userKey = currentUser ? normalizePersonName(currentUser.name) : 'guest';
       return `diary_flashcards_${userKey}_${subj.toLowerCase()}`;
@@ -1770,99 +1737,69 @@
       activeFlashSubject = subj;
       document.getElementById('flashcards-title').innerText = `🧠 Карточки • ${subj}`;
       flashcardsList = JSON.parse(localStorage.getItem(getFlashStorageKey(subj)) || '[]');
-      flashIndex = 0;
-      flashShowingBack = false;
+      flashIndex = 0; flashShowingBack = false;
       renderFlashcardStage();
       document.getElementById('flashcards-modal').classList.add('open');
     }
 
-    function closeFlashcardsModal(e) {
-      if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return;
-      document.getElementById('flashcards-modal').classList.remove('open');
-    }
+    function closeFlashcardsModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('flashcards-modal').classList.remove('open'); }
 
     function renderFlashcardStage() {
-      const labelEl = document.getElementById('flashcard-side-label');
-      const textEl = document.getElementById('flashcard-text');
-      const cntEl = document.getElementById('flashcard-counter');
-
-      if (!flashcardsList.length) {
-        labelEl.innerText = 'Пусто';
-        textEl.innerText = 'Добавь пару «Вопрос — Ответ» для самопроверки';
-        cntEl.innerText = '0 / 0';
-        return;
-      }
-
+      const labelEl = document.getElementById('flashcard-side-label'), textEl = document.getElementById('flashcard-text'), cntEl = document.getElementById('flashcard-counter');
+      if (!flashcardsList.length) { labelEl.innerText = 'Пусто'; textEl.innerText = 'Добавь пару «Вопрос — Ответ» для самопроверки'; cntEl.innerText = '0 / 0'; return; }
       const cur = flashcardsList[flashIndex];
       labelEl.innerText = flashShowingBack ? 'Ответ' : 'Вопрос / Термин';
       textEl.innerText = flashShowingBack ? cur.back : cur.front;
       cntEl.innerText = `${flashIndex + 1} / ${flashcardsList.length}`;
     }
 
-    function flipFlashcard() {
-      if (!flashcardsList.length) return;
-      flashShowingBack = !flashShowingBack;
-      renderFlashcardStage();
-    }
-
-    function prevFlashcard() {
-      if (!flashcardsList.length) return;
-      flashIndex = (flashIndex - 1 + flashcardsList.length) % flashcardsList.length;
-      flashShowingBack = false;
-      renderFlashcardStage();
-    }
-
-    function nextFlashcard() {
-      if (!flashcardsList.length) return;
-      flashIndex = (flashIndex + 1) % flashcardsList.length;
-      flashShowingBack = false;
-      renderFlashcardStage();
-    }
+    function flipFlashcard() { if (!flashcardsList.length) return; flashShowingBack = !flashShowingBack; renderFlashcardStage(); }
+    function prevFlashcard() { if (!flashcardsList.length) return; flashIndex = (flashIndex - 1 + flashcardsList.length) % flashcardsList.length; flashShowingBack = false; renderFlashcardStage(); }
+    function nextFlashcard() { if (!flashcardsList.length) return; flashIndex = (flashIndex + 1) % flashcardsList.length; flashShowingBack = false; renderFlashcardStage(); }
 
     function addFlashcardItem(e) {
       e.preventDefault();
-      const front = document.getElementById('fc-front-input').value.trim();
-      const back = document.getElementById('fc-back-input').value.trim();
+      const front = document.getElementById('fc-front-input').value.trim(), back = document.getElementById('fc-back-input').value.trim();
       if (!front || !back) return;
       flashcardsList.push({ front, back });
       localStorage.setItem(getFlashStorageKey(activeFlashSubject), JSON.stringify(flashcardsList));
-      flashIndex = flashcardsList.length - 1;
-      flashShowingBack = false;
-      document.getElementById('fc-front-input').value = '';
-      document.getElementById('fc-back-input').value = '';
+      flashIndex = flashcardsList.length - 1; flashShowingBack = false;
+      document.getElementById('fc-front-input').value = ''; document.getElementById('fc-back-input').value = '';
       renderFlashcardStage();
     }
 
-    /* 6. ИНДЕКС ЗАГРУЖЕННОСТИ НЕДЕЛИ */
+    /* СОПОСТАВЛЕНИЕ ДАТ РАСПИСАНИЯ */
+    function isLessonOnDate(item, dayInfo) {
+      if (!dayInfo) return false;
+      const monthsRu = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+      const textDateVariant = `${dayInfo.dayNumber} ${monthsRu[dayInfo.dateObj.getMonth()]}`.toLowerCase();
+      const rawDate = cleanDateStr(item['Дата'] || item['дата'] || item['Date'] || item['date'] || '').toLowerCase();
+      if (!rawDate) return false;
+      if (rawDate === textDateVariant || normalizeDateToDDMM(rawDate) === dayInfo.padded) return true;
+      const datePattern = new RegExp(`(^|[^0-9])${dayInfo.unpadded.replace('.', '\\.')}([^0-9]|$)`);
+      const paddedPattern = new RegExp(`(^|[^0-9])${dayInfo.padded.replace('.', '\\.')}([^0-9]|$)`);
+      return datePattern.test(rawDate) || paddedPattern.test(rawDate);
+    }
+
+    /* ИНДЕКС ЗАГРУЖЕННОСТИ НЕДЕЛИ */
     function renderWeeklyLoadStrip() {
-      const strip = document.getElementById('weekly-load-strip');
-      const barsEl = document.getElementById('weekly-load-bars');
-      const summaryEl = document.getElementById('weekly-load-summary');
+      const strip = document.getElementById('weekly-load-strip'), barsEl = document.getElementById('weekly-load-bars'), summaryEl = document.getElementById('weekly-load-summary');
       if (!strip || !barsEl || !twoWeeks.length || !currentUser) return;
 
       const weekDays = currentWeekIndex === 0 ? twoWeeks.slice(0, 7) : twoWeeks.slice(7, 14);
-      const monthsRu = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-
       let maxLoad = 1;
       const dayLoads = weekDays.map(d => {
-        const textVar = `${d.dayNumber} ${monthsRu[d.dateObj.getMonth()]}`.toLowerCase();
-        const lessons = allItems.filter(item => {
-          if (!matchesUserProfile(item)) return false;
-          const rawDate = cleanDateStr(item['Дата'] || item['дата'] || '').toLowerCase();
-          return rawDate === textVar || rawDate.includes(d.padded) || rawDate.includes(d.unpadded);
-        });
+        const lessons = allItems.filter(item => matchesUserProfile(item) && isLessonOnDate(item, d));
         let load = lessons.length;
         lessons.forEach(l => { if (getExamBadgeInfo(l)) load += 2; });
         if (load > maxLoad) maxLoad = load;
         return { day: d, load, count: lessons.length };
       });
 
-      const hasAny = dayLoads.some(x => x.count > 0);
-      if (!hasAny) { strip.style.display = 'none'; return; }
-
+      if (!dayLoads.some(x => x.count > 0)) { strip.style.display = 'none'; return; }
       strip.style.display = 'block';
       const busiest = dayLoads.slice().sort((a, b) => b.load - a.load)[0];
-      summaryEl.innerText = busiest.load > 0 ? `Пик: ${busiest.day.name} (${busiest.count} ур.)` : 'Лёгкая неделя';
+      summaryEl.innerText = busiest.count > 0 ? `Пик: ${busiest.day.name} (${busiest.count} ур.)` : 'Лёгкая неделя';
 
       barsEl.innerHTML = '';
       dayLoads.forEach(item => {
@@ -1870,10 +1807,7 @@
         const barCls = item.load >= 8 ? 'high' : (item.load >= 5 ? 'med' : '');
         const col = document.createElement('div');
         col.className = 'load-col';
-        col.innerHTML = `
-          <div class="load-bar ${barCls}" style="height: ${pct}%;" title="${item.day.name}: ${item.count} ур."></div>
-          <div class="load-day-lbl">${item.day.name}</div>
-        `;
+        col.innerHTML = `<div class="load-bar ${barCls}" style="height: ${pct}%;" title="${item.day.name}: ${item.count} ур."></div><div class="load-day-lbl">${item.day.name}</div>`;
         barsEl.appendChild(col);
       });
     }
@@ -1886,9 +1820,7 @@
       if (currentUser) {
         allPurchases.forEach(p => {
           if (!isSamePerson(currentUser.name, p['Ученик'] || '')) return;
-          const itemId = String(p['Товар'] || '').trim();
-          const price = Number(p['Цена'] || 0);
-          const color = String(p['Активный_цвет'] || '').trim();
+          const itemId = String(p['Товар'] || '').trim(), price = Number(p['Цена'] || 0), color = String(p['Активный_цвет'] || '').trim();
           if (itemId && itemId !== 'init' && !ownedItems.has(itemId)) {
             ownedItems.add(itemId);
             if (itemId.startsWith('advent_') && price < 0) adventBonusXP += Math.abs(price);
@@ -1901,19 +1833,17 @@
       let gradesXP = 0;
       if (currentUser && !isTeacher()) {
         allGrades.forEach(g => {
-          if (!isSamePerson(currentUser.name, g['Ученик'] || g['ученик'] || '')) return;
-          const val = String(g['Оценка'] || g['оценка'] || '').trim().toUpperCase();
+          if (!isSamePerson(currentUser.name, g['Ученик'] || '')) return;
+          const val = String(g['Оценка'] || '').trim().toUpperCase();
           if (val === 'Н' || val === 'H' || !val) return;
-          const numVal = Number(val);
-          const weight = Number(g['Вес'] || g['вес'] || 5);
+          const numVal = Number(val), weight = Number(g['Вес'] || 5);
           if (!isNaN(numVal)) gradesXP += numVal * weight;
         });
         getUserCompletedEvents().forEach(ev => { gradesXP += Number(ev['Бонус_XP'] || 0); });
       }
 
       const earnedXP = gradesXP + adventBonusXP;
-      const availableXP = Math.max(0, earnedXP - spentXP);
-      return { ownedItems, spentXP, earnedXP, availableXP, activeColorId };
+      return { ownedItems, spentXP, earnedXP, availableXP: Math.max(0, earnedXP - spentXP), activeColorId };
     }
 
     function getNameColorCssClass(colorId, personName = '') {
@@ -1924,35 +1854,20 @@
     }
 
     function getAdventTodayState() {
-      const now = new Date();
-      const isDecemberWindow = (now.getMonth() === 11 && now.getDate() >= 7 && now.getDate() <= 28);
-      const shopState = getMyShopState();
-      const isTodayClaimed = isDecemberWindow && shopState.ownedItems.has(`advent_${now.getDate()}`);
+      const now = new Date(), isDecemberWindow = (now.getMonth() === 11 && now.getDate() >= 7 && now.getDate() <= 28);
+      const isTodayClaimed = isDecemberWindow && getMyShopState().ownedItems.has(`advent_${now.getDate()}`);
       return { isDecemberWindow, day: now.getDate(), isTodayClaimed };
     }
 
     function updateAdventIndicators() {
-      const state = getAdventTodayState();
-      const btn = document.getElementById('advent-header-btn');
-      const dot = document.getElementById('advent-dot');
-      const banner = document.getElementById('advent-quick-banner');
-      const bannerText = document.getElementById('advent-banner-text');
-
-      if (!state.isDecemberWindow) {
-        if (banner) banner.style.display = 'none';
-        if (dot) dot.style.display = 'none';
-        if (btn) btn.classList.remove('advent-pulse');
-        return;
-      }
-
+      const state = getAdventTodayState(), btn = document.getElementById('advent-header-btn'), dot = document.getElementById('advent-dot'), banner = document.getElementById('advent-quick-banner'), bannerText = document.getElementById('advent-banner-text');
+      if (!state.isDecemberWindow) { if (banner) banner.style.display = 'none'; if (dot) dot.style.display = 'none'; if (btn) btn.classList.remove('advent-pulse'); return; }
       if (banner) banner.style.display = 'flex';
       if (!state.isTodayClaimed) {
-        if (dot) dot.style.display = 'block';
-        if (btn) btn.classList.add('advent-pulse');
+        if (dot) dot.style.display = 'block'; if (btn) btn.classList.add('advent-pulse');
         if (bannerText) bannerText.innerHTML = `🎁 Подарок за <b>${state.day} декабря</b> ждёт тебя!`;
       } else {
-        if (dot) dot.style.display = 'none';
-        if (btn) btn.classList.remove('advent-pulse');
+        if (dot) dot.style.display = 'none'; if (btn) btn.classList.remove('advent-pulse');
         if (bannerText) bannerText.innerHTML = `🎄 Адвент-календарь • Подарок за ${state.day} дек. получен ✓`;
       }
     }
@@ -1961,25 +1876,16 @@
     function closeAdventModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('advent-modal').classList.remove('open'); }
 
     function renderAdventGrid() {
-      const grid = document.getElementById('advent-grid-container');
-      grid.innerHTML = '';
+      const grid = document.getElementById('advent-grid-container'); grid.innerHTML = '';
       const now = new Date(), curMonth = now.getMonth(), curDay = now.getDate(), shopState = getMyShopState();
-
       for (let d = 7; d <= 28; d++) {
-        const reward = ADVENT_REWARDS[d];
-        const isClaimed = shopState.ownedItems.has(`advent_${d}`);
-        const isToday = (curMonth === 11 && curDay === d);
-        const isPast = (curMonth === 11 && d < curDay) || curMonth > 11;
-
+        const reward = ADVENT_REWARDS[d], isClaimed = shopState.ownedItems.has(`advent_${d}`), isToday = (curMonth === 11 && curDay === d), isPast = (curMonth === 11 && d < curDay) || curMonth > 11;
         const cell = document.createElement('div');
-        let cls = 'advent-cell' + (d === 15 ? ' special-dec15' : '');
-        let iconHtml = reward.icon, subText = reward.title;
-
+        let cls = 'advent-cell' + (d === 15 ? ' special-dec15' : ''), iconHtml = reward.icon, subText = reward.title;
         if (isClaimed) { cls += ' claimed'; iconHtml = '✅'; }
         else if (isToday) { cls += ' today-open'; iconHtml = '🎁'; subText = 'Забрать!'; }
         else if (isPast) { cls += ' missed'; iconHtml = '❄️'; subText = 'Пропущено'; }
         else { cls += ' locked'; iconHtml = d === 15 ? '🎄' : '🔒'; subText = d === 15 ? 'Супер-приз!' : 'Закрыто'; }
-
         cell.className = cls;
         cell.innerHTML = `<div class="advent-day-num">${d} дек</div><div class="advent-icon">${iconHtml}</div><div class="advent-sub">${subText}</div>`;
         if (isToday && !isClaimed) cell.onclick = () => claimAdventGift(d);
@@ -1990,43 +1896,21 @@
     let isClaimingAdvent = false;
     async function claimAdventGift(dayNum) {
       if (isClaimingAdvent) return;
-      const reward = ADVENT_REWARDS[dayNum];
-      if (!reward) return;
-      isClaimingAdvent = true;
-      showToastNotification('⏳ Открываем подарок...');
-
+      const reward = ADVENT_REWARDS[dayNum]; if (!reward) return;
+      isClaimingAdvent = true; showToastNotification('⏳ Открываем подарок...');
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'claimAdvent', auth: savedAuth, day: dayNum,
-            bonusXp: reward.xp || 0, rewardBg: reward.bg || '', rewardTheme: reward.theme || '', rewardColor: reward.color || ''
-          })
-        });
+        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'claimAdvent', auth: savedAuth, day: dayNum, bonusXp: reward.xp || 0, rewardBg: reward.bg || '', rewardTheme: reward.theme || '', rewardColor: reward.color || '' }) });
         const respData = await res.json();
         if (respData.status === 'success') {
-          const shopState = getMyShopState();
-          const nextColor = reward.color || shopState.activeColorId;
+          const nextColor = reward.color || getMyShopState().activeColorId;
           allPurchases.push({ 'Ученик': currentUser.name, 'Класс': normalizeClassStr(currentUser.className), 'Товар': `advent_${dayNum}`, 'Цена': -(reward.xp || 0), 'Активный_цвет': nextColor });
-          if (reward.theme) {
-            allPurchases.push({ 'Ученик': currentUser.name, 'Класс': normalizeClassStr(currentUser.className), 'Товар': reward.theme, 'Цена': 0, 'Активный_цвет': nextColor });
-            selectUserTheme(reward.theme);
-          }
-          if (reward.bg) {
-            const userKey = normalizePersonName(currentUser.name);
-            const savedBgs = new Set(JSON.parse(localStorage.getItem(`diary_unlocked_bgs_${userKey}`) || '["default","off"]'));
-            savedBgs.add(reward.bg);
-            localStorage.setItem(`diary_unlocked_bgs_${userKey}`, JSON.stringify(Array.from(savedBgs)));
-            selectUserParticles(reward.bg);
-          }
-          if (reward.color) {
-            allPurchases.forEach(p => { if (isSamePerson(currentUser.name, p['Ученик'] || '')) p['Активный_цвет'] = reward.color; });
-          }
+          if (reward.theme) { allPurchases.push({ 'Ученик': currentUser.name, 'Класс': normalizeClassStr(currentUser.className), 'Товар': reward.theme, 'Цена': 0, 'Активный_цвет': nextColor }); selectUserTheme(reward.theme); }
+          if (reward.bg) { const k = normalizePersonName(currentUser.name); const bgs = new Set(JSON.parse(localStorage.getItem(`diary_unlocked_bgs_${k}`) || '["default","off"]')); bgs.add(reward.bg); localStorage.setItem(`diary_unlocked_bgs_${k}`, JSON.stringify(Array.from(bgs))); selectUserParticles(reward.bg); }
+          if (reward.color) allPurchases.forEach(p => { if (isSamePerson(currentUser.name, p['Ученик'] || '')) p['Активный_цвет'] = reward.color; });
           syncSnapshotFromMemory(); applyThemeAndParticles(); updateProfileUI(); updateAdventIndicators(); renderAdventGrid();
           showToastNotification(`🎉 Подарок за ${dayNum} декабря: <b>${reward.title}</b>!`);
         } else alert(respData.message || 'Не удалось открыть подарок');
-      } catch (err) { alert('Ошибка сети при открытии подарка'); }
-      finally { isClaimingAdvent = false; }
+      } catch (err) { alert('Ошибка сети'); } finally { isClaimingAdvent = false; }
     }
 
     function openShopModal() { renderShopContent(); document.getElementById('shop-modal').classList.add('open'); }
@@ -2035,89 +1919,51 @@
     function renderShopContent() {
       const shopState = getMyShopState();
       document.getElementById('shop-balance-val').innerText = `${shopState.availableXP} XP`;
-
-      const excBox = document.getElementById('shop-exclusive-list');
-      excBox.innerHTML = '';
-      const vcObj = THEMES_REGISTRY.vice_city;
-      const vcOwned = isAdminCreator() || shopState.ownedItems.has('vice_city');
-      const vcEquipped = selectedThemeId === 'vice_city';
-      const now = new Date(), expDate = new Date(vcObj.expiresAt);
-      const isExpired = now > expDate;
-      const daysLeft = Math.max(0, Math.ceil((expDate - now) / (1000 * 60 * 60 * 24)));
-      const canAffordVc = shopState.availableXP >= vcObj.price;
-
-      let vcBtnHtml = vcEquipped
-        ? `<button type="button" class="shop-buy-btn equipped" disabled>Активна ✓</button>`
-        : (vcOwned
-          ? `<button type="button" class="shop-buy-btn owned" onclick="selectUserTheme('vice_city'); selectUserParticles('${vcObj.particles}'); renderShopContent();">Применить</button>`
-          : (isExpired
-            ? `<button type="button" class="shop-buy-btn" disabled>Завершено</button>`
-            : `<button type="button" class="shop-buy-btn" style="background: linear-gradient(135deg, #ff2a85, #ff9e00);" ${!canAffordVc ? 'disabled' : ''} onclick="buyShopItem('vice_city', ${vcObj.price})">${vcObj.price} XP</button>`));
-
-      const excCard = document.createElement('div');
-      excCard.className = 'shop-item-card vice-exclusive';
-      excCard.innerHTML = `<div><div style="font-size: 15px;" class="vice-title-grad">${vcObj.name}</div><div style="font-size: 11px; color: #f3e8ff; opacity: 0.9; margin-top: 2px;">${vcObj.shopDesc}</div><div class="exclusive-timer-badge">${isExpired ? '⏰ Продажа завершена' : `⏳ Осталось ${daysLeft} дн. (до 24.12.2026)`}</div></div>${vcBtnHtml}`;
+      const excBox = document.getElementById('shop-exclusive-list'); excBox.innerHTML = '';
+      const vcObj = THEMES_REGISTRY.vice_city, vcOwned = isAdminCreator() || shopState.ownedItems.has('vice_city'), vcEquipped = selectedThemeId === 'vice_city';
+      const isExpired = new Date() > new Date(vcObj.expiresAt), daysLeft = Math.max(0, Math.ceil((new Date(vcObj.expiresAt) - new Date()) / 86400000));
+      const vcBtnHtml = vcEquipped ? `<button type="button" class="shop-buy-btn equipped" disabled>Активна ✓</button>` : (vcOwned ? `<button type="button" class="shop-buy-btn owned" onclick="selectUserTheme('vice_city'); selectUserParticles('${vcObj.particles}'); renderShopContent();">Применить</button>` : (isExpired ? `<button type="button" class="shop-buy-btn" disabled>Завершено</button>` : `<button type="button" class="shop-buy-btn" style="background: linear-gradient(135deg, #ff2a85, #ff9e00);" ${shopState.availableXP < vcObj.price ? 'disabled' : ''} onclick="buyShopItem('vice_city', ${vcObj.price})">${vcObj.price} XP</button>`));
+      const excCard = document.createElement('div'); excCard.className = 'shop-item-card vice-exclusive';
+      excCard.innerHTML = `<div><div style="font-size: 15px;" class="vice-title-grad">${vcObj.name}</div><div style="font-size: 11px; color: var(--text); opacity: 0.9; margin-top: 2px;">${vcObj.shopDesc}</div><div class="exclusive-timer-badge">${isExpired ? '⏰ Продажа завершена' : `⏳ Осталось ${daysLeft} дн. (до 24.12.2026)`}</div></div>${vcBtnHtml}`;
       excBox.appendChild(excCard);
 
-      const themesBox = document.getElementById('shop-themes-list');
-      themesBox.innerHTML = '';
+      const themesBox = document.getElementById('shop-themes-list'); themesBox.innerHTML = '';
       ['neon', 'sakura', 'mono_bw'].forEach(tKey => {
-        const tObj = THEMES_REGISTRY[tKey];
-        const isOwned = isAdminCreator() || shopState.ownedItems.has(tKey);
-        const isEquipped = selectedThemeId === tKey;
-        const canAfford = shopState.availableXP >= tObj.price;
-        const btnHtml = isEquipped
-          ? `<button type="button" class="shop-buy-btn equipped" disabled>Активна ✓</button>`
-          : (isOwned
-            ? `<button type="button" class="shop-buy-btn owned" onclick="selectUserTheme('${tKey}'); renderShopContent();">Применить</button>`
-            : `<button type="button" class="shop-buy-btn" ${!canAfford ? 'disabled' : ''} onclick="buyShopItem('${tKey}', ${tObj.price})">${tObj.price} XP</button>`);
-        const card = document.createElement('div');
-        card.className = 'shop-item-card';
+        const tObj = THEMES_REGISTRY[tKey], isOwned = isAdminCreator() || shopState.ownedItems.has(tKey), isEquipped = selectedThemeId === tKey;
+        const btnHtml = isEquipped ? `<button type="button" class="shop-buy-btn equipped" disabled>Активна ✓</button>` : (isOwned ? `<button type="button" class="shop-buy-btn owned" onclick="selectUserTheme('${tKey}'); renderShopContent();">Применить</button>` : `<button type="button" class="shop-buy-btn" ${shopState.availableXP < tObj.price ? 'disabled' : ''} onclick="buyShopItem('${tKey}', ${tObj.price})">${tObj.price} XP</button>`);
+        const card = document.createElement('div'); card.className = 'shop-item-card';
         card.innerHTML = `<div><div style="font-weight: 700; font-size: 14px; color: var(--text);">${tObj.name}</div><div style="font-size: 11px; color: var(--hint);">${tObj.shopDesc}</div></div>${btnHtml}`;
         themesBox.appendChild(card);
       });
 
-      const colorsBox = document.getElementById('shop-colors-list');
-      colorsBox.innerHTML = '';
+      const colorsBox = document.getElementById('shop-colors-list'); colorsBox.innerHTML = '';
       const availableColors = [];
       if (isAdminCreator()) availableColors.push({ id: 'color_dev', name: '👑 DEV • Создатель', desc: 'Эксклюзивный стиль разработчика', price: 0, cssClass: 'name-color-dev' });
       if (shopState.ownedItems.has('color_ice')) availableColors.push({ id: 'color_ice', name: '❄️ Ледяной кристалл', desc: 'Награда Адвент-календаря (18 декабря)', price: 0, cssClass: 'name-color-ice' });
       availableColors.push(...NAME_COLORS_SHOP);
 
       availableColors.forEach(col => {
-        const isOwned = col.id === 'color_dev' || shopState.ownedItems.has(col.id);
-        const isEquipped = shopState.activeColorId === col.id;
-        const canAfford = shopState.availableXP >= col.price;
-        const btnHtml = isEquipped
-          ? `<button type="button" class="shop-buy-btn equipped" onclick="equipNameColor('')">Снять</button>`
-          : (isOwned
-            ? `<button type="button" class="shop-buy-btn owned" onclick="equipNameColor('${col.id}')">Надеть</button>`
-            : `<button type="button" class="shop-buy-btn" ${!canAfford ? 'disabled' : ''} onclick="buyShopItem('${col.id}', ${col.price})">${col.price} XP</button>`);
-        const card = document.createElement('div');
-        card.className = 'shop-item-card';
+        const isOwned = col.id === 'color_dev' || shopState.ownedItems.has(col.id), isEquipped = shopState.activeColorId === col.id;
+        const btnHtml = isEquipped ? `<button type="button" class="shop-buy-btn equipped" onclick="equipNameColor('')">Снять</button>` : (isOwned ? `<button type="button" class="shop-buy-btn owned" onclick="equipNameColor('${col.id}')">Надеть</button>` : `<button type="button" class="shop-buy-btn" ${shopState.availableXP < col.price ? 'disabled' : ''} onclick="buyShopItem('${col.id}', ${col.price})">${col.price} XP</button>`);
+        const card = document.createElement('div'); card.className = 'shop-item-card';
         card.innerHTML = `<div><div style="font-weight: 800; font-size: 14px;" class="${col.cssClass}">${col.name}</div><div style="font-size: 11px; color: var(--hint);">${col.desc}</div></div>${btnHtml}`;
         colorsBox.appendChild(card);
       });
     }
 
     async function buyShopItem(itemId, price) {
-      const shopState = getMyShopState();
-      if (shopState.availableXP < price) { alert('Недостаточно баллов XP!'); return; }
+      if (getMyShopState().availableXP < price) { alert('Недостаточно баллов XP!'); return; }
       try {
         const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'buyShopItem', auth: savedAuth, itemId, price }) });
         const respData = await res.json();
         if (respData.status === 'success') {
           const isColor = itemId.startsWith('color_');
-          allPurchases.push({ 'Ученик': currentUser.name, 'Класс': normalizeClassStr(currentUser.className), 'Товар': itemId, 'Цена': price, 'Активный_цвет': isColor ? itemId : shopState.activeColorId });
+          allPurchases.push({ 'Ученик': currentUser.name, 'Класс': normalizeClassStr(currentUser.className), 'Товар': itemId, 'Цена': price, 'Активный_цвет': isColor ? itemId : getMyShopState().activeColorId });
           if (isColor) allPurchases.forEach(p => { if (isSamePerson(currentUser.name, p['Ученик'] || '')) p['Активный_цвет'] = itemId; });
-          else if (THEMES_REGISTRY[itemId]) {
-            selectUserTheme(itemId);
-            if (THEMES_REGISTRY[itemId].particles) selectUserParticles(THEMES_REGISTRY[itemId].particles);
-          }
-          syncSnapshotFromMemory(); updateProfileUI(); renderShopContent();
-          showToastNotification(`🎉 Покупка успешно активирована!`);
+          else if (THEMES_REGISTRY[itemId]) { selectUserTheme(itemId); if (THEMES_REGISTRY[itemId].particles) selectUserParticles(THEMES_REGISTRY[itemId].particles); }
+          syncSnapshotFromMemory(); updateProfileUI(); renderShopContent(); showToastNotification(`🎉 Покупка активирована!`);
         } else alert(respData.message || 'Не удалось совершить покупку');
-      } catch (err) { alert('Ошибка сети при покупке'); }
+      } catch (err) { alert('Ошибка сети'); }
     }
 
     async function equipNameColor(colorId) {
@@ -2131,69 +1977,47 @@
     }
 
     function openQuarterTabelModal() {
-      const listEl = document.getElementById('tabel-subjects-list');
-      listEl.innerHTML = '';
+      const listEl = document.getElementById('tabel-subjects-list'); listEl.innerHTML = '';
       if (!currentUser || isTeacher()) return;
-      const myGrades = allGrades.filter(g => isSamePerson(currentUser.name, g['Ученик'] || g['ученик'] || ''));
+      const myGrades = allGrades.filter(g => isSamePerson(currentUser.name, g['Ученик'] || ''));
       const bySubject = {};
       myGrades.forEach(g => {
-        const subj = String(g['Предмет'] || g['предмет'] || 'Предмет').trim();
-        const val = String(g['Оценка'] || g['оценка'] || '').trim().toUpperCase();
-        const isAbs = val === 'Н' || val === 'H';
-        const weight = isAbs ? 0 : Number(g['Вес'] || g['вес'] || 5);
-        const numVal = Number(val);
+        const subj = String(g['Предмет'] || 'Предмет').trim(), val = String(g['Оценка'] || '').trim().toUpperCase(), isAbs = val === 'Н' || val === 'H', weight = isAbs ? 0 : Number(g['Вес'] || 5), numVal = Number(val);
         if (!bySubject[subj]) bySubject[subj] = { sum: 0, weights: 0, count: 0 };
         if (!isAbs && !isNaN(numVal) && weight > 0) { bySubject[subj].sum += numVal * weight; bySubject[subj].weights += weight; bySubject[subj].count += 1; }
       });
-
       const subjects = Object.keys(bySubject).sort();
-      if (!subjects.length) {
-        listEl.innerHTML = '<div class="empty-state">Оценок за четверть пока нет ✨</div>';
-        document.getElementById('tabel-modal').classList.add('open');
-        return;
-      }
-
+      if (!subjects.length) { listEl.innerHTML = '<div class="empty-state">Оценок за четверть пока нет ✨</div>'; document.getElementById('tabel-modal').classList.add('open'); return; }
       subjects.forEach(subj => {
-        const st = bySubject[subj];
-        const avgNum = st.weights > 0 ? (st.sum / st.weights) : 0;
-        const avgStr = st.weights > 0 ? avgNum.toFixed(2) : '—';
+        const st = bySubject[subj], avgNum = st.weights > 0 ? (st.sum / st.weights) : 0, avgStr = st.weights > 0 ? avgNum.toFixed(2) : '—';
         let forecastGrade = 5, badgeClass = 'avg-5';
         if (avgNum < GRADE_THRESHOLDS[3]) { forecastGrade = 2; badgeClass = 'avg-2'; }
         else if (avgNum < GRADE_THRESHOLDS[4]) { forecastGrade = 3; badgeClass = 'avg-3'; }
         else if (avgNum < GRADE_THRESHOLDS[5]) { forecastGrade = 4; badgeClass = 'avg-4'; }
-
         let adviceText = `✅ Отличный результат (≥ ${GRADE_THRESHOLDS[5]}), итоговая 5!`;
         if (st.weights === 0) adviceText = 'Нет оценок с весом';
         else if (forecastGrade < 5) {
-          const targetGrade = forecastGrade + 1;
-          const targetThreshold = GRADE_THRESHOLDS[targetGrade];
+          const targetGrade = forecastGrade + 1, targetThreshold = GRADE_THRESHOLDS[targetGrade];
           const neededFives = Math.max(1, Math.ceil((targetThreshold * st.weights - st.sum) / (5 * (5 - targetThreshold))));
-          const wordForm = neededFives === 1 ? 'пятёрка' : (neededFives < 5 ? 'пятёрки' : 'пятёрок');
-          adviceText = `🎯 До итоговой <b>${targetGrade}</b> (${targetThreshold.toFixed(2)}) нужно: <b>${neededFives} ${wordForm}</b> (вес 5)`;
+          adviceText = `🎯 До итоговой <b>${targetGrade}</b> (${targetThreshold.toFixed(2)}) нужно: <b>${neededFives}</b> (вес 5)`;
         }
-
-        const row = document.createElement('div');
-        row.className = 'tabel-row';
-        row.innerHTML = `<div class="tabel-top"><div><div style="font-weight: 700; font-size: 14px; color: var(--text);">${subj}</div><div style="font-size: 11px; color: var(--hint);">Средний балл: <b>${avgStr}</b> (оценок: ${st.count})</div></div><div class="avg-pill ${badgeClass}">Итог: ${st.weights > 0 ? forecastGrade : '—'}</div></div><div class="tabel-hint">${adviceText}</div>`;
+        const row = document.createElement('div'); row.className = 'tabel-row';
+        row.innerHTML = `<div class="tabel-top"><div><div style="font-weight: 700; font-size: 14px;">${subj}</div><div style="font-size: 11px; color: var(--hint);">Средний балл: <b>${avgStr}</b> (оценок: ${st.count})</div></div><div class="avg-pill ${badgeClass}">Итог: ${st.weights > 0 ? forecastGrade : '—'}</div></div><div class="tabel-hint">${adviceText}</div>`;
         listEl.appendChild(row);
       });
       document.getElementById('tabel-modal').classList.add('open');
     }
-
     function closeQuarterTabelModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('tabel-modal').classList.remove('open'); }
 
     function openChangelogModal() {
-      const list = document.getElementById('changelog-list');
-      list.innerHTML = '';
+      const list = document.getElementById('changelog-list'); list.innerHTML = '';
       APP_CHANGELOG.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'changelog-card';
+        const card = document.createElement('div'); card.className = 'changelog-card';
         card.innerHTML = `<div class="changelog-ver"><span>${item.version}</span><span class="changelog-date">${item.date}</span></div><ul class="changelog-list">${item.changes.map(c => `<li>${c}</li>`).join('')}</ul>`;
         list.appendChild(card);
       });
       document.getElementById('changelog-modal').classList.add('open');
     }
-
     function closeChangelogModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('changelog-modal').classList.remove('open'); }
 
     function getUnlockedRewardsSet() {
@@ -2208,15 +2032,13 @@
         return { themes: savedThemes, bgs: savedBgs };
       }
 
-      const shopState = getMyShopState();
-      shopState.ownedItems.forEach(id => {
+      getMyShopState().ownedItems.forEach(id => {
         if (THEMES_REGISTRY[id]) { savedThemes.add(id); if (THEMES_REGISTRY[id].particles) savedBgs.add(THEMES_REGISTRY[id].particles); }
         if (id.startsWith('advent_')) { const dayN = Number(id.split('_')[1]); if (ADVENT_REWARDS[dayN] && ADVENT_REWARDS[dayN].bg) savedBgs.add(ADVENT_REWARDS[dayN].bg); }
       });
 
       getUserCompletedEvents().forEach(ev => {
-        const tId = String(ev['Награда_тема'] || '').trim();
-        const bgVal = String(ev['Награда_фон'] || '').trim();
+        const tId = String(ev['Награда_тема'] || '').trim(), bgVal = String(ev['Награда_фон'] || '').trim();
         if (tId && THEMES_REGISTRY[tId]) savedThemes.add(tId);
         if (bgVal) savedBgs.add(bgVal);
       });
@@ -2232,7 +2054,6 @@
       const themeObj = THEMES_REGISTRY[selectedThemeId] || THEMES_REGISTRY.default;
       const root = document.documentElement;
       Object.entries(themeObj.vars).forEach(([k, v]) => root.style.setProperty(k, v));
-      if (!themeObj.vars['--bg-sunset']) root.style.setProperty('--bg-sunset', 'none');
 
       const container = document.getElementById('leaves-container');
       if (selectedParticlesStr === 'off') { container.style.display = 'none'; return; }
@@ -2245,18 +2066,15 @@
     function selectUserParticles(pStr) { selectedParticlesStr = pStr; localStorage.setItem('diary_selected_particles', pStr); applyThemeAndParticles(); renderThemeSelector(); }
 
     function renderThemeSelector() {
-      const themeBox = document.getElementById('theme-options-container');
-      const partBox = document.getElementById('particles-options-container');
+      const themeBox = document.getElementById('theme-options-container'), partBox = document.getElementById('particles-options-container');
       if (!themeBox || !partBox) return;
       const unlocked = getUnlockedRewardsSet();
       themeBox.innerHTML = '';
       Object.keys(THEMES_REGISTRY).forEach(tKey => {
         if (!unlocked.themes.has(tKey)) return;
-        const btn = document.createElement('button');
-        btn.type = 'button';
+        const btn = document.createElement('button'); btn.type = 'button';
         btn.className = `theme-option-btn ${selectedThemeId === tKey ? 'active' : ''}`;
-        btn.innerText = THEMES_REGISTRY[tKey].name;
-        btn.onclick = () => selectUserTheme(tKey);
+        btn.innerText = THEMES_REGISTRY[tKey].name; btn.onclick = () => selectUserTheme(tKey);
         themeBox.appendChild(btn);
       });
 
@@ -2266,20 +2084,16 @@
       Object.entries(extraBgNames).forEach(([bgStr, label]) => { if (unlocked.bgs.has(bgStr)) bgOptions.push({ id: bgStr, label }); });
 
       bgOptions.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
+        const btn = document.createElement('button'); btn.type = 'button';
         btn.className = `theme-option-btn ${selectedParticlesStr === opt.id ? 'active' : ''}`;
-        btn.innerText = opt.label;
-        btn.onclick = () => selectUserParticles(opt.id);
+        btn.innerText = opt.label; btn.onclick = () => selectUserParticles(opt.id);
         partBox.appendChild(btn);
       });
     }
 
     function canEditSpecificLesson(item) {
       if (!currentUser) return false;
-      const subject = item['Предмет'] || item['предмет'] || '';
-      const itemClass = normalizeClassStr(item['Класс'] || item['класс'] || '');
-      const userClass = normalizeClassStr(currentUser.className || '');
+      const subject = item['Предмет'] || '', itemClass = normalizeClassStr(item['Класс'] || ''), userClass = normalizeClassStr(currentUser.className || '');
       if (isStarosta()) return (!itemClass || itemClass === 'ВСЕ' || itemClass === 'ОБЩЕЕ') || (userClass && itemClass === userClass);
       if (isTeacher()) {
         const mySubs = String(currentUser.subjects || '').trim().toLowerCase();
@@ -2292,8 +2106,7 @@
     function normalizeClassStr(val) { return String(val || '').trim().toUpperCase().replace(/A/g, 'А').replace(/B/g, 'В').replace(/\s+/g, ''); }
     function normalizePersonName(nameStr) { return String(nameStr || '').toLowerCase().replace(/ё/g, 'е').replace(/[^а-яa-z0-9\s]/g, '').trim().split(/\s+/).sort().join(' '); }
     function isSamePerson(nameA, nameB) {
-      const wA = normalizePersonName(nameA).split(' ').filter(Boolean);
-      const wB = normalizePersonName(nameB).split(' ').filter(Boolean);
+      const wA = normalizePersonName(nameA).split(' ').filter(Boolean), wB = normalizePersonName(nameB).split(' ').filter(Boolean);
       if (!wA.length || !wB.length) return false;
       if (wA.join(' ') === wB.join(' ')) return true;
       if (wB.length === 1 && wB[0].length >= 4) return wA.includes(wB[0]);
@@ -2304,10 +2117,9 @@
     function normalizeDateToDDMM(val) {
       if (!val) return '';
       let s = String(val).trim().toLowerCase().replace(/\.$/, '');
+      if (s.includes('t')) { const d = new Date(s); if (!isNaN(d.getTime())) return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`; }
       const months = { 'января': '01', 'февраля': '02', 'марта': '03', 'апреля': '04', 'мая': '05', 'июня': '06', 'июля': '07', 'августа': '08', 'сентября': '09', 'октября': '10', 'ноября': '11', 'декабря': '12' };
-      for (const [word, num] of Object.entries(months)) {
-        if (s.includes(word)) { const m = s.match(/(\d{1,2})/); if (m) return m[1].padStart(2, '0') + '.' + num; }
-      }
+      for (const [word, num] of Object.entries(months)) { if (s.includes(word)) { const m = s.match(/(\d{1,2})/); if (m) return m[1].padStart(2, '0') + '.' + num; } }
       const dm = s.match(/(\d{1,2})\.(\d{1,2})/);
       return dm ? dm[1].padStart(2, '0') + '.' + dm[2].padStart(2, '0') : s;
     }
@@ -2330,13 +2142,12 @@
       const weekSet = getCurrentWeekPaddedSet();
       let myWeekFives = 0, classWeekTwos = 0;
       allGrades.forEach(g => {
-        const gDate = normalizeDateToDDMM(g['Дата'] || g['дата'] || '');
-        const gVal = Number(g['Оценка'] || g['оценка']);
+        const gDate = normalizeDateToDDMM(g['Дата'] || ''), gVal = Number(g['Оценка'] || '');
         if (weekSet.has(gDate) && isSamePerson(currentUser.name, g['Ученик'] || '') && gVal === 5) myWeekFives++;
         if (weekSet.has(gDate) && gVal === 2) classWeekTwos++;
       });
       return allEvents.filter(ev => {
-        if (String(ev['Активно'] || ev['активно'] || '').trim().toUpperCase() !== 'ДА') return false;
+        if (String(ev['Активно'] || '').trim().toUpperCase() !== 'ДА') return false;
         const cType = String(ev['Тип_условия'] || '').trim();
         if (cType === '3_fives') return myWeekFives >= (Number(ev['Параметр']) || 3);
         if (cType === 'no_twos') return classWeekTwos === 0;
@@ -2345,27 +2156,23 @@
     }
 
     function renderActiveEventsBanners() {
-      const container = document.getElementById('events-banner-container');
-      container.innerHTML = '';
-      const activeList = allEvents.filter(ev => String(ev['Активно'] || ev['активно'] || '').trim().toUpperCase() === 'ДА');
+      const container = document.getElementById('events-banner-container'); container.innerHTML = '';
+      const activeList = allEvents.filter(ev => String(ev['Активно'] || '').trim().toUpperCase() === 'ДА');
       if (!activeList.length || !currentUser) return;
       const weekSet = getCurrentWeekPaddedSet();
       let myWeekFives = 0, classWeekTwos = 0;
       allGrades.forEach(g => {
-        const gDate = normalizeDateToDDMM(g['Дата'] || g['дата'] || '');
-        const gVal = Number(g['Оценка'] || g['оценка']);
+        const gDate = normalizeDateToDDMM(g['Дата'] || ''), gVal = Number(g['Оценка'] || '');
         if (weekSet.has(gDate) && isSamePerson(currentUser.name, g['Ученик'] || '') && gVal === 5) myWeekFives++;
         if (weekSet.has(gDate) && gVal === 2) classWeekTwos++;
       });
-
       activeList.forEach(ev => {
         const cType = String(ev['Тип_условия'] || '').trim(), param = String(ev['Параметр'] || '').trim(), bonusXp = Number(ev['Бонус_XP'] || 0);
         let percent = 0, statusLabel = '', isDone = false;
         if (cType === '3_fives') { const target = Number(param) || 3; percent = Math.round((Math.min(myWeekFives, target) / target) * 100); isDone = myWeekFives >= target; statusLabel = isDone ? `Выполнено (${myWeekFives}/${target}) ✅` : `${myWeekFives} из ${target} пятёрок`; }
         else if (cType === 'no_twos') { isDone = classWeekTwos === 0; percent = isDone ? 100 : 0; statusLabel = isDone ? `Без двоек ✅` : `Двоек: ${classWeekTwos}`; }
         else if (cType === 'x1.5_subj') { percent = 100; isDone = true; statusLabel = `×1.5 XP (${param || 'Все'}) 🔥`; }
-        const card = document.createElement('div');
-        card.className = 'event-card-banner';
+        const card = document.createElement('div'); card.className = 'event-card-banner';
         card.innerHTML = `<div class="event-card-top"><span class="event-title">⚡ ${ev['Название'] || 'Событие'}</span><span class="event-reward-pill">🎁 +${bonusXp} XP</span></div>${ev['Описание'] ? `<div class="event-desc">${ev['Описание']}</div>` : ''}<div class="event-progress-row"><div class="event-progress-track"><div class="event-progress-fill ${isDone ? 'done' : ''}" style="width: ${percent}%;"></div></div><span class="event-progress-text">${statusLabel}</span></div>`;
         container.appendChild(card);
       });
@@ -2391,14 +2198,14 @@
         if (respData.status === 'success') {
           allItems.push({ 'Дата': payload.date, 'Класс': payload.className, 'Предмет': payload.subject, 'Кабинет': payload.room, 'Группа': payload.group, 'Задание': payload.homework, 'Тип': payload.type });
           syncSnapshotFromMemory(); btn.innerText = 'Урок добавлен! ✓';
-          setTimeout(() => { closeAddLessonModal(); btn.innerText = 'Добавить в расписание'; btn.disabled = false; renderLessons(); renderWeeklyLoadStrip(); }, 800);
+          setTimeout(() => { closeAddLessonModal(); btn.innerText = 'Добавить в расписание'; btn.disabled = false; renderLessons(); renderWeeklyLoadStrip(); }, 700);
         } else { alert(respData.message || 'Ошибка'); btn.innerText = 'Добавить в расписание'; btn.disabled = false; }
       } catch (err) { alert('Ошибка сети'); btn.innerText = 'Добавить в расписание'; btn.disabled = false; }
     }
 
     async function deleteCurrentLesson() {
       if (!currentTeacherLessonItem) return;
-      const subject = currentTeacherLessonItem['Предмет'] || currentTeacherLessonItem['предмет'] || 'урок';
+      const subject = currentTeacherLessonItem['Предмет'] || 'урок';
       if (!confirm(`Убрать «${subject}» из расписания?`)) return;
       const btn = document.getElementById('t-edit-del-btn'); btn.innerText = 'Удаление...'; btn.disabled = true;
       try {
@@ -2424,7 +2231,7 @@
     function renderManageEventsList() {
       const listEl = document.getElementById('events-manage-list'); listEl.innerHTML = '';
       allEvents.slice().reverse().forEach(ev => {
-        const isActive = String(ev['Активно'] || ev['активно'] || '').trim().toUpperCase() === 'ДА';
+        const isActive = String(ev['Активно'] || '').trim().toUpperCase() === 'ДА';
         const row = document.createElement('div'); row.className = 'detail-item'; row.style.display = 'flex'; row.style.justifyContent = 'space-between'; row.style.alignItems = 'center'; row.style.gap = '8px';
         row.innerHTML = `<div><div style="font-weight:700; font-size:13px;">${ev['Название']}</div><div style="font-size:11px; color:var(--hint);">${ev['Описание']} (+${ev['Бонус_XP'] || 0} XP)</div></div><button type="button" class="secondary-btn" style="width:auto; margin-top:0; padding:6px 10px; font-size:11px;" onclick="toggleEventStatus('${ev['ID']}')">${isActive ? '✅ Активно' : '⏸ Выкл'}</button>`;
         listEl.appendChild(row);
@@ -2441,7 +2248,7 @@
         if (respData.status === 'success') {
           allEvents.push({ 'ID': respData.id || ('ev_' + Date.now()), 'Активно': 'ДА', 'Название': payload.title, 'Описание': payload.description, 'Тип_условия': payload.condType, 'Параметр': payload.param, 'Бонус_XP': payload.bonusXp, 'Награда_фон': payload.rewardBg, 'Награда_тема': payload.rewardTheme });
           syncSnapshotFromMemory(); applyThemeAndParticles(); renderActiveEventsBanners(); renderManageEventsList();
-          btn.innerText = 'Запущено! ✓'; setTimeout(() => { closeEventsManagerModal(); btn.innerText = 'Запустить событие'; btn.disabled = false; }, 800);
+          btn.innerText = 'Запущено! ✓'; setTimeout(() => { closeEventsManagerModal(); btn.innerText = 'Запустить событие'; btn.disabled = false; }, 700);
         } else { alert(respData.message || 'Ошибка'); btn.innerText = 'Запустить событие'; btn.disabled = false; }
       } catch (err) { alert('Ошибка сети'); btn.innerText = 'Запустить событие'; btn.disabled = false; }
     }
@@ -2471,8 +2278,7 @@
     function updateProfileUI() {
       const btnText = document.getElementById('profile-btn-text'), profBtn = document.getElementById('profile-btn');
       const studentGradesSec = document.getElementById('student-grades-section'), managerActionsSec = document.getElementById('manager-actions-section');
-      const studentToolsRow = document.getElementById('student-tools-row'), absHeaderBtn = document.getElementById('absence-header-btn');
-      const absBadge = document.getElementById('absence-badge'), activBox = document.getElementById('prof-activ-box');
+      const studentToolsRow = document.getElementById('student-tools-row'), absBadge = document.getElementById('absence-badge'), activBox = document.getElementById('prof-activ-box');
       profBtn.classList.remove('teacher-badge-btn', 'starosta-badge-btn');
 
       if (!currentUser) { btnText.innerText = 'Войти'; absBadge.style.display = 'none'; return; }
@@ -2521,13 +2327,9 @@
       const myGrades = allGrades.filter(g => isSamePerson(currentUser.name, g['Ученик'] || ''));
       const bySubject = {};
       myGrades.forEach(g => {
-        const subj = String(g['Предмет'] || 'Предмет').trim();
-        const val = String(g['Оценка'] || '').trim().toUpperCase();
-        const isAbs = val === 'Н' || val === 'H';
-        const weight = isAbs ? 0 : Number(g['Вес'] || 5);
-        const numVal = Number(val);
-        if (!bySubject[subj]) bySubject[subj] = [];
-        bySubject[subj].push({ val, numVal, weight, date: g['Дата'] || '', author: g['Выставил'] || '', isAbs });
+        const subj = String(g['Предмет'] || 'Предмет').trim(), val = String(g['Оценка'] || '').trim().toUpperCase(), isAbs = val === 'Н' || val === 'H', weight = isAbs ? 0 : Number(g['Вес'] || 5), numVal = Number(val);
+        if (!bySubject[subj]) bySubject[subj] = { sum: 0, weights: 0, count: 0 };
+        if (!isAbs && !isNaN(numVal) && weight > 0) { bySubject[subj].sum += numVal * weight; bySubject[subj].weights += weight; bySubject[subj].count += 1; }
       });
 
       const shopState = getMyShopState();
@@ -2657,8 +2459,7 @@
 
     function renderLeaderboard() {
       const listEl = document.getElementById('leaderboard-list'); listEl.innerHTML = '';
-      const myClass = normalizeClassStr(currentUser ? currentUser.className : '');
-      const myShopState = getMyShopState();
+      const myClass = normalizeClassStr(currentUser ? currentUser.className : ''), myShopState = getMyShopState();
 
       if (currentLeaderboardMode === 'classes') {
         globalClassBattle.forEach((cls, idx) => {
@@ -2746,9 +2547,15 @@
       if (!itemClass) return false;
       if (itemClass !== 'ВСЕ' && itemClass !== 'ОБЩЕЕ' && itemClass !== userClass) return false;
       if (isStarosta()) return true;
+
       const itemGroup = String(item['Группа'] || item['группа'] || '').trim();
       const userGroup = String(currentUser.group || '1').trim();
       if (itemGroup && itemGroup !== '0' && itemGroup !== userGroup) return false;
+
+      const itemGender = String(item['Пол'] || item['пол'] || '').trim().toLowerCase();
+      const userGender = String(currentUser.gender || '').trim().toLowerCase();
+      if (itemGender && userGender && itemGender !== userGender) return false;
+
       return true;
     }
 
@@ -2767,17 +2574,13 @@
 
     function getFilteredNews() { return allNews.filter(item => matchesCurrentClass(item, true)); }
 
-    /* 9. ТАЙМЕР ЗВОНКОВ + УРОКИ ДО КАНИКУЛ */
     function updateBellTimer() {
-      const timerEl = document.getElementById('timer-status');
-      const now = new Date();
+      const timerEl = document.getElementById('timer-status'), now = new Date();
       if (now.getDay() === 0 || now.getDay() === 6) { timerEl.innerHTML = `🎉 Выходной день • Отдыхаем!`; return; }
-      const monthsRu = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-      const textVar = `${now.getDate()} ${monthsRu[now.getMonth()]}`.toLowerCase();
-      const todayLessons = allItems.filter(item => matchesUserProfile(item) && cleanDateStr(item['Дата'] || '').toLowerCase().includes(textVar));
+      const todayInfo = { dayNumber: now.getDate(), dateObj: now, padded: `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}`, unpadded: `${now.getDate()}.${now.getMonth() + 1}` };
+      const todayLessons = allItems.filter(item => matchesUserProfile(item) && isLessonOnDate(item, todayInfo));
       if (!todayLessons.length) { timerEl.innerHTML = `✨ На сегодня уроков нет!`; return; }
-      const curMin = now.getHours() * 60 + now.getMinutes();
-      const bells = BELL_SCHEDULE.slice(0, todayLessons.length);
+      const curMin = now.getHours() * 60 + now.getMinutes(), bells = BELL_SCHEDULE.slice(0, todayLessons.length);
       if (curMin < bells[0].startM) { timerEl.innerHTML = `☕ До 1-го урока: <b>${bells[0].startM - curMin} мин</b>`; return; }
       if (curMin >= bells[bells.length - 1].endM) { timerEl.innerHTML = `✨ Все уроки закончились (${todayLessons.length} ур.)`; return; }
       for (let i = 0; i < bells.length; i++) {
@@ -2787,11 +2590,9 @@
 
     function updateVacationCountdown() {
       const today = new Date(); today.setHours(0, 0, 0, 0);
-      const diffDays = Math.max(0, Math.ceil((VACATION_DATE - today) / (1000 * 60 * 60 * 24)));
-      const schoolDaysApprox = Math.floor(diffDays * (5 / 7));
-      const lessonsApprox = schoolDaysApprox * 6;
-      const counterEl = document.getElementById('vacation-countdown');
-      counterEl.innerText = diffDays > 0 ? `${diffDays} дн. (~${lessonsApprox} ур.)` : `Каникулы! ⛷️`;
+      const diffDays = Math.max(0, Math.ceil((VACATION_DATE - today) / 86400000));
+      const lessonsApprox = Math.floor(diffDays * (5 / 7)) * 6;
+      document.getElementById('vacation-countdown').innerText = diffDays > 0 ? `${diffDays} дн. (~${lessonsApprox} ур.)` : `Каникулы! ⛷️`;
     }
 
     function checkBirthdays() {
@@ -2800,17 +2601,15 @@
       if (!list.length) { banner.style.display = 'none'; return; }
       const now = new Date(), todayZero = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const parsed = list.map(b => {
-        const ddmm = normalizeDateToDDMM(cleanDateStr(b['Дата'] || ''));
-        const parts = ddmm.split('.');
+        const ddmm = normalizeDateToDDMM(cleanDateStr(b['Дата'] || '')), parts = ddmm.split('.');
         let daysUntil = 9999;
         if (parts.length === 2) {
           let nextB = new Date(todayZero.getFullYear(), Number(parts[1]) - 1, Number(parts[0]));
           if (nextB < todayZero) nextB = new Date(todayZero.getFullYear() + 1, Number(parts[1]) - 1, Number(parts[0]));
-          daysUntil = Math.round((nextB - todayZero) / (1000 * 60 * 60 * 24));
+          daysUntil = Math.round((nextB - todayZero) / 86400000);
         }
         return { name: b['Имя'] || 'Ученик', displayDate: ddmm, daysUntil };
       }).sort((a, b) => a.daysUntil - b.daysUntil);
-
       banner.style.display = 'flex';
       const nearest = parsed[0];
       textEl.innerHTML = nearest.daysUntil === 0 ? `🎉 Сегодня ДР у: <b>${nearest.name}</b>! 🎂` : `🎂 Ближайший ДР (${currentUser ? currentUser.className : '8А'}): <b>${nearest.name}</b> (${nearest.displayDate})`;
@@ -2861,8 +2660,7 @@
     async function loadData(force = false) {
       if (!currentUser || !savedAuth) { checkAuth(); return; }
       updateProfileUI();
-      const loader = document.getElementById('loader');
-      const userClass = normalizeClassStr(currentUser.className || '');
+      const loader = document.getElementById('loader'), userClass = normalizeClassStr(currentUser.className || '');
       const cached = localStorage.getItem(`${CACHE_KEY}_${userClass}`);
       let hasCached = false;
       if (cached) { try { applyDataToApp(JSON.parse(cached)); loader.style.display = 'none'; hasCached = true; } catch (e) {} }
@@ -3056,13 +2854,9 @@
       const curDuty = allDuty.find(d => matchesCurrentClass(d, false) && cleanDateStr(d['Дата'] || '').toLowerCase().includes(textVar));
       if (curDuty) { dutyBanner.style.display = 'flex'; document.getElementById('duty-names').innerText = curDuty['Дежурные'] || '—'; } else dutyBanner.style.display = 'none';
 
-      const dayLessons = allItems.filter(item => {
-        if (!matchesUserProfile(item)) return false;
-        const rawDate = cleanDateStr(item['Дата'] || '').toLowerCase();
-        return rawDate === textVar || rawDate.includes(selectedDateInfo.padded) || rawDate.includes(selectedDateInfo.unpadded);
-      });
-
+      const dayLessons = allItems.filter(item => matchesUserProfile(item) && isLessonOnDate(item, selectedDateInfo));
       currentRenderedDayLessons = dayLessons;
+
       if (!dayLessons.length) {
         updateHomeworkProgressBar(0, 0); shareWrapper.style.display = 'none';
         const dow = selectedDateInfo.dateObj.getDay();
