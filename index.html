@@ -1779,34 +1779,56 @@
       renderThemeSelector();
     }
 
-    function renderStudentProfileGrades() {
-      if (!currentUser || isTeacher()) return;
-      const myGrades = allGrades.filter(g => isSamePerson(currentUser.name, g['Ученик'] || ''));
-      const bySubject = {};
-      myGrades.forEach(g => {
-        const subj = String(g['Предмет'] || 'Предмет').trim(), val = String(g['Оценка'] || '').trim().toUpperCase(), isAbs = val === 'Н' || val === 'H', weight = isAbs ? 0 : Number(g['Вес'] || 5), numVal = Number(val);
-        if (!bySubject[subj]) bySubject[subj] = { sum: 0, weights: 0, count: 0 };
-        if (!isAbs && !isNaN(numVal) && weight > 0) { bySubject[subj].sum += numVal * weight; bySubject[subj].weights += weight; bySubject[subj].count += 1; }
-      });
+  function renderStudentProfileGrades() {
+  if (!currentUser || isTeacher()) return;
+  const myGrades = allGrades.filter(g => isSamePerson(currentUser.name, g['Ученик'] || ''));
+  const bySubject = {};
+  myGrades.forEach(g => {
+    const subj = String(g['Предмет'] || 'Предмет').trim();
+    const val = String(g['Оценка'] || '').trim().toUpperCase();
+    const isAbs = val === 'Н' || val === 'H';
+    const weight = isAbs ? 0 : Number(g['Вес'] || 5);
+    const numVal = Number(val);
+    if (!Array.isArray(bySubject[subj])) bySubject[subj] = [];
+    bySubject[subj].push({
+      val,
+      numVal,
+      weight,
+      date: g['Дата'] || '',
+      author: g['Выставил'] || '',
+      isAbs
+    });
+  });
 
-      const shopState = getMyShopState();
-      document.getElementById('prof-total-xp').innerText = `${shopState.earnedXP} XP (Баланс: ${shopState.availableXP} XP)`;
-      const subjListEl = document.getElementById('prof-subjects-list'); subjListEl.innerHTML = '';
-      const subjects = Object.keys(bySubject).sort();
-      if (!subjects.length) { subjListEl.innerHTML = '<div style="color:var(--hint); font-size:13px;">Оценок пока нет ✨</div>'; return; }
+  const shopState = getMyShopState();
+  document.getElementById('prof-total-xp').innerText = `${shopState.earnedXP} XP (Баланс: ${shopState.availableXP} XP)`;
+  const subjListEl = document.getElementById('prof-subjects-list');
+  subjListEl.innerHTML = '';
+  const subjects = Object.keys(bySubject).sort();
+  if (!subjects.length) {
+    subjListEl.innerHTML = '<div style="color:var(--hint); font-size:13px;">Оценок пока нет ✨</div>';
+    return;
+  }
 
-      subjects.forEach(subj => {
-        const items = bySubject[subj];
-        let sum = 0, weights = 0;
-        items.forEach(it => { if (!it.isAbs && !isNaN(it.numVal) && it.weight > 0) { sum += it.numVal * it.weight; weights += it.weight; } });
-        const avg = weights > 0 ? (sum / weights).toFixed(2) : '—';
-        const badgeClass = avg !== '—' ? getGradePillClass(Number(avg)) : 'avg-5';
-        const card = document.createElement('div'); card.className = 'subject-avg-card'; card.onclick = () => openSubjectCalcModal(subj, items);
-        card.innerHTML = `<div><div style="font-weight: 700; font-size: 14px;">${subj}</div><div style="font-size: 11px; color: var(--hint);">Записей: ${items.length} • Нажми для прогноза</div></div><div class="avg-pill ${badgeClass}">${avg}</div>`;
-        subjListEl.appendChild(card);
-      });
-    }
-
+  subjects.forEach(subj => {
+    const items = Array.isArray(bySubject[subj]) ? bySubject[subj] : [];
+    let sum = 0;
+    let weights = 0;
+    items.forEach(it => {
+      if (!it.isAbs && !isNaN(it.numVal) && it.weight > 0) {
+        sum += it.numVal * it.weight;
+        weights += it.weight;
+      }
+    });
+    const avg = weights > 0 ? (sum / weights).toFixed(2) : '—';
+    const badgeClass = avg !== '—' ? getGradePillClass(Number(avg)) : 'avg-5';
+    const card = document.createElement('div');
+    card.className = 'subject-avg-card';
+    card.onclick = () => openSubjectCalcModal(subj, items);
+    card.innerHTML = `<div><div style="font-weight: 700; font-size: 14px;">${subj}</div><div style="font-size: 11px; color: var(--hint);">Записей: ${items.length} • Нажми для прогноза</div></div><div class="avg-pill ${badgeClass}">${avg}</div>`;
+    subjListEl.appendChild(card);
+  });
+}
     function openSubjectCalcModal(subjName, gradesItems) { activeCalcSubject = subjName; activeCalcRealGrades = gradesItems.slice(); activeCalcSimGrades = []; document.getElementById('calc-subject-title').innerText = subjName; recalcSubjectForecast(); document.getElementById('subject-calc-modal').classList.add('open'); }
     function closeSubjectCalcModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('subject-calc-modal').classList.remove('open'); }
     function selectSimGrade(val, btnEl) { selectedSimGradeVal = val; document.querySelectorAll('#subject-calc-modal .sim-g-btn').forEach(b => b.classList.remove('selected')); btnEl.classList.add('selected'); }
