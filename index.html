@@ -17,19 +17,19 @@
   <style>
     :root {
       --bg: #070d17;
-      --bg-glow: rgba(56, 189, 248, 0.26);
+      --bg-glow: rgba(56, 189, 248, 0.28);
       --bg-sunset:
         radial-gradient(circle at 15% 5%, rgba(56, 189, 248, 0.36), transparent 46%),
         radial-gradient(circle at 85% 18%, rgba(99, 102, 241, 0.34), transparent 50%),
         radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.24), transparent 58%);
       --card-bg: rgba(17, 29, 48, 0.66);
       --card-border: rgba(125, 211, 252, 0.34);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 22px rgba(56, 189, 248, 0.14);
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 22px rgba(56, 189, 248, 0.16);
       --text: #f0f9ff;
       --hint: #93afd1;
       --accent: #38bdf8;
       --accent-dark: #0284c7;
-      --accent-glow: rgba(56, 189, 248, 0.62);
+      --accent-glow: rgba(56, 189, 248, 0.65);
       --gold: #7dd3fc;
       --gold-glow: rgba(125, 211, 252, 0.58);
       --btn-text: #06121e;
@@ -300,13 +300,6 @@
     .changelog-date { font-size: 11px; color: var(--hint); font-weight: 600; }
     .changelog-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; color: var(--text); opacity: 0.92; }
 
-    .nps-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 4px; }
-    .nps-btn { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--card-border); color: var(--text); font-weight: 800; font-size: 13px; padding: 8px 0; border-radius: 9px; cursor: pointer; }
-    .nps-btn.active { background: linear-gradient(145deg, var(--accent), var(--accent-dark)); color: var(--btn-text); border-color: var(--gold); box-shadow: 0 0 14px var(--accent-glow); }
-    .chip-select-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    .choice-chip { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--card-border); color: var(--text); font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 9px; cursor: pointer; }
-    .choice-chip.active { background: var(--bg-glow); border-color: var(--gold); color: var(--gold); box-shadow: 0 0 12px var(--gold-glow); }
-
     .flashcard-box { background: var(--bg-glow); border: 1px solid var(--gold); box-shadow: 0 0 22px var(--gold-glow); border-radius: 14px; padding: 16px 14px; text-align: center; cursor: pointer; min-height: 110px; display: flex; flex-direction: column; justify-content: center; gap: 6px; margin-bottom: 10px; }
     .note-bank-item { background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border); box-shadow: 0 0 12px var(--bg-glow); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
     .like-chip { background: var(--bg-glow); border: 1px solid var(--card-border); color: var(--gold); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; cursor: pointer; }
@@ -417,7 +410,7 @@
       </div>
       <span id="sync-status-tag" class="sync-status-tag"></span>
     </div>
-    
+
     <div class="top-actions">
       <div class="icon-btn" id="advent-header-btn" onclick="openAdventModal()" title="Новогодний Адвент-календарь">
         🎁
@@ -485,59 +478,6 @@
 
   <div id="loader" class="loader" style="display: none;">Синхронизация с таблицей...</div>
   <div id="cards-container" class="cards-container"></div>
-
-  <!-- МОДАЛКА: ОПРОС О ВНЕДРЕНИИ ДНЕВНИКА -->
-  <div id="school-survey-modal" class="modal-overlay" onclick="closeSchoolSurveyModal(event)">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header">
-        <h3>📊 Опрос о внедрении</h3>
-        <button class="close-btn" onclick="closeSchoolSurveyModal()">✕</button>
-      </div>
-
-      <form onsubmit="submitSchoolSurvey(event)" style="overflow-y: auto; max-height: 68vh; padding-right: 2px;">
-        <div class="detail-item" style="padding: 9px 11px;">
-          <div class="detail-label">Участник (ФИ и класс подставляются автоматически)</div>
-          <div id="survey-auto-identity" class="detail-val" style="font-weight: 700; color: var(--gold);">—</div>
-        </div>
-
-        <div class="form-group">
-          <label>1. Насколько вероятно, что порекомендуешь дневник другим? (0–10)</label>
-          <div id="survey-nps-grid" class="nps-grid"></div>
-        </div>
-
-        <div class="form-group">
-          <label>2. Удобнее ли следить за расписанием и ДЗ рядом с NetSchool?</label>
-          <div id="survey-netschool-chips" class="chip-select-row">
-            <button type="button" class="choice-chip active" onclick="selectSurveyChoice('netschool', 'Да, намного удобнее', this)">Да, намного удобнее</button>
-            <button type="button" class="choice-chip" onclick="selectSurveyChoice('netschool', 'Скорее да', this)">Скорее да</button>
-            <button type="button" class="choice-chip" onclick="selectSurveyChoice('netschool', 'Одинаково', this)">Одинаково</button>
-            <button type="button" class="choice-chip" onclick="selectSurveyChoice('netschool', 'Неудобно', this)">Неудобно</button>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>3. Чего не хватает или что стоит улучшить?</label>
-          <textarea id="survey-improve" class="note-textarea" style="height: 62px;" placeholder="Какие функции добавить или доработать..."></textarea>
-        </div>
-
-        <div class="form-group">
-          <label>4. Что лишнее и стоило бы убрать?</label>
-          <textarea id="survey-remove" class="note-textarea" style="height: 62px;" placeholder="Что кажется лишним, мешает или не нужно..."></textarea>
-        </div>
-
-        <div class="form-group">
-          <label>5. Можно показать ответ завучу при обсуждении внедрения?</label>
-          <div id="survey-consent-chips" class="chip-select-row">
-            <button type="button" class="choice-chip active" onclick="selectSurveyChoice('consent', 'Да, с именем и классом', this)">Да, с именем и классом</button>
-            <button type="button" class="choice-chip" onclick="selectSurveyChoice('consent', 'Только анонимно', this)">Только анонимно</button>
-          </div>
-        </div>
-
-        <div id="survey-status-msg" style="font-size: 12px; color: #34d399; margin-bottom: 6px; display: none;"></div>
-        <button type="submit" id="survey-submit-btn" class="submit-btn">Отправить ответ</button>
-      </form>
-    </div>
-  </div>
 
   <!-- МОДАЛКА: БАНК КОНСПЕКТОВ -->
   <div id="notes-bank-modal" class="modal-overlay" onclick="closeNotesBankModal(event)">
@@ -662,10 +602,6 @@
             📑 Табель четверти
           </button>
         </div>
-
-        <button type="button" class="teacher-action-btn" style="margin-top: 0; margin-bottom: 10px; border-color: #fbbf24; color: #fde68a;" onclick="closeProfileModal(); openSchoolSurveyModal();">
-          📊 Опрос о внедрении (0–10)
-        </button>
 
         <div class="detail-item">
           <div class="detail-label">🎨 Мои темы и эффекты</div>
@@ -945,7 +881,7 @@
       <div id="grades-lesson-header" style="font-size: 13px; color: var(--hint); margin-bottom: 10px;">—</div>
       <div class="form-group"><label>Вес</label><select id="grade-weight-select" class="form-input"><option value="3">Вес 3</option><option value="5" selected>Вес 5</option><option value="7">Вес 7</option><option value="10">Вес 10</option></select></div>
       <div id="grades-students-list" style="overflow-y: auto; max-height: 45vh; margin-bottom: 12px;"></div>
-      <button class="submit-btn" id="save-grades-btn" onclick="submitGrades()">Сохранить оценки</button>
+      <button type="button" class="submit-btn" id="save-grades-btn" onclick="submitGrades()">Сохранить оценки</button>
     </div>
   </div>
 
@@ -974,7 +910,7 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzoRZ_Fd9Yv2FJq79lpF4HPg-NETJm4gSCqLVxU7_6pp2CHNON2A09U1X0eYRE4cyQ5/exec';
     const EVENT_CREATOR_LOGIN = 'yurkov998';
     const DEV_FULL_NAME = 'Юрков Максим';
-    const CACHE_KEY = 'diary_cached_data_v31_glow_survey';
+    const CACHE_KEY = 'diary_cached_data_v32_fixed';
 
     const GRADE_THRESHOLDS = { 5: 4.56, 4: 3.56, 3: 2.56 };
 
@@ -1005,12 +941,12 @@
 
     const APP_CHANGELOG = [
       {
-        version: 'v3.3 — Усиленное свечение во всех темах и опросник',
+        version: 'v3.4 — Свечение во всех темах, Конспекты и Карточки',
         date: '09.12.2026',
         changes: [
-          'Добавлено более яркое свечение фонов, карточек и кнопок во всех темах.',
-          'Добавлен встроенный опрос с оценкой 0–10, вопросами про улучшения и то, что стоит убрать, с авто-подстановкой ФИ и класса.',
-          'Сохранены Банк конспектов, Флеш-карточки и счётчик уроков до каникул.'
+          'Усилено свечение во всех темах оформления.',
+          'Добавлены «Банк конспектов» и «Флеш-карточки» в карточках уроков.',
+          'Добавлен счётчик уроков до зимних каникул.'
         ]
       }
     ];
@@ -1209,111 +1145,18 @@
     let currentEditingLessonKey = null, currentTeacherLessonItem = null, currentLeaderboardMode = 'all', currentAbsenceFilterClass = 'ALL';
     let activeCalcSubject = '', activeCalcRealGrades = [], activeCalcSimGrades = [], selectedSimGradeVal = 5, selectedFeedbackRating = 5;
     let activeBankSubject = '', activeFlashSubject = '', flashcardsList = [], flashIndex = 0, flashShowingBack = false;
-    let surveyNpsScore = 9, surveyChoices = { netschool: 'Да, намного удобнее', consent: 'Да, с именем и классом' };
 
     let currentUser = JSON.parse(localStorage.getItem('diary_current_user') || 'null');
     let savedAuth = JSON.parse(localStorage.getItem('diary_auth_creds') || 'null');
     let selectedThemeId = localStorage.getItem('diary_selected_theme') || 'default';
     let selectedParticlesStr = localStorage.getItem('diary_selected_particles') || 'default';
 
-    function isTeacher() { return currentUser && currentUser.role === 'teacher'; }
-    function isStarosta() { return currentUser && currentUser.role === 'starosta'; }
+    function isTeacher() { return Boolean(currentUser && currentUser.role === 'teacher'); }
+    function isStarosta() { return Boolean(currentUser && currentUser.role === 'starosta'); }
     function isManager() { return isTeacher() || isStarosta(); }
-    function isAdminCreator() { return savedAuth && String(savedAuth.login || '').trim().toLowerCase() === EVENT_CREATOR_LOGIN.toLowerCase(); }
+    function isAdminCreator() { return Boolean(savedAuth && String(savedAuth.login || '').trim().toLowerCase() === EVENT_CREATOR_LOGIN.toLowerCase()); }
     function isDevAccount(personName) { return isSamePerson(personName, DEV_FULL_NAME); }
     function getGradePillClass(numAvg) { return numAvg < GRADE_THRESHOLDS[3] ? 'avg-2' : (numAvg < GRADE_THRESHOLDS[4] ? 'avg-3' : (numAvg < GRADE_THRESHOLDS[5] ? 'avg-4' : 'avg-5')); }
-
-    /* ОПРОС О ВНЕДРЕНИИ ДНЕВНИКА */
-    function openSchoolSurveyModal() {
-      const nameVal = currentUser ? currentUser.name : 'Гость';
-      const classVal = normalizeClassStr(currentUser ? currentUser.className : '—') || '—';
-      document.getElementById('survey-auto-identity').innerText = `${nameVal} • ${classVal}`;
-
-      const npsGrid = document.getElementById('survey-nps-grid');
-      npsGrid.innerHTML = '';
-      for (let n = 0; n <= 10; n++) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = `nps-btn ${surveyNpsScore === n ? 'active' : ''}`;
-        b.innerText = String(n);
-        b.onclick = () => {
-          surveyNpsScore = n;
-          npsGrid.querySelectorAll('.nps-btn').forEach(el => el.classList.toggle('active', Number(el.innerText) === n));
-        };
-        npsGrid.appendChild(b);
-      }
-
-      const statusEl = document.getElementById('survey-status-msg');
-      const doneKey = `diary_survey_done_${normalizePersonName(nameVal)}_${classVal}`;
-      if (localStorage.getItem(doneKey)) {
-        statusEl.style.display = 'block';
-        statusEl.innerText = '✓ Вы уже отправляли ответ (можно отправить обновлённый).';
-      } else {
-        statusEl.style.display = 'none';
-      }
-
-      document.getElementById('school-survey-modal').classList.add('open');
-    }
-
-    function closeSchoolSurveyModal(e) {
-      if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return;
-      document.getElementById('school-survey-modal').classList.remove('open');
-    }
-
-    function selectSurveyChoice(groupKey, val, btnEl) {
-      surveyChoices[groupKey] = val;
-      const parentId = groupKey === 'netschool' ? 'survey-netschool-chips' : 'survey-consent-chips';
-      document.querySelectorAll(`#${parentId} .choice-chip`).forEach(el => el.classList.remove('active'));
-      btnEl.classList.add('active');
-    }
-
-    async function submitSchoolSurvey(e) {
-      e.preventDefault();
-      const btn = document.getElementById('survey-submit-btn');
-      btn.innerText = 'Отправка...';
-      btn.disabled = true;
-
-      const realName = currentUser ? currentUser.name : 'Гость';
-      const realClass = normalizeClassStr(currentUser ? currentUser.className : '—') || '—';
-      const isAnon = surveyChoices.consent === 'Только анонимно';
-      const imp = document.getElementById('survey-improve').value.trim();
-      const rem = document.getElementById('survey-remove').value.trim();
-
-      const commentText = [
-        `[ОПРОС О ВНЕДРЕНИИ] Рекомендация: ${surveyNpsScore}/10`,
-        `NetSchool: ${surveyChoices.netschool}`,
-        `Улучшить: ${imp || '—'}`,
-        `Убрать/лишнее: ${rem || '—'}`,
-        `Согласие: ${surveyChoices.consent}`
-      ].join(' | ');
-
-      try {
-        await fetch(API_URL, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'sendFeedback',
-            userName: isAnon ? 'Анонимно' : realName,
-            userClass: isAnon ? 'Анонимно' : realClass,
-            rating: Math.max(1, Math.min(5, Math.round(surveyNpsScore / 2) || 1)),
-            comment: commentText
-          })
-        });
-        localStorage.setItem(`diary_survey_done_${normalizePersonName(realName)}_${realClass}`, '1');
-        btn.innerText = 'Ответ сохранён! ✓';
-        setTimeout(() => {
-          closeSchoolSurveyModal();
-          btn.innerText = 'Отправить ответ';
-          btn.disabled = false;
-          document.getElementById('survey-improve').value = '';
-          document.getElementById('survey-remove').value = '';
-          showToastNotification('📊 Спасибо за участие в опросе!');
-        }, 700);
-      } catch (err) {
-        alert('Ошибка сети при отправке опроса');
-        btn.innerText = 'Отправить ответ';
-        btn.disabled = false;
-      }
-    }
 
     /* БАНК КОНСПЕКТОВ */
     function getBankStorageKey(subj) {
@@ -2283,6 +2126,7 @@
     }
 
     function applyDataToApp(data) {
+      if (!data || typeof data !== 'object') return;
       allItems = data.schedule || []; allNews = data.announcements || []; allDuty = data.duty || []; allBirthdays = data.birthdays || [];
       allStudents = data.students || []; allGrades = data.grades || []; allAbsences = data.absences || []; allEvents = data.events || [];
       allPurchases = data.purchases || []; globalTop50 = data.globalTop50 || []; globalClassBattle = data.globalClassBattle || []; allSchoolClasses = data.allClasses || [];
@@ -2319,7 +2163,7 @@
       if (!hasCached) loader.style.display = 'block';
       updateSyncTag('syncing');
       try {
-        const res = await fetch(`${API_URL}?class=${encodeURIComponent(userClass)}${force ? '&fresh=1' : ''}&t=${Date.now()}`);
+        const res = await fetch(`${API_URL}?class=${encodeURIComponent(userClass)}${force ? '&fresh=1' : ''}&t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
         loader.style.display = 'none';
         if (cached) try { checkAndNotifyChanges(JSON.parse(cached), data); } catch (e) {}
@@ -2499,6 +2343,7 @@
 
     function renderLessons() {
       const container = document.getElementById('cards-container'), shareWrapper = document.getElementById('share-hw-wrapper');
+      if (!selectedDateInfo) return;
       const monthsRu = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
       const textVar = `${selectedDateInfo.dayNumber} ${monthsRu[selectedDateInfo.dateObj.getMonth()]}`.toLowerCase();
 
@@ -2509,7 +2354,7 @@
       const dayLessons = allItems.filter(item => {
         if (!matchesUserProfile(item)) return false;
         const rawDate = cleanDateStr(item['Дата'] || item['дата'] || '').toLowerCase();
-        if (rawDate === textDateVariant) return true;
+        if (rawDate === textVar) return true;
         return new RegExp(`(^|[^0-9])${selectedDateInfo.unpadded.replace('.', '\\.')}([^0-9]|$)`).test(rawDate) || new RegExp(`(^|[^0-9])${selectedDateInfo.padded.replace('.', '\\.')}([^0-9]|$)`).test(rawDate);
       });
 
