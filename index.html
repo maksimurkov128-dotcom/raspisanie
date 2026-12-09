@@ -1,545 +1,4 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Школьное расписание</title>
-
-  <link rel="icon" type="image/png" href="./icon.png">
-  <link rel="apple-touch-icon" href="./icon.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Расписание">
-  <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#070d17">
-
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root {
-      --bg: #070d17;
-      --bg-glow: rgba(56, 189, 248, 0.26);
-      --bg-sunset:
-        radial-gradient(circle at 15% 5%, rgba(56, 189, 248, 0.36), transparent 46%),
-        radial-gradient(circle at 85% 18%, rgba(99, 102, 241, 0.34), transparent 50%),
-        radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.24), transparent 58%);
-      --card-bg: rgba(17, 29, 48, 0.66);
-      --card-border: rgba(125, 211, 252, 0.34);
-      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 22px rgba(56, 189, 248, 0.14);
-      --text: #f0f9ff;
-      --hint: #93afd1;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --accent-glow: rgba(56, 189, 248, 0.62);
-      --gold: #7dd3fc;
-      --gold-glow: rgba(125, 211, 252, 0.58);
-      --btn-text: #06121e;
-      --danger: #f43f5e;
-      --green: #10b981;
-      --green-glow: rgba(16, 185, 129, 0.55);
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { max-width: 100%; overflow-x: hidden; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
-      background-color: var(--bg);
-      background-image: var(--bg-sunset);
-      background-attachment: fixed;
-      color: var(--text);
-      margin: 0;
-      padding: 16px 12px 44px 12px;
-      min-height: 100vh;
-      position: relative;
-      width: 100%;
-    }
-
-    .leaves-container { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; contain: strict; }
-    .leaf { position: absolute; top: 0; user-select: none; opacity: 0.45; filter: drop-shadow(0 0 6px var(--accent-glow)); will-change: transform; animation: fallGpu linear infinite; }
-
-    @keyframes fallGpu {
-      0% { transform: translate3d(0, -40px, 0) rotate(0deg); }
-      50% { transform: translate3d(25px, 50vh, 0) rotate(180deg); }
-      100% { transform: translate3d(0, 105vh, 0) rotate(360deg); }
-    }
-
-    .leaf:nth-child(1) { left: 10%; font-size: 18px; animation-duration: 14s; }
-    .leaf:nth-child(2) { left: 32%; font-size: 22px; animation-duration: 18s; animation-delay: -4s; opacity: 0.32; }
-    .leaf:nth-child(3) { left: 58%; font-size: 16px; animation-duration: 13s; animation-delay: -8s; }
-    .leaf:nth-child(4) { left: 82%; font-size: 20px; animation-duration: 16s; animation-delay: -2s; opacity: 0.36; }
-
-    .header-top, .info-banners, .week-segmented, .days-grid, #cards-container, #loader, #duty-banner, #progress-wrapper, #share-hw-wrapper, #events-banner-container { position: relative; z-index: 1; }
-
-    .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 4px; gap: 6px; width: 100%; }
-    .header-left { display: flex; align-items: center; min-width: 0; flex: 1; gap: 5px; }
-
-    .profile-btn {
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
-      box-shadow: var(--glass-highlight), 0 0 18px var(--bg-glow);
-      color: var(--gold);
-      font-weight: 700; font-size: 13px; padding: 6px 10px; border-radius: 13px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px; user-select: none; max-width: 100%; white-space: nowrap;
-    }
-    .profile-btn:active { transform: scale(0.94); }
-    .profile-btn.teacher-badge-btn { border-color: rgba(88, 166, 255, 0.65); color: #79c0ff; box-shadow: 0 0 18px rgba(88, 166, 255, 0.3); }
-    .profile-btn.starosta-badge-btn { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 18px var(--gold-glow); }
-
-    #profile-btn-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 105px; }
-
-    .sync-status-tag { font-size: 10px; color: var(--hint); background: var(--bg-glow); border: 1px solid var(--card-border); padding: 3px 6px; border-radius: 8px; white-space: nowrap; transition: color 0.2s; }
-    .sync-status-tag.synced { color: #52b788; }
-
-    .top-actions { display: flex; gap: 5px; flex-shrink: 0; }
-    .icon-btn {
-      position: relative;
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
-      box-shadow: var(--glass-highlight), 0 0 15px var(--bg-glow);
-      color: var(--text);
-      width: 35px; height: 35px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      font-size: 15px; cursor: pointer; user-select: none; flex-shrink: 0;
-    }
-    .icon-btn:active { transform: scale(0.92); }
-    .icon-btn.advent-pulse { border-color: #fbbf24; box-shadow: 0 0 18px rgba(251, 191, 36, 0.55); }
-
-    .spin-anim { animation: spin 0.7s linear infinite; }
-    @keyframes spin { 100% { transform: rotate(360deg); } }
-
-    .news-badge { position: absolute; top: -4px; right: -4px; background: var(--accent); color: var(--btn-text); font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 10px; border: 2px solid var(--bg); display: none; box-shadow: 0 0 10px var(--accent-glow); }
-    .absence-badge { position: absolute; top: -4px; right: -4px; background: #58a6ff; color: #0b131e; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 10px; border: 2px solid var(--bg); display: none; }
-    .advent-dot { position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; background: #ef4444; border-radius: 50%; border: 1.5px solid var(--bg); display: none; box-shadow: 0 0 8px rgba(239, 68, 68, 0.8); }
-
-    .info-banners { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
-    .banner-pill {
-      border-radius: 14px; padding: 9px 13px; display: flex; align-items: center; justify-content: space-between; font-size: 13px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: var(--glass-highlight), 0 8px 26px rgba(0, 0, 0, 0.3), 0 0 18px var(--bg-glow);
-    }
-    .lesson-timer-banner { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: var(--text); box-shadow: var(--glass-highlight), 0 0 20px var(--green-glow); }
-    .vacation-banner { background: var(--card-bg); border: 1px solid var(--card-border); }
-    .bday-banner { background: var(--card-bg); border: 1px solid var(--gold); color: var(--text); display: none; box-shadow: var(--glass-highlight), 0 0 20px var(--gold-glow); }
-    .bday-banner.today-bday { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); border-color: var(--gold); color: var(--btn-text); font-weight: 600; box-shadow: 0 0 24px var(--accent-glow); }
-
-    .advent-banner {
-      background: linear-gradient(135deg, rgba(19, 42, 36, 0.78), rgba(15, 29, 46, 0.78));
-      border: 1px solid rgba(251, 191, 36, 0.75);
-      box-shadow: var(--glass-highlight), 0 0 22px rgba(251, 191, 36, 0.35);
-      color: #fef3c7;
-      cursor: pointer;
-    }
-
-    .event-card-banner {
-      background: var(--card-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--gold); box-shadow: var(--glass-highlight), 0 0 22px var(--gold-glow);
-      border-radius: 15px; padding: 10px 12px; margin-bottom: 12px;
-    }
-    .event-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
-    .event-title { font-size: 13px; font-weight: 800; color: var(--gold); text-shadow: 0 0 10px var(--gold-glow); }
-    .event-reward-pill { font-size: 10px; font-weight: 700; background: var(--bg-glow); border: 1px solid var(--gold); color: var(--gold); padding: 2px 7px; border-radius: 8px; white-space: nowrap; }
-    .event-desc { font-size: 12px; color: var(--text); opacity: 0.92; line-height: 1.35; margin-bottom: 7px; }
-    .event-progress-row { display: flex; align-items: center; gap: 8px; }
-    .event-progress-track { flex: 1; height: 6px; background: rgba(0, 0, 0, 0.4); border-radius: 6px; overflow: hidden; }
-    .event-progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--accent)); box-shadow: 0 0 10px var(--accent-glow); border-radius: 6px; transition: width 0.3s ease; }
-    .event-progress-fill.done { background: #10b981; box-shadow: 0 0 10px var(--green-glow); }
-    .event-progress-text { font-size: 11px; font-weight: 700; color: var(--gold); white-space: nowrap; }
-
-    .gold-text { font-weight: 700; color: var(--gold); text-shadow: 0 0 10px var(--gold-glow); }
-
-    .week-segmented {
-      display: flex; background: var(--card-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border); box-shadow: var(--glass-highlight), 0 0 18px var(--bg-glow);
-      border-radius: 14px; padding: 4px; margin-bottom: 12px; gap: 4px;
-    }
-    .week-btn { flex: 1; padding: 8px 0; text-align: center; font-size: 13px; font-weight: 600; color: var(--hint); border-radius: 10px; cursor: pointer; user-select: none; }
-    .week-btn.active { background: var(--bg-glow); color: var(--gold); border: 1px solid var(--gold); box-shadow: 0 0 14px var(--gold-glow); }
-
-    .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 12px; }
-    .day-cell {
-      background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--card-border); box-shadow: var(--glass-highlight), 0 0 14px var(--bg-glow);
-      border-radius: 13px; padding: 9px 2px; text-align: center; cursor: pointer; user-select: none;
-    }
-    .day-cell:active { transform: scale(0.93); }
-    .day-cell .day-name { font-size: 11px; color: var(--hint); text-transform: uppercase; margin-bottom: 4px; font-weight: 600; }
-    .day-cell .day-num { font-size: 14px; font-weight: 700; color: var(--text); }
-    .day-cell.active { background: linear-gradient(145deg, var(--accent), var(--accent-dark)); border-color: var(--gold); box-shadow: 0 0 22px var(--accent-glow); }
-    .day-cell.active .day-name, .day-cell.active .day-num { color: var(--btn-text); }
-
-    .duty-card {
-      background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1px dashed var(--gold); box-shadow: var(--glass-highlight), 0 0 16px var(--gold-glow);
-      border-radius: 13px; padding: 8px 12px; font-size: 13px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; color: var(--text);
-    }
-    .duty-card span.names { font-weight: 700; color: var(--gold); }
-
-    .progress-box {
-      background: var(--card-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border); box-shadow: var(--glass-highlight), 0 0 18px var(--bg-glow);
-      border-radius: 14px; padding: 10px 14px; margin-bottom: 10px;
-    }
-    .progress-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
-    .progress-track { width: 100%; height: 8px; background: rgba(0, 0, 0, 0.35); border-radius: 10px; overflow: hidden; }
-    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--accent)); box-shadow: 0 0 12px var(--accent-glow); border-radius: 10px; transition: width 0.25s ease; }
-    .progress-bar-fill.all-done { background: #10b981; box-shadow: 0 0 12px var(--green-glow); }
-
-    .share-hw-btn {
-      width: 100%; background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--card-border); box-shadow: var(--glass-highlight), 0 0 16px var(--bg-glow);
-      color: var(--gold); font-size: 12px; font-weight: 700; padding: 9px 12px; border-radius: 12px; cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .share-hw-btn:active { border-color: var(--gold); }
-
-    .loader { text-align: center; padding: 30px 0; color: var(--hint); font-size: 14px; }
-    .cards-container { display: flex; flex-direction: column; gap: 10px; contain: layout style; }
-
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
-      box-shadow: var(--glass-highlight), 0 10px 28px rgba(0, 0, 0, 0.32), 0 0 20px var(--bg-glow);
-      border-radius: 16px; padding: 13px 15px; cursor: pointer; position: relative;
-    }
-    .card:active { opacity: 0.9; }
-    .card.now-active { border: 1px solid var(--green); box-shadow: var(--glass-highlight), 0 0 24px var(--green-glow); }
-    .card.has-note { border: 1px solid var(--gold); box-shadow: var(--glass-highlight), 0 0 22px var(--gold-glow); }
-    .card.is-exam-card { border: 1px solid rgba(244, 63, 94, 0.85); box-shadow: var(--glass-highlight), 0 0 22px rgba(244, 63, 94, 0.35); }
-    .card.completed { opacity: 0.55; border-color: rgba(16, 185, 129, 0.35); }
-    .card.completed .homework-text { text-decoration: line-through; color: var(--hint); }
-
-    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
-    .subject-box { display: flex; flex-direction: column; gap: 3px; }
-    .lesson-time-sub { font-size: 11px; color: var(--hint); font-weight: 600; display: flex; align-items: center; gap: 5px; }
-    .now-indicator-pill { font-size: 10px; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; padding: 1px 6px; border-radius: 6px; font-weight: 700; box-shadow: 0 0 10px var(--green-glow); }
-
-    .subject { font-size: 16px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; text-shadow: 0 0 12px var(--bg-glow); }
-    .note-indicator { font-size: 12px; color: var(--gold); }
-    .subgroup-pill { font-size: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); color: var(--text); opacity: 0.85; padding: 1px 6px; border-radius: 6px; font-weight: 600; }
-
-    .exam-badge { font-size: 10px; padding: 2px 7px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: inline-flex; align-items: center; gap: 4px; }
-    .exam-badge.kr { background: rgba(244, 63, 94, 0.22); border: 1px solid rgba(244, 63, 94, 0.75); color: #fda4af; box-shadow: 0 0 10px rgba(244, 63, 94, 0.35); }
-    .exam-badge.sr { background: var(--bg-glow); border: 1px solid var(--gold); color: var(--gold); }
-
-    .my-grade-badge { background: linear-gradient(135deg, #059669, #065f46); border: 1px solid #34d399; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 0 12px var(--green-glow); }
-    .badge-group { display: flex; gap: 6px; align-items: center; }
-    .room-badge { font-size: 11px; color: var(--gold); background: var(--bg-glow); border: 1px solid var(--card-border); box-shadow: 0 0 10px var(--bg-glow); padding: 3px 7px; border-radius: 8px; font-weight: 600; }
-    .class-tag-badge { font-size: 11px; color: var(--gold); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--gold); padding: 2px 7px; border-radius: 8px; font-weight: 700; }
-    .activ-tag-badge { font-size: 11px; color: #6ee7b7; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.45); padding: 2px 7px; border-radius: 8px; font-weight: 700; }
-    .edit-lesson-btn { background: rgba(0, 0, 0, 0.35); border: 1px solid var(--gold); color: var(--gold); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; cursor: pointer; box-shadow: 0 0 10px var(--gold-glow); }
-
-    .homework-row { display: flex; align-items: flex-start; gap: 10px; margin-top: 6px; }
-    .custom-check { margin-top: 3px; width: 18px; height: 18px; border: 2px solid var(--hint); border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
-    .card.completed .custom-check { background: var(--green); border-color: var(--green); box-shadow: 0 0 10px var(--green-glow); }
-    .custom-check::after { content: '✓'; color: #fff; font-size: 12px; display: none; }
-    .card.completed .custom-check::after { display: block; }
-
-    .homework-content { flex: 1; }
-    .homework-title { font-size: 11px; color: var(--hint); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
-    .homework-text { font-size: 14px; line-height: 1.48; color: var(--text); opacity: 0.94; white-space: pre-line; }
-    .deadline-row { margin-top: 8px; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--danger); font-weight: 600; }
-
-    .card-tools-bar { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--card-border); display: flex; gap: 7px; flex-wrap: wrap; }
-    .mini-tool-chip { background: var(--bg-glow); border: 1px solid var(--card-border); box-shadow: 0 0 12px var(--bg-glow); color: var(--gold); font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 8px; cursor: pointer; }
-    .mini-tool-chip:active { transform: scale(0.95); }
-
-    .empty-state { text-align: center; padding: 36px 16px; color: var(--hint); font-size: 14px; background: var(--card-bg); backdrop-filter: blur(16px); border: 1px dashed var(--card-border); box-shadow: var(--glass-highlight), 0 0 18px var(--bg-glow); border-radius: 16px; }
-    .weekend-state { text-align: center; padding: 36px 16px; color: var(--gold); font-size: 15px; font-weight: 600; background: var(--card-bg); backdrop-filter: blur(16px); border: 1px dashed var(--gold); box-shadow: var(--glass-highlight), 0 0 20px var(--gold-glow); border-radius: 16px; }
-
-    .modal-overlay { position: fixed; inset: 0; background: rgba(2, 6, 12, 0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 16px; }
-    .modal-overlay.open { display: flex; }
-    .modal-sheet {
-      background: var(--card-bg);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid var(--card-border);
-      box-shadow: var(--glass-highlight), 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 28px var(--bg-glow);
-      border-radius: 22px; width: 100%; max-width: 440px; max-height: 86vh; padding: 20px 18px; display: flex; flex-direction: column;
-    }
-
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-header h3 { margin: 0; font-size: 18px; color: var(--text); text-shadow: 0 0 14px var(--bg-glow); }
-    .close-btn { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--card-border); color: var(--hint); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
-
-    .detail-item { background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border); box-shadow: 0 0 14px var(--bg-glow); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; }
-    .detail-label { font-size: 11px; color: var(--hint); text-transform: uppercase; margin-bottom: 4px; font-weight: 600; }
-    .detail-val { font-size: 14px; color: var(--text); line-height: 1.4; white-space: pre-line; }
-
-    .teacher-link { display: inline-flex; align-items: center; gap: 6px; color: #58a6ff; text-decoration: none; font-weight: 600; margin-top: 4px; background: rgba(88, 166, 255, 0.12); padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(88, 166, 255, 0.35); }
-    .note-textarea { width: 100%; height: 70px; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--card-border); border-radius: 10px; padding: 8px 10px; color: var(--text); font-family: inherit; font-size: 13px; resize: none; outline: none; margin-top: 6px; }
-    .note-textarea:focus { border-color: var(--gold); box-shadow: 0 0 12px var(--gold-glow); }
-
-    .hw-chips-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-    .hw-chip { background: var(--bg-glow); border: 1px solid var(--card-border); color: var(--gold); font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 8px; cursor: pointer; user-select: none; }
-
-    .form-group { margin-bottom: 11px; display: flex; flex-direction: column; gap: 5px; }
-    .form-group label { font-size: 12px; color: var(--hint); font-weight: 600; }
-    .form-input { background: rgba(0, 0, 0, 0.32); border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 14px; outline: none; }
-    .form-input:focus { border-color: var(--gold); box-shadow: 0 0 12px var(--gold-glow); }
-
-    .submit-btn { background: linear-gradient(145deg, var(--accent), var(--accent-dark)); border: none; color: var(--btn-text); font-weight: 800; padding: 12px; border-radius: 12px; cursor: pointer; margin-top: 8px; width: 100%; box-shadow: 0 0 20px var(--accent-glow); }
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .secondary-btn { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--card-border); color: var(--text); font-weight: 600; padding: 10px; border-radius: 10px; cursor: pointer; margin-top: 6px; width: 100%; }
-    .danger-btn { background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.5); color: #fda4af; font-weight: 700; padding: 10px; border-radius: 10px; cursor: pointer; margin-top: 6px; width: 100%; }
-    .teacher-action-btn { background: var(--bg-glow); border: 1px solid var(--gold); box-shadow: 0 0 14px var(--gold-glow); color: var(--gold); font-weight: 700; padding: 11px; border-radius: 12px; cursor: pointer; margin-top: 8px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .logout-btn { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--danger); color: var(--danger); font-weight: 700; padding: 10px; border-radius: 12px; cursor: pointer; margin-top: 14px; width: 100%; }
-
-    .news-card { background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border); box-shadow: 0 0 14px var(--bg-glow); border-radius: 12px; padding: 13px; margin-bottom: 10px; }
-    .news-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .news-date { font-size: 11px; color: var(--gold); font-weight: 700; }
-    .news-text { font-size: 14px; line-height: 1.45; color: var(--text); white-space: pre-wrap; }
-
-    .changelog-card { background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border); border-left: 3px solid var(--gold); box-shadow: 0 0 14px var(--bg-glow); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-    .changelog-ver { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 14px; color: var(--gold); margin-bottom: 6px; }
-    .changelog-date { font-size: 11px; color: var(--hint); font-weight: 600; }
-    .changelog-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; color: var(--text); opacity: 0.92; }
-
-    .nps-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 4px; }
-    .nps-btn { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--card-border); color: var(--text); font-weight: 800; font-size: 13px; padding: 8px 0; border-radius: 9px; cursor: pointer; }
-    .nps-btn.active { background: linear-gradient(145deg, var(--accent), var(--accent-dark)); color: var(--btn-text); border-color: var(--gold); box-shadow: 0 0 14px var(--accent-glow); }
-    .chip-select-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    .choice-chip { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--card-border); color: var(--text); font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 9px; cursor: pointer; }
-    .choice-chip.active { background: var(--bg-glow); border-color: var(--gold); color: var(--gold); box-shadow: 0 0 12px var(--gold-glow); }
-
-    .flashcard-box { background: var(--bg-glow); border: 1px solid var(--gold); box-shadow: 0 0 22px var(--gold-glow); border-radius: 14px; padding: 16px 14px; text-align: center; cursor: pointer; min-height: 110px; display: flex; flex-direction: column; justify-content: center; gap: 6px; margin-bottom: 10px; }
-    .note-bank-item { background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border); box-shadow: 0 0 12px var(--bg-glow); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
-    .like-chip { background: var(--bg-glow); border: 1px solid var(--card-border); color: var(--gold); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; cursor: pointer; }
-
-    /* АДВЕНТ-КАЛЕНДАРЬ */
-    .advent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
-    .advent-cell { background: rgba(0, 0, 0, 0.28); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 4px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; position: relative; user-select: none; }
-    .advent-cell.today-open { background: linear-gradient(145deg, #065f46, #047857); border: 2px solid #fbbf24; box-shadow: 0 0 18px rgba(251, 191, 36, 0.6); animation: pulseGift 2s infinite; }
-    @keyframes pulseGift { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
-    .advent-cell.special-dec15 { border-color: #f43f5e; background: linear-gradient(145deg, rgba(59, 13, 30, 0.85), rgba(26, 16, 38, 0.85)); box-shadow: 0 0 16px rgba(244, 63, 94, 0.35); }
-    .advent-cell.claimed { background: rgba(16, 185, 129, 0.14); border-color: #10b981; opacity: 0.88; }
-    .advent-cell.missed { opacity: 0.38; cursor: not-allowed; }
-    .advent-cell.locked { opacity: 0.6; cursor: not-allowed; }
-    .advent-day-num { font-size: 12px; font-weight: 800; color: var(--text); }
-    .advent-icon { font-size: 20px; }
-    .advent-sub { font-size: 9px; color: var(--hint); font-weight: 700; line-height: 1.1; }
-
-    /* ЦВЕТА НИКОВ */
-    .name-color-dev { background: linear-gradient(90deg, #fde047, #38bdf8, #f472b6, #fde047); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; animation: devShimmer 3s linear infinite; }
-    @keyframes devShimmer { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
-    .name-color-ice { background: linear-gradient(90deg, #e0f2fe, #38bdf8, #bae6fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; text-shadow: 0 0 12px rgba(56, 189, 248, 0.65); }
-    .name-color-cyber { color: #38bdf8 !important; text-shadow: 0 0 12px rgba(56, 189, 248, 0.75); }
-    .name-color-fire { background: linear-gradient(90deg, #ff512f, #f09819); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
-    .name-color-gold { background: linear-gradient(90deg, #fde047, #f59e0b, #fef08a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
-    .name-color-rgb { background: linear-gradient(90deg, #ff4d4d, #f9cb28, #4ade80, #38bdf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
-
-    /* МАГАЗИН XP */
-    .shop-balance-banner { background: var(--bg-glow); border: 1px solid var(--gold); box-shadow: 0 0 18px var(--gold-glow); border-radius: 12px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .shop-item-card { background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border); box-shadow: 0 0 14px var(--bg-glow); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .shop-item-card.vice-exclusive { background: linear-gradient(135deg, rgba(36, 11, 54, 0.88), rgba(20, 8, 36, 0.88)); border: 1px solid #ff2a85; box-shadow: 0 0 20px rgba(255, 42, 133, 0.35); }
-    .vice-title-grad { background: linear-gradient(90deg, #ff2a85, #ff9e00, #00f5d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
-    .exclusive-timer-badge { display: inline-block; margin-top: 4px; font-size: 10px; font-weight: 800; color: #00f5d4; background: rgba(0, 245, 212, 0.14); border: 1px solid rgba(0, 245, 212, 0.45); padding: 2px 6px; border-radius: 6px; }
-    .shop-buy-btn { background: linear-gradient(145deg, var(--accent), var(--accent-dark)); border: none; color: var(--btn-text); font-weight: 800; font-size: 12px; padding: 7px 12px; border-radius: 9px; cursor: pointer; white-space: nowrap; box-shadow: 0 0 14px var(--accent-glow); }
-    .shop-buy-btn.owned { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--green); color: #6ee7b7; box-shadow: none; }
-    .shop-buy-btn.equipped { background: rgba(0, 0, 0, 0.3); border: 1px solid var(--gold); color: var(--gold); box-shadow: none; }
-    .shop-buy-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
-
-    /* ТАБЕЛЬ ЧЕТВЕРТИ */
-    .tabel-row { background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border); box-shadow: 0 0 12px var(--bg-glow); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; }
-    .tabel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-    .tabel-hint { font-size: 11px; color: var(--hint); }
-
-    .grades-table-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .grade-select { background: rgba(0, 0, 0, 0.35); border: 1px solid var(--card-border); color: var(--gold); padding: 6px 10px; border-radius: 8px; font-weight: 700; outline: none; }
-
-    .leaderboard-filter-tabs { display: flex; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border); border-radius: 10px; padding: 3px; margin-bottom: 12px; gap: 4px; flex-wrap: wrap; }
-    .leaderboard-filter-tab { flex: 1; text-align: center; padding: 6px 4px; font-size: 11px; font-weight: 700; color: var(--hint); border-radius: 8px; cursor: pointer; user-select: none; }
-    .leaderboard-filter-tab.active { background: var(--bg-glow); color: var(--gold); border: 1px solid var(--gold); box-shadow: 0 0 12px var(--gold-glow); }
-
-    .leaderboard-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border); box-shadow: 0 0 12px var(--bg-glow); margin-bottom: 8px; }
-    .leaderboard-row.top-1 { border-color: var(--gold); box-shadow: 0 0 18px var(--gold-glow); }
-    .leaderboard-row.my-row { border-color: var(--green); box-shadow: 0 0 16px var(--green-glow); }
-
-    .leader-rank { font-weight: 800; font-size: 15px; width: 28px; color: var(--gold); }
-    .leader-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-    .leader-name { font-size: 14px; font-weight: 700; color: var(--text); }
-    .leader-class { font-size: 11px; color: var(--hint); }
-    .leader-score { font-size: 15px; font-weight: 800; color: var(--gold); }
-    .self-log-badge { display: inline-block; background: rgba(244, 162, 97, 0.16); border: 1px solid var(--gold); color: var(--gold); font-size: 10px; padding: 1px 5px; border-radius: 5px; margin-left: 4px; }
-
-    .subject-avg-card { display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.28); border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
-    .avg-pill { font-size: 13px; font-weight: 800; padding: 3px 9px; border-radius: 8px; }
-    .avg-5 { background: rgba(16, 185, 129, 0.22); color: #34d399; border: 1px solid #34d399; box-shadow: 0 0 10px rgba(16, 185, 129, 0.3); }
-    .avg-4 { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; border: 1px solid #7dd3fc; box-shadow: 0 0 10px rgba(56, 189, 248, 0.3); }
-    .avg-3 { background: rgba(251, 191, 36, 0.22); color: #fcd34d; border: 1px solid #fcd34d; }
-    .avg-2 { background: rgba(244, 63, 94, 0.22); color: #fda4af; border: 1px solid #fda4af; }
-
-    .sim-controls { display: flex; gap: 8px; margin: 8px 0; }
-    .sim-grade-btns { display: flex; gap: 6px; flex: 1; }
-    .sim-g-btn { flex: 1; padding: 8px 0; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--card-border); color: var(--text); font-weight: 700; border-radius: 8px; cursor: pointer; }
-    .sim-g-btn.selected { background: var(--accent); border-color: var(--gold); color: var(--btn-text); box-shadow: 0 0 12px var(--accent-glow); }
-
-    .sim-tags-container { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .sim-tag { background: var(--bg-glow); border: 1px solid var(--gold); color: var(--gold); font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
-
-    .absence-item-card { background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border); border-left: 3px solid #58a6ff; border-radius: 12px; padding: 12px; margin-bottom: 8px; }
-    .absence-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-    .absence-student-name { font-weight: 700; font-size: 14px; color: var(--text); }
-    .absence-date-pill { font-size: 11px; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
-    .absence-reason-text { font-size: 13px; color: var(--text); opacity: 0.85; line-height: 1.4; }
-
-    .dispute-btn { background: rgba(244, 63, 94, 0.15); border: 1px solid rgba(244, 63, 94, 0.4); color: #fda4af; font-size: 11px; padding: 2px 6px; border-radius: 6px; cursor: pointer; margin-left: 6px; }
-
-    .theme-selector-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .theme-option-btn { background: rgba(0, 0, 0, 0.28); border: 1px solid var(--card-border); color: var(--text); font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 9px; cursor: pointer; }
-    .theme-option-btn.active { border-color: var(--gold); color: var(--gold); background: var(--bg-glow); box-shadow: 0 0 12px var(--gold-glow); }
-
-    .toast-container { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 2000; display: flex; flex-direction: column; gap: 8px; width: 92%; max-width: 400px; pointer-events: none; }
-    .toast-pill { background: var(--card-bg); backdrop-filter: blur(18px); border: 1px solid var(--gold); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), 0 0 18px var(--gold-glow); color: var(--text); padding: 11px 14px; border-radius: 14px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; animation: toastSlideUp 0.3s ease; }
-
-    @keyframes toastSlideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-  </style>
-</head>
-<body>
-
-  <div class="leaves-container" id="leaves-container">
-    <div class="leaf">❄️</div>
-    <div class="leaf">❅</div>
-    <div class="leaf">❆</div>
-    <div class="leaf">✨</div>
-  </div>
-
-  <div class="header-top">
-    <div class="header-left">
-      <div id="profile-btn" class="profile-btn" onclick="openProfileModal()">
-        <span>👤</span>
-        <span id="profile-btn-text">Профиль</span>
-      </div>
-      <span id="sync-status-tag" class="sync-status-tag"></span>
-    </div>
-    
-    <div class="top-actions">
-      <div class="icon-btn" id="advent-header-btn" onclick="openAdventModal()" title="Новогодний Адвент-календарь">
-        🎁
-        <div id="advent-dot" class="advent-dot"></div>
-      </div>
-      <div class="icon-btn" id="refresh-btn" onclick="forceReloadData()" title="Обновить расписание">🔄</div>
-      <div class="icon-btn" onclick="openLeaderboardModal()" title="Рейтинг и Битва классов">🏆</div>
-      <div class="icon-btn" id="absence-header-btn" onclick="handleAbsenceButtonClick()" title="Отсутствия">
-        📝
-        <div id="absence-badge" class="absence-badge">0</div>
-      </div>
-      <div class="icon-btn" onclick="openAnnouncements()" title="Объявления">
-        📢
-        <div id="news-badge" class="news-badge">0</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="info-banners">
-    <div id="advent-quick-banner" class="banner-pill advent-banner" onclick="openAdventModal()">
-      <span id="advent-banner-text">🎄 Новогодний Адвент-календарь (7–28 дек.)</span>
-      <span style="font-weight: 800; color: #fbbf24;">Открыть →</span>
-    </div>
-    <div class="banner-pill lesson-timer-banner">
-      <span id="timer-status">🔔 Звонки: загрузка...</span>
-    </div>
-    <div class="banner-pill vacation-banner">
-      <span>❄️ До зимних каникул:</span>
-      <span id="vacation-countdown" class="gold-text">считаем...</span>
-    </div>
-    <div id="bday-banner" class="banner-pill bday-banner">
-      <span id="bday-text">🎂 Дни рождения...</span>
-    </div>
-  </div>
-
-  <div id="events-banner-container"></div>
-
-  <div class="week-segmented">
-    <div id="btn-week-1" class="week-btn active" onclick="switchWeek(0)">Текущая неделя</div>
-    <div id="btn-week-2" class="week-btn" onclick="switchWeek(1)">Следующая неделя</div>
-  </div>
-
-  <div id="days-grid" class="days-grid"></div>
-
-  <div id="duty-banner" class="duty-card" style="display: none;">
-    <span>🧹 Дежурные:</span>
-    <span id="duty-names" class="names">—</span>
-  </div>
-
-  <div id="progress-wrapper" class="progress-box" style="display: none;">
-    <div class="progress-header">
-      <span id="progress-label">Выполнено ДЗ:</span>
-      <span id="progress-percent" class="gold-text">0%</span>
-    </div>
-    <div class="progress-track">
-      <div id="progress-bar-fill" class="progress-bar-fill"></div>
-    </div>
-  </div>
-
-  <div id="share-hw-wrapper" style="display: none;">
-    <button type="button" id="share-hw-btn" class="share-hw-btn" onclick="copyDayHomework()">
-      📋 Скопировать ДЗ на этот день (для чата класса)
-    </button>
-  </div>
-
-  <div id="loader" class="loader" style="display: none;">Синхронизация с таблицей...</div>
-  <div id="cards-container" class="cards-container"></div>
-
-  <!-- МОДАЛКА: ОПРОС О ВНЕДРЕНИИ ДНЕВНИКА -->
-  <div id="school-survey-modal" class="modal-overlay" onclick="closeSchoolSurveyModal(event)">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header">
-        <h3>📊 Опрос о внедрении</h3>
-        <button class="close-btn" onclick="closeSchoolSurveyModal()">✕</button>
-      </div>
-
-      <form onsubmit="submitSchoolSurvey(event)" style="overflow-y: auto; max-height: 68vh; padding-right: 2px;">
-        <div class="detail-item" style="padding: 9px 11px;">
-          <div class="detail-label">Участник (ФИ и класс подставляются автоматически)</div>
-          <div id="survey-auto-identity" class="detail-val" style="font-weight: 700; color: var(--gold);">—</div>
-        </div>
-
-        <div class="form-group">
-          <label>1. Насколько вероятно, что порекомендуешь дневник другим? (0–10)</label>
-          <div id="survey-nps-grid" class="nps-grid"></div>
-        </div>
-
-        <div class="form-group">
-          <label>2. Удобнее ли следить за расписанием и ДЗ рядом с NetSchool?</label>
-          <div id="survey-netschool-chips" class="chip-select-row">
-            <button type="button" class="choice-chip active" onclick="selectSurveyChoice('netschool', 'Да, намного удобнее', this)">Да, намного удобнее</button>
-            <button type="button" class="choice-chip" onclick="selectSurveyChoice('netschool', 'Скорее да', this)">Скорее да</button>
-            <button type="button" class="choice-chip" onclick="selectSurveyChoice('netschool', 'Одинаково', this)">Одинаково</button>
-            <button type="button" class="choice-chip" onclick="selectSurveyChoice('netschool', 'Неудобно', this)">Неудобно</button>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>3. Чего не хватает или что стоит улучшить?</label>
-          <textarea id="survey-improve" class="note-textarea" style="height: 62px;" placeholder="Какие функции добавить или доработать..."></textarea>
-        </div>
-
-        <div class="form-group">
-          <label>4. Что лишнее и стоило бы убрать?</label>
-          <textarea id="survey-remove" class="note-textarea" style="height: 62px;" placeholder="Что кажется лишним, мешает или не нужно..."></textarea>
-        </div>
-
-        <div class="form-group">
-          <label>5. Можно показать ответ завучу при обсуждении внедрения?</label>
-          <div id="survey-consent-chips" class="chip-select-row">
-            <button type="button" class="choice-chip active" onclick="selectSurveyChoice('consent', 'Да, с именем и классом', this)">Да, с именем и классом</button>
-            <button type="button" class="choice-chip" onclick="selectSurveyChoice('consent', 'Только анонимно', this)">Только анонимно</button>
-          </div>
-        </div>
-
-        <div id="survey-status-msg" style="font-size: 12px; color: #34d399; margin-bottom: 6px; display: none;"></div>
-        <button type="submit" id="survey-submit-btn" class="submit-btn">Отправить ответ</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- МОДАЛКА: БАНК КОНСПЕКТОВ -->
+<!-- МОДАЛКА: БАНК КОНСПЕКТОВ -->
   <div id="notes-bank-modal" class="modal-overlay" onclick="closeNotesBankModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -663,10 +122,6 @@
           </button>
         </div>
 
-        <button type="button" class="teacher-action-btn" style="margin-top: 0; margin-bottom: 10px; border-color: #fbbf24; color: #fde68a;" onclick="closeProfileModal(); openSchoolSurveyModal();">
-          📊 Опрос о внедрении (0–10)
-        </button>
-
         <div class="detail-item">
           <div class="detail-label">🎨 Мои темы и эффекты</div>
           <div id="theme-options-container" class="theme-selector-grid"></div>
@@ -674,12 +129,24 @@
         </div>
 
         <div id="manager-actions-section" style="display: none;">
-          <button class="teacher-action-btn" onclick="closeProfileModal(); openDirectGradeBookModal();">📊 Прямой журнал (любая дата)</button>
-          <button class="teacher-action-btn" onclick="closeProfileModal(); openAddLessonModal();">➕ Добавить урок / замену</button>
-          <button class="teacher-action-btn" onclick="closeProfileModal(); openTeacherAnnouncementModal();">📢 Создать объявление</button>
-          <button class="teacher-action-btn" onclick="closeProfileModal(); openTeacherDutyModal();">🧹 Назначить дежурных</button>
-          <button id="btn-manage-events" style="display: none;" class="teacher-action-btn" onclick="closeProfileModal(); openEventsManagerModal();">⚡ Еженедельные события</button>
-          <button class="teacher-action-btn" onclick="closeProfileModal(); openTeacherAbsencesModal();">📋 Журнал отсутствующих (<span id="prof-abs-count">0</span>)</button>
+          <button class="teacher-action-btn" onclick="closeProfileModal(); openDirectGradeBookModal();">
+            📊 Прямой журнал (любая дата)
+          </button>
+          <button class="teacher-action-btn" onclick="closeProfileModal(); openAddLessonModal();">
+            ➕ Добавить урок / замену
+          </button>
+          <button class="teacher-action-btn" onclick="closeProfileModal(); openTeacherAnnouncementModal();">
+            📢 Создать объявление
+          </button>
+          <button class="teacher-action-btn" onclick="closeProfileModal(); openTeacherDutyModal();">
+            🧹 Назначить дежурных
+          </button>
+          <button id="btn-manage-events" style="display: none;" class="teacher-action-btn" onclick="closeProfileModal(); openEventsManagerModal();">
+            ⚡ Еженедельные события
+          </button>
+          <button class="teacher-action-btn" onclick="closeProfileModal(); openTeacherAbsencesModal();">
+            📋 Журнал отсутствующих (<span id="prof-abs-count">0</span>)
+          </button>
         </div>
 
         <div id="student-grades-section" style="display: none;">
@@ -687,6 +154,7 @@
             <div class="detail-label">🏆 Мои баллы (Рейтинг / Баланс магазина):</div>
             <div id="prof-total-xp" class="detail-val gold-text" style="font-size: 18px;">0 XP</div>
           </div>
+
           <div class="detail-item">
             <div class="detail-label">📊 Средневзвешенный балл (порог N.56):</div>
             <div id="prof-subjects-list" style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px;"></div>
@@ -694,10 +162,16 @@
         </div>
 
         <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--card-border);">
-          <button type="button" class="secondary-btn" style="margin-top: 0; margin-bottom: 8px; font-size: 12px; border-color: var(--gold); color: var(--gold);" onclick="closeProfileModal(); openChangelogModal();">📋 Лог обновлений дневника</button>
+          <button type="button" class="secondary-btn" style="margin-top: 0; margin-bottom: 8px; font-size: 12px; border-color: var(--gold); color: var(--gold);" onclick="closeProfileModal(); openChangelogModal();">
+            📋 Лог обновлений дневника
+          </button>
           <div style="display: flex; gap: 8px;">
-            <button type="button" class="secondary-btn" style="margin-top: 0; font-size: 12px; flex: 1;" onclick="closeProfileModal(); openFeedbackModal();">⭐ Оставить отзыв</button>
-            <a href="https://max.ru/u/f9LHodD0cOKI48hDsSOHvyiussj9Gpb-hJtcdE91LPpdrNOpi6jPEgRZbXs" target="_blank" class="secondary-btn" style="margin-top: 0; font-size: 12px; flex: 1; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center;">💬 Разработчик</a>
+            <button type="button" class="secondary-btn" style="margin-top: 0; font-size: 12px; flex: 1;" onclick="closeProfileModal(); openFeedbackModal();">
+              ⭐ Оставить отзыв
+            </button>
+            <a href="https://max.ru/u/f9LHodD0cOKI48hDsSOHvyiussj9Gpb-hJtcdE91LPpdrNOpi6jPEgRZbXs" target="_blank" class="secondary-btn" style="margin-top: 0; font-size: 12px; flex: 1; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center;">
+              💬 Разработчик
+            </a>
           </div>
         </div>
 
@@ -709,16 +183,28 @@
   <!-- МОДАЛКА: МАГАЗИН XP -->
   <div id="shop-modal" class="modal-overlay" onclick="closeShopModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>🛒 Магазин XP</h3><button class="close-btn" onclick="closeShopModal()">✕</button></div>
-      <div class="shop-balance-banner">
-        <div><div style="font-size: 11px; color: var(--hint);">Доступно для покупок:</div><div id="shop-balance-val" class="gold-text" style="font-size: 18px;">0 XP</div></div>
-        <div style="font-size: 11px; color: var(--hint); text-align: right; max-width: 170px;">Покупки не понижают твоё место в рейтинге!</div>
+      <div class="modal-header">
+        <h3>🛒 Магазин XP</h3>
+        <button class="close-btn" onclick="closeShopModal()">✕</button>
       </div>
+
+      <div class="shop-balance-banner">
+        <div>
+          <div style="font-size: 11px; color: var(--hint);">Доступно для покупок:</div>
+          <div id="shop-balance-val" class="gold-text" style="font-size: 18px;">0 XP</div>
+        </div>
+        <div style="font-size: 11px; color: var(--hint); text-align: right; max-width: 170px;">
+          Покупки не понижают твоё место в рейтинге!
+        </div>
+      </div>
+
       <div style="overflow-y: auto; max-height: 58vh; padding-right: 2px;">
         <div class="detail-label" style="margin-bottom: 6px;">🔥 Лимитированный эксклюзив (1 месяц)</div>
         <div id="shop-exclusive-list"></div>
+
         <div class="detail-label" style="margin: 12px 0 6px 0;">🎨 Темы оформления дневника</div>
         <div id="shop-themes-list"></div>
+
         <div class="detail-label" style="margin: 12px 0 6px 0;">✨ Цвет имени в рейтинге (видят все)</div>
         <div id="shop-colors-list"></div>
       </div>
@@ -728,8 +214,13 @@
   <!-- МОДАЛКА: ТАБЕЛЬ ЧЕТВЕРТИ -->
   <div id="tabel-modal" class="modal-overlay" onclick="closeQuarterTabelModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>📑 Табель четверти (порог N.56)</h3><button class="close-btn" onclick="closeQuarterTabelModal()">✕</button></div>
-      <div style="font-size: 12px; color: var(--hint); margin-bottom: 10px;">Итоговая оценка повышается от <b>N.56</b> (5 от 4.56, 4 от 3.56, 3 от 2.56).</div>
+      <div class="modal-header">
+        <h3>📑 Табель четверти (порог N.56)</h3>
+        <button class="close-btn" onclick="closeQuarterTabelModal()">✕</button>
+      </div>
+      <div style="font-size: 12px; color: var(--hint); margin-bottom: 10px;">
+        Итоговая оценка повышается от <b>N.56</b> (5 от 4.56, 4 от 3.56, 3 от 2.56). Расчёт показывает, сколько пятёрок нужно для повышения.
+      </div>
       <div id="tabel-subjects-list" style="overflow-y: auto; max-height: 62vh; padding-right: 2px;"></div>
     </div>
   </div>
@@ -737,68 +228,156 @@
   <!-- МОДАЛКА: ЛОГ ОБНОВЛЕНИЙ -->
   <div id="changelog-modal" class="modal-overlay" onclick="closeChangelogModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>📋 Лог обновлений</h3><button class="close-btn" onclick="closeChangelogModal()">✕</button></div>
+      <div class="modal-header">
+        <h3>📋 Лог обновлений</h3>
+        <button class="close-btn" onclick="closeChangelogModal()">✕</button>
+      </div>
       <div id="changelog-list" style="overflow-y: auto; max-height: 65vh; padding-right: 2px;"></div>
     </div>
   </div>
 
-  <!-- ДОБАВИТЬ УРОК -->
+  <!-- ДОБАВЛЕНИЕ НОВОГО УРОКА / ЗАМЕНЫ -->
   <div id="add-lesson-modal" class="modal-overlay" onclick="closeAddLessonModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>➕ Добавить урок в расписание</h3><button class="close-btn" onclick="closeAddLessonModal()">✕</button></div>
+      <div class="modal-header">
+        <h3>➕ Добавить урок в расписание</h3>
+        <button class="close-btn" onclick="closeAddLessonModal()">✕</button>
+      </div>
       <form onsubmit="submitNewLesson(event)" style="overflow-y: auto; max-height: 68vh; padding-right: 2px;">
-        <div class="form-group"><label>Дата</label><input type="text" id="add-l-date" class="form-input" required></div>
-        <div class="form-group"><label>Предмет</label><input type="text" id="add-l-subject" class="form-input" required></div>
-        <div class="form-group"><label>Кабинет</label><input type="text" id="add-l-room" class="form-input"></div>
-        <div class="form-group"><label>Подгруппа</label><select id="add-l-group" class="form-input"><option value="">Весь класс</option><option value="1">1 группа</option><option value="2">2 группа</option></select></div>
-        <div class="form-group"><label>Домашнее задание</label><textarea id="add-l-homework" class="note-textarea" style="height: 65px;"></textarea></div>
-        <div class="form-group"><label>Тип урока</label><select id="add-l-type" class="form-input"><option value="">Обычный урок</option><option value="К/Р">К/Р</option><option value="П/Р">П/Р</option><option value="С/Р">С/Р</option><option value="Тест">Тест</option></select></div>
+        <div class="form-group">
+          <label>Дата</label>
+          <input type="text" id="add-l-date" class="form-input" placeholder="Например: 7 декабря" required>
+        </div>
+        <div class="form-group">
+          <label>Предмет</label>
+          <input type="text" id="add-l-subject" class="form-input" placeholder="Например: Алгебра" required>
+        </div>
+        <div class="form-group">
+          <label>Кабинет</label>
+          <input type="text" id="add-l-room" class="form-input" placeholder="Например: 304">
+        </div>
+        <div class="form-group">
+          <label>Подгруппа (если делится класс)</label>
+          <select id="add-l-group" class="form-input">
+            <option value="">Весь класс</option>
+            <option value="1">1 группа</option>
+            <option value="2">2 группа</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Домашнее задание</label>
+          <textarea id="add-l-homework" class="note-textarea" style="height: 65px;" placeholder="Нет задания"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Тип урока</label>
+          <select id="add-l-type" class="form-input">
+            <option value="">Обычный урок</option>
+            <option value="К/Р">⚠️ Контрольная работа (К/Р)</option>
+            <option value="П/Р">📋 Проверочная работа (П/Р)</option>
+            <option value="С/Р">📝 Самостоятельная работа (С/Р)</option>
+            <option value="Тест">📝 Тест / Зачет</option>
+          </select>
+        </div>
         <button type="submit" id="add-l-submit-btn" class="submit-btn">Добавить в расписание</button>
       </form>
     </div>
   </div>
 
-  <!-- СОБЫТИЯ -->
+  <!-- КОНСТРУКТОР ЕЖЕНЕДЕЛЬНЫХ СОБЫТИЙ -->
   <div id="events-manager-modal" class="modal-overlay" onclick="closeEventsManagerModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>⚡ Еженедельные события</h3><button class="close-btn" onclick="closeEventsManagerModal()">✕</button></div>
+      <div class="modal-header">
+        <h3>⚡ Еженедельные события</h3>
+        <button class="close-btn" onclick="closeEventsManagerModal()">✕</button>
+      </div>
+
       <div style="overflow-y: auto; max-height: 68vh; padding-right: 2px;">
         <form onsubmit="submitNewEvent(event)">
-          <div class="form-group"><label>Название события</label><input type="text" id="ev-title" class="form-input" required></div>
-          <div class="form-group"><label>Описание</label><input type="text" id="ev-desc" class="form-input" required></div>
-          <div class="form-group"><label>Условие</label><select id="ev-cond-type" class="form-input" onchange="updateEventParamPlaceholder()"><option value="3_fives">N пятёрок за неделю</option><option value="x1.5_subj">×1.5 XP по предметам</option><option value="no_twos">Неделя без двоек</option></select></div>
-          <div class="form-group" id="ev-param-group"><label id="ev-param-label">Параметр</label><input type="text" id="ev-param" class="form-input" value="3"></div>
-          <div class="form-group"><label>Бонус XP</label><input type="number" id="ev-bonus-xp" class="form-input" value="100"></div>
-          <div class="form-group"><label>Фон</label><select id="ev-reward-bg" class="form-input"><option value="">Без фона</option><option value="⭐,✨,💫">⭐ Звёзды</option><option value="🎄,🎁,✨,❄️">🎄 Ёлка</option><option value="🔥,✨,⚡">🔥 Огонь</option><option value="1,0,1,0">💻 Матрица</option></select></div>
-          <div class="form-group"><label>Код темы</label><input type="text" id="ev-reward-theme" class="form-input"></div>
+          <div class="form-group">
+            <label>Название события</label>
+            <input type="text" id="ev-title" class="form-input" placeholder="Например: Зимний спринт" required>
+          </div>
+          <div class="form-group">
+            <label>Описание для учеников</label>
+            <input type="text" id="ev-desc" class="form-input" placeholder="Получи 3 пятёрки за неделю и открой тему со звёздами!" required>
+          </div>
+          <div class="form-group">
+            <label>Условие выполнения</label>
+            <select id="ev-cond-type" class="form-input" onchange="updateEventParamPlaceholder()">
+              <option value="3_fives">Личный: Получить N пятёрок за неделю</option>
+              <option value="x1.5_subj">Буст: Множитель ×1.5 XP по предметам</option>
+              <option value="no_twos">Класс: Неделя без двоек в классе</option>
+            </select>
+          </div>
+          <div class="form-group" id="ev-param-group">
+            <label id="ev-param-label">Количество пятёрок (число)</label>
+            <input type="text" id="ev-param" class="form-input" value="3" placeholder="3">
+          </div>
+          <div class="form-group">
+            <label>Награда: бонус XP</label>
+            <input type="number" id="ev-bonus-xp" class="form-input" value="100" min="0" step="10">
+          </div>
+          <div class="form-group">
+            <label>Награда: эффект фона (необязательно)</label>
+            <select id="ev-reward-bg" class="form-input">
+              <option value="">Без нового фона</option>
+              <option value="⭐,✨,💫">⭐ Звёздный дождь</option>
+              <option value="🎄,🎁,✨,❄️">🎄 Новогодняя ёлка</option>
+              <option value="🔥,✨,⚡">🔥 Огненные искры</option>
+              <option value="1,0,1,0">💻 Матрица (0 и 1)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Награда: код темы (например: star_gold)</label>
+            <input type="text" id="ev-reward-theme" class="form-input" placeholder="star_gold">
+          </div>
           <button type="submit" id="ev-submit-btn" class="submit-btn">Запустить событие</button>
         </form>
-        <div style="margin-top: 14px;"><div id="events-manage-list"></div></div>
+
+        <div style="margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--card-border);">
+          <div class="detail-label" style="margin-bottom: 8px;">Текущие и прошлые события:</div>
+          <div id="events-manage-list"></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ДЕЖУРНЫЕ -->
+  <!-- НАЗНАЧЕНИЕ ДЕЖУРНЫХ -->
   <div id="teacher-duty-modal" class="modal-overlay" onclick="closeTeacherDutyModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>🧹 Назначить дежурных</h3><button class="close-btn" onclick="closeTeacherDutyModal()">✕</button></div>
+      <div class="modal-header">
+        <h3>🧹 Назначить дежурных</h3>
+        <button class="close-btn" onclick="closeTeacherDutyModal()">✕</button>
+      </div>
       <form onsubmit="submitTeacherDuty(event)">
-        <div class="form-group"><label>Класс</label><select id="t-duty-class" class="form-input"></select></div>
-        <div class="form-group"><label>Дата</label><input type="text" id="t-duty-date" class="form-input" required></div>
-        <div class="form-group"><label>Фамилии дежурных</label><input type="text" id="t-duty-names" class="form-input" required></div>
+        <div class="form-group">
+          <label>Класс</label>
+          <select id="t-duty-class" class="form-input"></select>
+        </div>
+        <div class="form-group">
+          <label>Дата дежурства</label>
+          <input type="text" id="t-duty-date" class="form-input" placeholder="Например: 7 декабря" required>
+        </div>
+        <div class="form-group">
+          <label>Фамилии дежурных</label>
+          <input type="text" id="t-duty-names" class="form-input" placeholder="Иванов, Петрова" required>
+        </div>
         <button type="submit" id="t-duty-submit-btn" class="submit-btn">Сохранить дежурных</button>
       </form>
     </div>
   </div>
 
-  <!-- ОТЗЫВ -->
+  <!-- ОСТАВИТЬ ОТЗЫВ -->
   <div id="feedback-modal" class="modal-overlay" onclick="closeFeedbackModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>⭐ Оценить дневник</h3><button class="close-btn" onclick="closeFeedbackModal()">✕</button></div>
+      <div class="modal-header">
+        <h3>⭐ Оценить дневник</h3>
+        <button class="close-btn" onclick="closeFeedbackModal()">✕</button>
+      </div>
       <form onsubmit="submitFeedbackForm(event)">
         <div class="form-group">
-          <label>Оценка (1–5)</label>
-          <div id="fb-stars-row" style="display: flex; gap: 6px;">
+          <label>Общая оценка (от 1 до 5 звёзд)</label>
+          <div id="fb-stars-row" style="display: flex; justify-content: space-between; gap: 6px;">
             <button type="button" class="sim-g-btn" onclick="setFeedbackStars(1)">1 ⭐</button>
             <button type="button" class="sim-g-btn" onclick="setFeedbackStars(2)">2 ⭐</button>
             <button type="button" class="sim-g-btn" onclick="setFeedbackStars(3)">3 ⭐</button>
@@ -806,23 +385,36 @@
             <button type="button" class="sim-g-btn selected" onclick="setFeedbackStars(5)">5 ⭐</button>
           </div>
         </div>
-        <div class="form-group"><label>Комментарий</label><textarea id="fb-comment" class="note-textarea" style="height: 90px;" required></textarea></div>
+        <div class="form-group">
+          <label>Плюсы, минусы и чего не хватает (обязательно)</label>
+          <textarea id="fb-comment" class="note-textarea" style="height: 100px;" placeholder="Напиши, что понравилось, какие нашёл баги или какие функции стоит добавить..." required></textarea>
+        </div>
         <button type="submit" id="fb-submit-btn" class="submit-btn">Отправить отзыв</button>
       </form>
     </div>
   </div>
 
-  <!-- КАЛЬКУЛЯТОР ПРОГНОЗА -->
+  <!-- КАЛЬКУЛЯТОР ПРОГНОЗА ОЦЕНОК -->
   <div id="subject-calc-modal" class="modal-overlay" onclick="closeSubjectCalcModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3 id="calc-subject-title">Предмет</h3><button class="close-btn" onclick="closeSubjectCalcModal()">✕</button></div>
+      <div class="modal-header">
+        <h3 id="calc-subject-title">Предмет</h3>
+        <button class="close-btn" onclick="closeSubjectCalcModal()">✕</button>
+      </div>
+
       <div style="overflow-y: auto; max-height: 68vh; padding-right: 2px;">
         <div class="detail-item" style="display: flex; justify-content: space-between; align-items: center;">
-          <div><div class="detail-label">Средний балл (N.56)</div><div id="calc-formula-info" style="font-size: 12px; color: var(--hint);">—</div></div>
+          <div>
+            <div class="detail-label">Текущий средний балл (порог N.56)</div>
+            <div style="font-size: 12px; color: var(--hint);" id="calc-formula-info">—</div>
+          </div>
           <div id="calc-current-avg" class="avg-pill avg-5" style="font-size: 18px; padding: 6px 12px;">0.00</div>
         </div>
+
         <div class="detail-item">
-          <div class="detail-label">🧮 Симулятор</div>
+          <div class="detail-label">🧮 Симулятор (прогноз оценки):</div>
+          <div style="font-size: 12px; color: var(--hint); margin-bottom: 6px;">Добавь гипотетические оценки, чтобы увидеть новый средний балл:</div>
+
           <div class="sim-controls">
             <div class="sim-grade-btns">
               <button type="button" class="sim-g-btn selected" onclick="selectSimGrade(5, this)">5</button>
@@ -830,139 +422,284 @@
               <button type="button" class="sim-g-btn" onclick="selectSimGrade(3, this)">3</button>
               <button type="button" class="sim-g-btn" onclick="selectSimGrade(2, this)">2</button>
             </div>
-            <select id="sim-weight-select" class="grade-select"><option value="3">Вес 3</option><option value="5" selected>Вес 5</option><option value="7">Вес 7</option><option value="10">Вес 10</option></select>
+            <select id="sim-weight-select" class="grade-select">
+              <option value="3">Вес 3</option>
+              <option value="5" selected>Вес 5</option>
+              <option value="7">Вес 7</option>
+              <option value="10">Вес 10</option>
+            </select>
           </div>
+
           <div style="display: flex; gap: 6px;">
-            <button type="button" class="submit-btn" style="margin-top: 0; padding: 8px; font-size: 13px;" onclick="addSimulatedGrade()">+ Добавить</button>
+            <button type="button" class="submit-btn" style="margin-top: 0; padding: 8px; font-size: 13px;" onclick="addSimulatedGrade()">+ Добавить в прогноз</button>
             <button type="button" class="secondary-btn" style="margin-top: 0; padding: 8px; font-size: 13px; width: auto;" onclick="clearSimulatedGrades()">Сброс</button>
           </div>
+
           <div id="sim-tags-box" class="sim-tags-container"></div>
         </div>
-        <div class="detail-item"><div class="detail-label">📖 Все оценки</div><div id="calc-grades-history" style="margin-top: 6px;"></div></div>
+
+        <div class="detail-item">
+          <div class="detail-label">📖 Все оценки по предмету:</div>
+          <div id="calc-grades-history" style="margin-top: 6px; display: flex; flex-direction: column; gap: 6px;"></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ОБЪЯВЛЕНИЯ -->
+  <!-- СОЗДАНИЕ ОБЪЯВЛЕНИЯ -->
   <div id="teacher-announcement-modal" class="modal-overlay" onclick="closeTeacherAnnouncementModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>📢 Новое объявление</h3><button class="close-btn" onclick="closeTeacherAnnouncementModal()">✕</button></div>
+      <div class="modal-header">
+        <h3>📢 Новое объявление</h3>
+        <button class="close-btn" onclick="closeTeacherAnnouncementModal()">✕</button>
+      </div>
       <form onsubmit="submitTeacherAnnouncement(event)">
-        <div class="form-group"><label>Кому</label><select id="t-news-class" class="form-input"></select></div>
-        <div class="form-group"><label>Текст</label><textarea id="t-news-text" class="note-textarea" style="height: 90px;" required></textarea></div>
-        <button type="submit" id="t-news-submit-btn" class="submit-btn">Опубликовать</button>
+        <div class="form-group">
+          <label>Кому показать объявление?</label>
+          <select id="t-news-class" class="form-input"></select>
+        </div>
+        <div class="form-group">
+          <label>Текст объявления</label>
+          <textarea id="t-news-text" class="note-textarea" style="height: 100px;" placeholder="Например: Сбор волонтеров завтра на большой перемене..." required></textarea>
+        </div>
+        <button type="submit" id="t-news-submit-btn" class="submit-btn">Опубликовать объявление</button>
       </form>
     </div>
   </div>
 
+  <!-- ЖУРНАЛ ОТСУТСТВУЮЩИХ -->
   <div id="teacher-absences-modal" class="modal-overlay" onclick="closeTeacherAbsencesModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>📋 Журнал отсутствующих</h3><button class="close-btn" onclick="closeTeacherAbsencesModal()">✕</button></div>
+      <div class="modal-header">
+        <h3>📋 Журнал отсутствующих</h3>
+        <button class="close-btn" onclick="closeTeacherAbsencesModal()">✕</button>
+      </div>
       <div id="absence-class-tabs" class="leaderboard-filter-tabs"></div>
       <div id="teacher-absences-list" style="overflow-y: auto; max-height: 50vh;"></div>
-      <button type="button" class="secondary-btn" onclick="closeTeacherAbsencesModal(); openAbsenceModal();">+ Отметиться самому</button>
+      <button type="button" class="secondary-btn" style="margin-top: 10px;" onclick="closeTeacherAbsencesModal(); openAbsenceModal();">
+        + Отметиться об отсутствии самому
+      </button>
     </div>
   </div>
 
+  <!-- ЛИДЕРБОРД + БИТВА КЛАССОВ + СКРЫТАЯ ЛЕНТА -->
   <div id="leaderboard-modal" class="modal-overlay" onclick="closeLeaderboardModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>🏆 Рейтинг и Битва классов</h3><button class="close-btn" onclick="closeLeaderboardModal()">✕</button></div>
-      <div id="lb-subtitle" style="font-size: 12px; color: var(--hint); margin-bottom: 10px;">Баллы = Оценка × Вес</div>
+      <div class="modal-header">
+        <h3>🏆 Рейтинг и Битва классов</h3>
+        <button class="close-btn" onclick="closeLeaderboardModal()">✕</button>
+      </div>
+      <div style="font-size: 12px; color: var(--hint); margin-bottom: 10px;" id="lb-subtitle">Баллы = Оценка × Вес. Суммируются все оценки за учебный период!</div>
+
       <div class="leaderboard-filter-tabs">
         <div id="lb-tab-all" class="leaderboard-filter-tab active" onclick="setLeaderboardFilter('all')">Топ школы</div>
         <div id="lb-tab-my" class="leaderboard-filter-tab" onclick="setLeaderboardFilter('my')">Мой класс</div>
         <div id="lb-tab-classes" class="leaderboard-filter-tab" onclick="setLeaderboardFilter('classes')">⚔️ Классы</div>
         <div id="lb-tab-logs" class="leaderboard-filter-tab" style="display: none;" onclick="setLeaderboardFilter('logs')">📜 Лента</div>
       </div>
+
       <div id="leaderboard-list" style="overflow-y: auto; max-height: 50vh;"></div>
     </div>
   </div>
 
+  <!-- ДЕТАЛИ УРОКА -->
   <div id="lesson-modal" class="modal-overlay" onclick="closeLessonModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3 id="modal-subject-title">Урок</h3><button class="close-btn" onclick="closeLessonModal()">✕</button></div>
+      <div class="modal-header">
+        <h3 id="modal-subject-title">Урок</h3>
+        <button class="close-btn" onclick="closeLessonModal()">✕</button>
+      </div>
+
       <div style="overflow-y: auto; max-height: 65vh; padding-right: 2px;">
-        <div class="detail-item"><div class="detail-label">⏰ Время</div><div id="modal-time" class="detail-val">—</div></div>
-        <div class="detail-item"><div class="detail-label">📖 Тема</div><div id="modal-topic" class="detail-val">Не указана</div></div>
-        <div class="detail-item"><div class="detail-label">🚪 Кабинет</div><div id="modal-room" class="detail-val">—</div></div>
-        <div class="detail-item"><div class="detail-label">👩‍🏫 Учитель</div><div id="modal-teacher" class="detail-val">—</div><div id="modal-teacher-link-box"></div></div>
-        <div class="detail-item"><div class="detail-label">📚 Домашнее задание</div><div id="modal-homework" class="detail-val">—</div></div>
         <div class="detail-item">
-          <div class="detail-label">📌 Личная заметка</div>
-          <textarea id="modal-note" class="note-textarea"></textarea>
-          <button class="submit-btn" style="padding: 8px; font-size: 13px;" onclick="saveLessonNote()">Сохранить заметку</button>
+          <div class="detail-label">⏰ Время урока</div>
+          <div id="modal-time" class="detail-val">—</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">📖 Тема урока</div>
+          <div id="modal-topic" class="detail-val">Не указана</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">🚪 Кабинет</div>
+          <div id="modal-room" class="detail-val">—</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">👩‍🏫 Учитель</div>
+          <div id="modal-teacher" class="detail-val">—</div>
+          <div id="modal-teacher-link-box"></div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">📚 Домашнее задание</div>
+          <div id="modal-homework" class="detail-val">—</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">📌 Моя личная заметка к уроку</div>
+          <textarea id="modal-note" class="note-textarea" placeholder="Например: взять циркуль, сдать тетрадь..."></textarea>
+          <button class="submit-btn" style="margin-top: 8px; padding: 8px; width: 100%; font-size: 13px;" onclick="saveLessonNote()">Сохранить заметку</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- РЕДАКТИРОВАНИЕ И ЗАМЕНА УРОКА -->
   <div id="teacher-edit-modal" class="modal-overlay" onclick="closeTeacherEditModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>✏️ Редактирование урока</h3><button class="close-btn" onclick="closeTeacherEditModal()">✕</button></div>
+      <div class="modal-header">
+        <h3>✏️ Редактирование / замена урока</h3>
+        <button class="close-btn" onclick="closeTeacherEditModal()">✕</button>
+      </div>
       <form onsubmit="saveTeacherLessonChanges(event)" style="overflow-y: auto; max-height: 68vh; padding-right: 2px;">
-        <div class="detail-item"><div id="teacher-edit-info" class="detail-val" style="font-weight: 700; color: var(--gold);">—</div></div>
-        <div style="display: flex; gap: 8px;">
-          <div class="form-group" style="flex: 2;"><label>Предмет</label><input type="text" id="t-edit-subject" class="form-input" required></div>
-          <div class="form-group" style="flex: 1;"><label>Кабинет</label><input type="text" id="t-edit-room" class="form-input"></div>
+        <div class="detail-item" style="margin-bottom: 12px;">
+          <div id="teacher-edit-info" class="detail-val" style="font-weight: 700; color: var(--gold);">—</div>
         </div>
-        <div class="form-group"><label>Тема</label><input type="text" id="t-edit-topic" class="form-input"></div>
+
+        <div style="display: flex; gap: 8px;">
+          <div class="form-group" style="flex: 2;">
+            <label>Предмет (замена)</label>
+            <input type="text" id="t-edit-subject" class="form-input" placeholder="Название урока" required>
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label>Кабинет</label>
+            <input type="text" id="t-edit-room" class="form-input" placeholder="Каб.">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Тема урока</label>
+          <input type="text" id="t-edit-topic" class="form-input" placeholder="Например: Квадратные уравнения">
+        </div>
+
         <div class="form-group">
           <label>Домашнее задание</label>
-          <textarea id="t-edit-homework" class="note-textarea" style="height: 75px;"></textarea>
+          <textarea id="t-edit-homework" class="note-textarea" style="height: 75px;" placeholder="Параграф, номера задач..."></textarea>
           <div class="hw-chips-row">
             <span class="hw-chip" onclick="appendHwTemplate('§ ')">+ §</span>
             <span class="hw-chip" onclick="appendHwTemplate('стр. ')">+ стр.</span>
             <span class="hw-chip" onclick="appendHwTemplate('№ ')">+ №</span>
+            <span class="hw-chip" onclick="appendHwTemplate('Выучить наизусть ')">+ Наизусть</span>
+            <span class="hw-chip" onclick="appendHwTemplate('Подготовиться к тесту ')">+ Тест</span>
             <span class="hw-chip" onclick="setHwTemplate('Не задано')">Не задано</span>
           </div>
         </div>
-        <div class="form-group"><label>Тип урока</label><select id="t-edit-type" class="form-input"><option value="">Обычный урок</option><option value="К/Р">К/Р</option><option value="П/Р">П/Р</option><option value="С/Р">С/Р</option><option value="Тест">Тест</option></select></div>
+
+        <div class="form-group">
+          <label>Тип урока (бейдж)</label>
+          <select id="t-edit-type" class="form-input">
+            <option value="">Обычный урок</option>
+            <option value="К/Р">⚠️ Контрольная работа (К/Р)</option>
+            <option value="П/Р">📋 Проверочная работа (П/Р)</option>
+            <option value="С/Р">📝 Самостоятельная работа (С/Р)</option>
+            <option value="Тест">📝 Тест / Зачет</option>
+          </select>
+        </div>
+
         <button type="submit" id="t-edit-save-btn" class="submit-btn">Сохранить изменения</button>
-        <button type="button" class="secondary-btn" onclick="openGradeBookModal()">📊 Выставить оценки</button>
-        <button type="button" id="t-edit-del-btn" class="danger-btn" onclick="deleteCurrentLesson()">🗑️ Убрать урок</button>
+        <button type="button" class="secondary-btn" onclick="openGradeBookModal()">📊 Выставить / изменить оценки</button>
+        <button type="button" id="t-edit-del-btn" class="danger-btn" onclick="deleteCurrentLesson()">🗑️ Убрать урок из расписания</button>
       </form>
     </div>
   </div>
 
+  <!-- ПРЯМОЙ ЖУРНАЛ ОЦЕНОК (ЛЮБАЯ ДАТА И ПРЕДМЕТ) -->
   <div id="direct-grades-modal" class="modal-overlay" onclick="closeDirectGradeBookModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>📊 Прямой журнал</h3><button class="close-btn" onclick="closeDirectGradeBookModal()">✕</button></div>
+      <div class="modal-header">
+        <h3>📊 Прямой журнал оценок</h3>
+        <button class="close-btn" onclick="closeDirectGradeBookModal()">✕</button>
+      </div>
+
       <div style="overflow-y: auto; max-height: 68vh; padding-right: 2px;">
         <div style="display: flex; gap: 8px;">
-          <div class="form-group" style="flex: 1;"><label>Дата</label><input type="date" id="dg-date-picker" class="form-input" onchange="loadExistingDirectGrades()"></div>
-          <div class="form-group" style="flex: 1;"><label>Вес</label><select id="dg-weight-select" class="form-input"><option value="3">Вес 3</option><option value="5" selected>Вес 5</option><option value="7">Вес 7</option><option value="10">Вес 10</option></select></div>
+          <div class="form-group" style="flex: 1;">
+            <label>Дата (любая)</label>
+            <input type="date" id="dg-date-picker" class="form-input" onchange="loadExistingDirectGrades()">
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label>Вес оценки</label>
+            <select id="dg-weight-select" class="form-input">
+              <option value="3">Вес 3 (ДЗ / ответ)</option>
+              <option value="4">Вес 4</option>
+              <option value="5" selected>Вес 5 (Урок)</option>
+              <option value="6">Вес 6</option>
+              <option value="7">Вес 7 (С/Р)</option>
+              <option value="8">Вес 8</option>
+              <option value="9">Вес 9</option>
+              <option value="10">Вес 10 (К/Р)</option>
+            </select>
+          </div>
         </div>
-        <div class="form-group"><label>Предмет</label><input type="text" id="dg-subject-input" list="dg-subjects-datalist" class="form-input" oninput="loadExistingDirectGrades()" required><datalist id="dg-subjects-datalist"></datalist></div>
+
+        <div class="form-group">
+          <label>Предмет (выбери или впиши свой)</label>
+          <input type="text" id="dg-subject-input" list="dg-subjects-datalist" class="form-input" placeholder="Например: Алгебра" oninput="loadExistingDirectGrades()">
+          <datalist id="dg-subjects-datalist"></datalist>
+        </div>
+
         <div id="dg-students-list" style="margin-bottom: 12px;"></div>
-        <button type="button" class="submit-btn" id="dg-save-btn" onclick="submitDirectGrades()">Сохранить оценки</button>
+        <button type="button" class="submit-btn" id="dg-save-btn" onclick="submitDirectGrades()">Сохранить оценки в таблицу</button>
       </div>
     </div>
   </div>
 
+  <!-- ЖУРНАЛ ОЦЕНОК К УРОКУ -->
   <div id="grades-modal" class="modal-overlay" onclick="closeGradeBookModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>📊 Журнал оценок</h3><button class="close-btn" onclick="closeGradeBookModal()">✕</button></div>
-      <div id="grades-lesson-header" style="font-size: 13px; color: var(--hint); margin-bottom: 10px;">—</div>
-      <div class="form-group"><label>Вес</label><select id="grade-weight-select" class="form-input"><option value="3">Вес 3</option><option value="5" selected>Вес 5</option><option value="7">Вес 7</option><option value="10">Вес 10</option></select></div>
+      <div class="modal-header">
+        <h3>📊 Журнал оценок</h3>
+        <button class="close-btn" onclick="closeGradeBookModal()">✕</button>
+      </div>
+      <div style="font-size: 13px; color: var(--hint); margin-bottom: 10px;" id="grades-lesson-header">—</div>
+
+      <div class="form-group" style="margin-bottom: 12px;">
+        <label>Вес оценки (коэффициент):</label>
+        <select id="grade-weight-select" class="form-input">
+          <option value="3">Вес 3 (Обычный ответ / Домашка)</option>
+          <option value="4">Вес 4</option>
+          <option value="5" selected>Вес 5 (Стандартная работа / Опрос)</option>
+          <option value="6">Вес 6</option>
+          <option value="7">Вес 7 (Самостоятельная работа)</option>
+          <option value="8">Вес 8</option>
+          <option value="9">Вес 9</option>
+          <option value="10">Вес 10 (Контрольная / Тест)</option>
+        </select>
+      </div>
+
       <div id="grades-students-list" style="overflow-y: auto; max-height: 45vh; margin-bottom: 12px;"></div>
       <button class="submit-btn" id="save-grades-btn" onclick="submitGrades()">Сохранить оценки</button>
     </div>
   </div>
 
+  <!-- ОБЪЯВЛЕНИЯ -->
   <div id="modal-overlay" class="modal-overlay" onclick="closeAnnouncements(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>📢 Объявления</h3><button class="close-btn" onclick="closeAnnouncements()">✕</button></div>
+      <div class="modal-header">
+        <h3>📢 Объявления</h3>
+        <button class="close-btn" onclick="closeAnnouncements()">✕</button>
+      </div>
       <div id="announcements-list" style="overflow-y:auto; max-height: 60vh;"></div>
     </div>
   </div>
 
+  <!-- ОТСУТСТВИЕ -->
   <div id="absence-overlay" class="modal-overlay" onclick="closeAbsenceModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>📝 Отметиться об отсутствии</h3><button class="close-btn" onclick="closeAbsenceModal()">✕</button></div>
+      <div class="modal-header">
+        <h3>📝 Отметиться об отсутствии</h3>
+        <button class="close-btn" onclick="closeAbsenceModal()">✕</button>
+      </div>
       <form id="absence-form" onsubmit="submitAbsence(event)">
-        <div class="form-group"><label>ФИ</label><input type="text" id="abs-name" class="form-input" required></div>
-        <div class="form-group"><label>Дата</label><input type="text" id="abs-date" class="form-input" required></div>
-        <div class="form-group"><label>Причина</label><input type="text" id="abs-reason" class="form-input" required></div>
+        <div class="form-group">
+          <label>Фамилия и Имя</label>
+          <input type="text" id="abs-name" class="form-input" placeholder="Иванов Иван" required>
+        </div>
+        <div class="form-group">
+          <label>Когда не будет в школе?</label>
+          <input type="text" id="abs-date" class="form-input" placeholder="Сегодня / 7 декабря" required>
+        </div>
+        <div class="form-group">
+          <label>Причина</label>
+          <input type="text" id="abs-reason" class="form-input" placeholder="Болею / по семейным..." required>
+        </div>
         <button type="submit" id="abs-submit" class="submit-btn">Отправить старосте</button>
       </form>
     </div>
@@ -974,7 +711,7 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzoRZ_Fd9Yv2FJq79lpF4HPg-NETJm4gSCqLVxU7_6pp2CHNON2A09U1X0eYRE4cyQ5/exec';
     const EVENT_CREATOR_LOGIN = 'yurkov998';
     const DEV_FULL_NAME = 'Юрков Максим';
-    const CACHE_KEY = 'diary_cached_data_v31_glow_survey';
+    const CACHE_KEY = 'diary_cached_data_v30_clean';
 
     const GRADE_THRESHOLDS = { 5: 4.56, 4: 3.56, 3: 2.56 };
 
@@ -1005,12 +742,12 @@
 
     const APP_CHANGELOG = [
       {
-        version: 'v3.3 — Усиленное свечение во всех темах и опросник',
+        version: 'v3.2 — Жидкое стекло, Конспекты и Карточки',
         date: '09.12.2026',
         changes: [
-          'Добавлено более яркое свечение фонов, карточек и кнопок во всех темах.',
-          'Добавлен встроенный опрос с оценкой 0–10, вопросами про улучшения и то, что стоит убрать, с авто-подстановкой ФИ и класса.',
-          'Сохранены Банк конспектов, Флеш-карточки и счётчик уроков до каникул.'
+          'Возвращено базовое оформление с эффектом жидкого стекла во всех темах.',
+          'Добавлены «Банк конспектов» и «Флеш-карточки» в карточках уроков.',
+          'Добавлен подсчёт оставшихся уроков до зимних каникул.'
         ]
       }
     ];
@@ -1019,44 +756,44 @@
       default: {
         name: '❄️ Зимнее стекло',
         price: 0,
-        shopDesc: 'Яркое морозное свечение и стекло',
+        shopDesc: 'Морозное стекло с мягким свечением',
         particles: '❄️,❅,❆,✨',
         vars: {
-          '--bg': '#070d17',
-          '--bg-glow': 'rgba(56, 189, 248, 0.28)',
-          '--bg-sunset': 'radial-gradient(circle at 15% 5%, rgba(56, 189, 248, 0.36), transparent 46%), radial-gradient(circle at 85% 18%, rgba(99, 102, 241, 0.34), transparent 50%), radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.24), transparent 58%)',
-          '--card-bg': 'rgba(17, 29, 48, 0.66)',
-          '--card-border': 'rgba(125, 211, 252, 0.34)',
-          '--glass-highlight': 'inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 22px rgba(56, 189, 248, 0.16)',
+          '--bg': '#0b131e',
+          '--bg-glow': 'rgba(56, 189, 248, 0.14)',
+          '--bg-sunset': 'radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.22), rgba(11, 19, 30, 0) 70%)',
+          '--card-bg': 'rgba(19, 31, 48, 0.72)',
+          '--card-border': 'rgba(125, 211, 252, 0.26)',
+          '--glass-highlight': 'inset 0 1px 0 rgba(255, 255, 255, 0.14)',
           '--text': '#f0f9ff',
-          '--hint': '#93afd1',
+          '--hint': '#8ca4c4',
           '--accent': '#38bdf8',
           '--accent-dark': '#0284c7',
-          '--accent-glow': 'rgba(56, 189, 248, 0.65)',
+          '--accent-glow': 'rgba(56, 189, 248, 0.45)',
           '--gold': '#7dd3fc',
-          '--gold-glow': 'rgba(125, 211, 252, 0.58)',
+          '--gold-glow': 'rgba(125, 211, 252, 0.4)',
           '--btn-text': '#06121e'
         }
       },
       new_year: {
         name: '🎄 Новогоднее стекло',
         price: 0,
-        shopDesc: 'Рубиново-изумрудное свечение из Адвента (15 дек.)',
+        shopDesc: 'Награда Адвент-календаря (15 декабря)',
         particles: '🎄,🎁,✨,❄️',
         vars: {
           '--bg': '#071712',
-          '--bg-glow': 'rgba(251, 191, 36, 0.26)',
-          '--bg-sunset': 'radial-gradient(circle at 18% 8%, rgba(239, 68, 68, 0.34), transparent 46%), radial-gradient(circle at 84% 20%, rgba(16, 185, 129, 0.34), transparent 50%), radial-gradient(circle at 50% 88%, rgba(251, 191, 36, 0.24), transparent 58%)',
-          '--card-bg': 'rgba(14, 38, 30, 0.7)',
-          '--card-border': 'rgba(251, 191, 36, 0.42)',
-          '--glass-highlight': 'inset 0 1px 0 rgba(254, 252, 232, 0.2), 0 0 24px rgba(251, 191, 36, 0.2)',
+          '--bg-glow': 'rgba(239, 68, 68, 0.16)',
+          '--bg-sunset': 'radial-gradient(circle at 50% -10%, rgba(220, 38, 38, 0.25), rgba(16, 185, 129, 0.12) 45%, rgba(7, 23, 18, 0) 75%)',
+          '--card-bg': 'rgba(14, 38, 30, 0.72)',
+          '--card-border': 'rgba(251, 191, 36, 0.32)',
+          '--glass-highlight': 'inset 0 1px 0 rgba(254, 252, 232, 0.15)',
           '--text': '#fefce8',
           '--hint': '#9bc4b5',
           '--accent': '#ef4444',
           '--accent-dark': '#b91c1c',
-          '--accent-glow': 'rgba(239, 68, 68, 0.65)',
+          '--accent-glow': 'rgba(239, 68, 68, 0.5)',
           '--gold': '#fbbf24',
-          '--gold-glow': 'rgba(251, 191, 36, 0.65)',
+          '--gold-glow': 'rgba(251, 191, 36, 0.5)',
           '--btn-text': '#ffffff'
         }
       },
@@ -1065,109 +802,109 @@
         price: 199,
         exclusive: true,
         expiresAt: '2026-12-24T23:59:59',
-        shopDesc: 'Неоновый закат и бирюзовое свечение',
+        shopDesc: 'Закат Оушен-Драйв, неон Вайс-Сити и пальмы',
         particles: '🌴,🦩,🌅,✨',
         vars: {
           '--bg': '#11071c',
-          '--bg-glow': 'rgba(255, 42, 133, 0.3)',
-          '--bg-sunset': 'radial-gradient(circle at 15% 8%, rgba(255, 42, 133, 0.38), transparent 46%), radial-gradient(circle at 85% 20%, rgba(0, 245, 212, 0.28), transparent 50%), radial-gradient(circle at 50% 88%, rgba(251, 146, 60, 0.24), transparent 58%)',
-          '--card-bg': 'rgba(28, 12, 46, 0.72)',
-          '--card-border': 'rgba(255, 42, 133, 0.45)',
-          '--glass-highlight': 'inset 0 1px 0 rgba(255, 240, 247, 0.2), 0 0 24px rgba(255, 42, 133, 0.25)',
+          '--bg-glow': 'rgba(255, 42, 133, 0.18)',
+          '--bg-sunset': 'radial-gradient(circle at 50% -10%, rgba(255, 110, 64, 0.28), rgba(255, 42, 133, 0.16) 40%, rgba(17, 7, 28, 0) 75%)',
+          '--card-bg': 'rgba(28, 12, 46, 0.74)',
+          '--card-border': 'rgba(255, 42, 133, 0.36)',
+          '--glass-highlight': 'inset 0 1px 0 rgba(255, 240, 247, 0.15)',
           '--text': '#fff0f7',
           '--hint': '#c792df',
           '--accent': '#ff2a85',
           '--accent-dark': '#c91865',
-          '--accent-glow': 'rgba(255, 42, 133, 0.7)',
+          '--accent-glow': 'rgba(255, 42, 133, 0.55)',
           '--gold': '#00f5d4',
-          '--gold-glow': 'rgba(0, 245, 212, 0.65)',
+          '--gold-glow': 'rgba(0, 245, 212, 0.5)',
           '--btn-text': '#ffffff'
         }
       },
       star_gold: {
         name: '⭐ Звёздное стекло',
         price: 0,
-        shopDesc: 'Яркое золотое свечение за события',
+        shopDesc: 'Эксклюзив за выполнение события',
         vars: {
           '--bg': '#090805',
-          '--bg-glow': 'rgba(250, 204, 21, 0.26)',
-          '--bg-sunset': 'radial-gradient(circle at 20% 8%, rgba(250, 204, 21, 0.34), transparent 48%), radial-gradient(circle at 82% 26%, rgba(245, 158, 11, 0.24), transparent 52%)',
+          '--bg-glow': 'rgba(250, 204, 21, 0.14)',
+          '--bg-sunset': 'radial-gradient(circle at 50% -10%, rgba(250, 204, 21, 0.2), rgba(9, 8, 5, 0) 70%)',
           '--card-bg': 'rgba(20, 18, 11, 0.72)',
-          '--card-border': 'rgba(253, 224, 71, 0.38)',
-          '--glass-highlight': 'inset 0 1px 0 rgba(254, 252, 232, 0.18), 0 0 22px rgba(250, 204, 21, 0.2)',
+          '--card-border': 'rgba(253, 224, 71, 0.28)',
+          '--glass-highlight': 'inset 0 1px 0 rgba(254, 252, 232, 0.14)',
           '--text': '#fefce8',
           '--hint': '#a89f81',
           '--accent': '#eab308',
           '--accent-dark': '#ca8a04',
-          '--accent-glow': 'rgba(234, 179, 8, 0.62)',
+          '--accent-glow': 'rgba(234, 179, 8, 0.45)',
           '--gold': '#fde047',
-          '--gold-glow': 'rgba(253, 224, 71, 0.6)',
+          '--gold-glow': 'rgba(253, 224, 71, 0.45)',
           '--btn-text': '#141105'
         }
       },
       neon: {
         name: '🌌 Неоновое стекло',
         price: 150,
-        shopDesc: 'Яркий неон розового и бирюзового цветов',
+        shopDesc: 'Розово-бирюзовое стекло',
         particles: '⚡,💠,✨,🔮',
         vars: {
           '--bg': '#090714',
-          '--bg-glow': 'rgba(236, 72, 153, 0.28)',
-          '--bg-sunset': 'radial-gradient(circle at 18% 10%, rgba(236, 72, 153, 0.36), transparent 46%), radial-gradient(circle at 82% 24%, rgba(34, 211, 238, 0.32), transparent 50%)',
+          '--bg-glow': 'rgba(236, 72, 153, 0.16)',
+          '--bg-sunset': 'radial-gradient(circle at 50% -10%, rgba(236, 72, 153, 0.22), rgba(9, 7, 20, 0) 70%)',
           '--card-bg': 'rgba(18, 14, 38, 0.72)',
-          '--card-border': 'rgba(168, 85, 247, 0.42)',
-          '--glass-highlight': 'inset 0 1px 0 rgba(243, 232, 255, 0.18), 0 0 22px rgba(236, 72, 153, 0.22)',
+          '--card-border': 'rgba(168, 85, 247, 0.32)',
+          '--glass-highlight': 'inset 0 1px 0 rgba(243, 232, 255, 0.14)',
           '--text': '#f3e8ff',
           '--hint': '#9d8ec7',
           '--accent': '#ec4899',
           '--accent-dark': '#be185d',
-          '--accent-glow': 'rgba(236, 72, 153, 0.65)',
+          '--accent-glow': 'rgba(236, 72, 153, 0.5)',
           '--gold': '#22d3ee',
-          '--gold-glow': 'rgba(34, 211, 238, 0.6)',
+          '--gold-glow': 'rgba(34, 211, 238, 0.45)',
           '--btn-text': '#ffffff'
         }
       },
       sakura: {
         name: '🌸 Сакура стекло',
         price: 200,
-        shopDesc: 'Мягкое розовое свечение и лепестки',
+        shopDesc: 'Нежно-розовое стекло',
         particles: '🌸,💮,🌸,✨',
         vars: {
           '--bg': '#170d12',
-          '--bg-glow': 'rgba(244, 114, 182, 0.26)',
-          '--bg-sunset': 'radial-gradient(circle at 20% 8%, rgba(244, 114, 182, 0.34), transparent 46%), radial-gradient(circle at 85% 26%, rgba(251, 207, 232, 0.22), transparent 52%)',
+          '--bg-glow': 'rgba(244, 114, 182, 0.15)',
+          '--bg-sunset': 'radial-gradient(circle at 50% -10%, rgba(244, 114, 182, 0.22), rgba(23, 13, 18, 0) 70%)',
           '--card-bg': 'rgba(36, 20, 28, 0.72)',
-          '--card-border': 'rgba(244, 114, 182, 0.4)',
-          '--glass-highlight': 'inset 0 1px 0 rgba(253, 242, 248, 0.18), 0 0 22px rgba(244, 114, 182, 0.2)',
+          '--card-border': 'rgba(244, 114, 182, 0.3)',
+          '--glass-highlight': 'inset 0 1px 0 rgba(253, 242, 248, 0.14)',
           '--text': '#fdf2f8',
           '--hint': '#c49ab0',
           '--accent': '#f472b6',
           '--accent-dark': '#db2777',
-          '--accent-glow': 'rgba(244, 114, 182, 0.62)',
+          '--accent-glow': 'rgba(244, 114, 182, 0.45)',
           '--gold': '#fbcfe8',
-          '--gold-glow': 'rgba(251, 207, 232, 0.55)',
+          '--gold-glow': 'rgba(251, 207, 232, 0.4)',
           '--btn-text': '#1f0914'
         }
       },
       mono_bw: {
         name: '🏁 Монохром стекло',
         price: 250,
-        shopDesc: 'Контрастное белое свечение в монохроме',
+        shopDesc: 'Строгий чёрно-белый стиль',
         particles: '◽,◾,▫️,▪️',
         vars: {
           '--bg': '#080808',
-          '--bg-glow': 'rgba(255, 255, 255, 0.18)',
-          '--bg-sunset': 'radial-gradient(circle at 20% 8%, rgba(255, 255, 255, 0.24), transparent 46%), radial-gradient(circle at 80% 28%, rgba(212, 212, 212, 0.16), transparent 52%)',
+          '--bg-glow': 'rgba(255, 255, 255, 0.08)',
+          '--bg-sunset': 'radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.14), rgba(8, 8, 8, 0) 70%)',
           '--card-bg': 'rgba(20, 20, 20, 0.74)',
-          '--card-border': 'rgba(255, 255, 255, 0.3)',
-          '--glass-highlight': 'inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 20px rgba(255, 255, 255, 0.15)',
+          '--card-border': 'rgba(255, 255, 255, 0.22)',
+          '--glass-highlight': 'inset 0 1px 0 rgba(255, 255, 255, 0.16)',
           '--text': '#ffffff',
           '--hint': '#999999',
           '--accent': '#ffffff',
           '--accent-dark': '#cccccc',
-          '--accent-glow': 'rgba(255, 255, 255, 0.5)',
+          '--accent-glow': 'rgba(255, 255, 255, 0.35)',
           '--gold': '#e5e5e5',
-          '--gold-glow': 'rgba(229, 229, 229, 0.45)',
+          '--gold-glow': 'rgba(229, 229, 229, 0.3)',
           '--btn-text': '#080808'
         }
       }
@@ -1209,7 +946,6 @@
     let currentEditingLessonKey = null, currentTeacherLessonItem = null, currentLeaderboardMode = 'all', currentAbsenceFilterClass = 'ALL';
     let activeCalcSubject = '', activeCalcRealGrades = [], activeCalcSimGrades = [], selectedSimGradeVal = 5, selectedFeedbackRating = 5;
     let activeBankSubject = '', activeFlashSubject = '', flashcardsList = [], flashIndex = 0, flashShowingBack = false;
-    let surveyNpsScore = 9, surveyChoices = { netschool: 'Да, намного удобнее', consent: 'Да, с именем и классом' };
 
     let currentUser = JSON.parse(localStorage.getItem('diary_current_user') || 'null');
     let savedAuth = JSON.parse(localStorage.getItem('diary_auth_creds') || 'null');
@@ -1222,98 +958,6 @@
     function isAdminCreator() { return savedAuth && String(savedAuth.login || '').trim().toLowerCase() === EVENT_CREATOR_LOGIN.toLowerCase(); }
     function isDevAccount(personName) { return isSamePerson(personName, DEV_FULL_NAME); }
     function getGradePillClass(numAvg) { return numAvg < GRADE_THRESHOLDS[3] ? 'avg-2' : (numAvg < GRADE_THRESHOLDS[4] ? 'avg-3' : (numAvg < GRADE_THRESHOLDS[5] ? 'avg-4' : 'avg-5')); }
-
-    /* ОПРОС О ВНЕДРЕНИИ ДНЕВНИКА */
-    function openSchoolSurveyModal() {
-      const nameVal = currentUser ? currentUser.name : 'Гость';
-      const classVal = normalizeClassStr(currentUser ? currentUser.className : '—') || '—';
-      document.getElementById('survey-auto-identity').innerText = `${nameVal} • ${classVal}`;
-
-      const npsGrid = document.getElementById('survey-nps-grid');
-      npsGrid.innerHTML = '';
-      for (let n = 0; n <= 10; n++) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = `nps-btn ${surveyNpsScore === n ? 'active' : ''}`;
-        b.innerText = String(n);
-        b.onclick = () => {
-          surveyNpsScore = n;
-          npsGrid.querySelectorAll('.nps-btn').forEach(el => el.classList.toggle('active', Number(el.innerText) === n));
-        };
-        npsGrid.appendChild(b);
-      }
-
-      const statusEl = document.getElementById('survey-status-msg');
-      const doneKey = `diary_survey_done_${normalizePersonName(nameVal)}_${classVal}`;
-      if (localStorage.getItem(doneKey)) {
-        statusEl.style.display = 'block';
-        statusEl.innerText = '✓ Вы уже отправляли ответ (можно отправить обновлённый).';
-      } else {
-        statusEl.style.display = 'none';
-      }
-
-      document.getElementById('school-survey-modal').classList.add('open');
-    }
-
-    function closeSchoolSurveyModal(e) {
-      if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return;
-      document.getElementById('school-survey-modal').classList.remove('open');
-    }
-
-    function selectSurveyChoice(groupKey, val, btnEl) {
-      surveyChoices[groupKey] = val;
-      const parentId = groupKey === 'netschool' ? 'survey-netschool-chips' : 'survey-consent-chips';
-      document.querySelectorAll(`#${parentId} .choice-chip`).forEach(el => el.classList.remove('active'));
-      btnEl.classList.add('active');
-    }
-
-    async function submitSchoolSurvey(e) {
-      e.preventDefault();
-      const btn = document.getElementById('survey-submit-btn');
-      btn.innerText = 'Отправка...';
-      btn.disabled = true;
-
-      const realName = currentUser ? currentUser.name : 'Гость';
-      const realClass = normalizeClassStr(currentUser ? currentUser.className : '—') || '—';
-      const isAnon = surveyChoices.consent === 'Только анонимно';
-      const imp = document.getElementById('survey-improve').value.trim();
-      const rem = document.getElementById('survey-remove').value.trim();
-
-      const commentText = [
-        `[ОПРОС О ВНЕДРЕНИИ] Рекомендация: ${surveyNpsScore}/10`,
-        `NetSchool: ${surveyChoices.netschool}`,
-        `Улучшить: ${imp || '—'}`,
-        `Убрать/лишнее: ${rem || '—'}`,
-        `Согласие: ${surveyChoices.consent}`
-      ].join(' | ');
-
-      try {
-        await fetch(API_URL, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'sendFeedback',
-            userName: isAnon ? 'Анонимно' : realName,
-            userClass: isAnon ? 'Анонимно' : realClass,
-            rating: Math.max(1, Math.min(5, Math.round(surveyNpsScore / 2) || 1)),
-            comment: commentText
-          })
-        });
-        localStorage.setItem(`diary_survey_done_${normalizePersonName(realName)}_${realClass}`, '1');
-        btn.innerText = 'Ответ сохранён! ✓';
-        setTimeout(() => {
-          closeSchoolSurveyModal();
-          btn.innerText = 'Отправить ответ';
-          btn.disabled = false;
-          document.getElementById('survey-improve').value = '';
-          document.getElementById('survey-remove').value = '';
-          showToastNotification('📊 Спасибо за участие в опросе!');
-        }, 700);
-      } catch (err) {
-        alert('Ошибка сети при отправке опроса');
-        btn.innerText = 'Отправить ответ';
-        btn.disabled = false;
-      }
-    }
 
     /* БАНК КОНСПЕКТОВ */
     function getBankStorageKey(subj) {
@@ -2217,8 +1861,10 @@
       const today = new Date(); today.setHours(0, 0, 0, 0);
       const endDate = new Date(VACATION_DATE.getFullYear(), VACATION_DATE.getMonth(), VACATION_DATE.getDate());
       if (today >= endDate) return 0;
+
       const monthsRu = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
       let totalLessons = 0;
+
       for (let d = new Date(today); d < endDate; d.setDate(d.getDate() + 1)) {
         const dow = d.getDay();
         if (dow === 0 || dow === 6) continue;
@@ -2226,11 +1872,13 @@
         const textVar = `${dNum} ${monthsRu[d.getMonth()]}`.toLowerCase();
         const padded = `${String(dNum).padStart(2, '0')}.${String(mNum).padStart(2, '0')}`;
         const unpadded = `${dNum}.${mNum}`;
+
         const dayLessons = allItems.filter(item => {
           if (!matchesUserProfile(item)) return false;
           const rawDate = cleanDateStr(item['Дата'] || item['дата'] || '').toLowerCase();
           return rawDate === textVar || new RegExp(`(^|[^0-9])${unpadded.replace('.', '\\.')}([^0-9]|$)`).test(rawDate) || new RegExp(`(^|[^0-9])${padded.replace('.', '\\.')}([^0-9]|$)`).test(rawDate);
         });
+
         totalLessons += dayLessons.length > 0 ? dayLessons.length : 6;
       }
       return totalLessons;
