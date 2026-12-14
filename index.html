@@ -56,7 +56,7 @@
       width: 100%;
     }
 
-    /* ТЁМНАЯ ТЕТРАДЬ В КЛЕТКУ СО СПИРАЛЬЮ */
+    /* ТЁМНАЯ ТЕТРАДЬ В КЛЕТКУ БЕЗ ПОЛОСЫ СЛЕВА */
     .notebook-shell {
       position: relative;
       max-width: 520px;
@@ -68,26 +68,37 @@
       background-size: 20px 20px;
       border: 1px solid #38332b;
       border-radius: 14px;
-      padding: 10px 12px 24px 30px;
+      padding: 10px 12px 24px 12px;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75), inset 0 0 40px rgba(0, 0, 0, 0.45);
       min-height: calc(100vh - 20px);
     }
 
-    /* Металлическая спираль слева */
-    .notebook-spiral {
-      position: absolute;
-      top: 52px;
-      bottom: 16px;
-      left: -6px;
-      width: 28px;
-      pointer-events: none;
-      z-index: 4;
-      background-image:
-        radial-gradient(circle at 20px 14px, #0e0d0c 4px, transparent 4.5px),
-        linear-gradient(180deg, #6e6a63 0%, #c4beb4 35%, #524e48 70%, #2a2825 100%);
-      background-size: 28px 28px, 22px 7px;
-      background-repeat: repeat-y, repeat-y;
-      background-position: 0 0, 0 10px;
+    @keyframes fadeInPaper {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes checkBounce {
+      0% { transform: scale(0.7); }
+      60% { transform: scale(1.18); }
+      100% { transform: scale(1); }
     }
 
     .leaves-container { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; contain: strict; }
@@ -109,8 +120,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: -10px -12px 12px -30px;
-      padding: 10px 10px 10px 14px;
+      margin: -10px -12px 12px -12px;
+      padding: 10px 10px 10px 12px;
       background: linear-gradient(180deg, #352e26 0%, #28231d 100%);
       border-bottom: 2px solid #483f33;
       border-radius: 13px 13px 4px 4px;
@@ -133,8 +144,9 @@
       gap: 8px;
       max-width: 100%;
       text-align: left;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .profile-btn:active { transform: scale(0.97); }
+    .profile-btn:active { transform: scale(0.96); }
 
     .avatar-circle {
       width: 32px;
@@ -174,8 +186,10 @@
       font-size: 14px;
       cursor: pointer;
       user-select: none;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
     }
-    .icon-btn:active { transform: translateY(1px); }
+    .icon-btn:hover { border-color: #7a6b55; }
+    .icon-btn:active { transform: translateY(2px) scale(0.95); }
     .icon-btn.advent-pulse { border-color: var(--gold); box-shadow: 0 0 10px var(--gold-glow); }
 
     .spin-anim { animation: spin 0.7s linear infinite; }
@@ -205,9 +219,10 @@
       justify-content: space-between;
       font-size: 12.5px;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      animation: fadeInPaper 0.28s ease both;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Адвент стикер с канцелярской скрепкой слева и скотчем справа */
     .advent-banner {
       background: linear-gradient(135deg, #333024 0%, #2a271e 100%);
       border: 1px solid #57503a;
@@ -215,6 +230,8 @@
       cursor: pointer;
       padding-left: 22px;
     }
+    .advent-banner:hover { transform: translateY(-1px); }
+    .advent-banner:active { transform: translateY(1px) scale(0.99); }
     .advent-banner::before {
       content: '📎';
       position: absolute;
@@ -244,7 +261,6 @@
       margin-left: 8px;
     }
 
-    /* Полоска звонка с кусочком скотча */
     .lesson-timer-banner {
       background: #2f3529;
       border: 1px solid #4e5943;
@@ -263,7 +279,6 @@
       transform: rotate(-24deg);
     }
 
-    /* Полоска каникул (синеватый тёмный стикер) */
     .vacation-banner {
       background: #222d38;
       border: 1px solid #3a4d61;
@@ -273,7 +288,6 @@
       gap: 6px;
     }
 
-    /* Полоска ДР (бордово-крафтовый стикер) */
     .bday-banner {
       background: #332226;
       border: 1px solid #593a41;
@@ -290,7 +304,6 @@
 
     .gold-text { font-weight: 700; color: var(--gold); }
 
-    /* События */
     .event-card-banner {
       background: #2a261f;
       border: 1px dashed var(--gold);
@@ -298,6 +311,7 @@
       padding: 9px 11px;
       margin-bottom: 10px;
       box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+      animation: fadeInPaper 0.28s ease both;
     }
     .event-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
     .event-title { font-size: 13px; font-weight: 800; color: var(--gold); }
@@ -305,7 +319,7 @@
     .event-desc { font-size: 12px; color: var(--text); opacity: 0.9; margin-bottom: 6px; }
     .event-progress-row { display: flex; align-items: center; gap: 8px; }
     .event-progress-track { flex: 1; height: 5px; background: #171512; border-radius: 2px; overflow: hidden; }
-    .event-progress-fill { height: 100%; background: var(--gold); }
+    .event-progress-fill { height: 100%; background: var(--gold); transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
     .event-progress-fill.done { background: var(--green); }
     .event-progress-text { font-size: 11px; font-weight: 700; color: var(--gold); }
 
@@ -329,7 +343,9 @@
       border-radius: 3px;
       cursor: pointer;
       user-select: none;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
+    .week-btn:active { transform: scale(0.97); }
     .week-btn.active {
       background: #332e26;
       color: var(--text);
@@ -357,22 +373,23 @@
       user-select: none;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
       position: relative;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease;
     }
-    .day-cell:active { transform: scale(0.95); }
-    .day-cell .day-name { font-size: 10px; color: var(--hint); text-transform: uppercase; margin-bottom: 2px; font-weight: 700; }
-    .day-cell .day-num { font-size: 15px; font-weight: 800; color: var(--text); }
+    .day-cell:hover { transform: translateY(-1px); }
+    .day-cell:active { transform: scale(0.92); }
+    .day-cell .day-name { font-size: 10px; color: var(--hint); text-transform: uppercase; margin-bottom: 2px; font-weight: 700; transition: color 0.2s ease; }
+    .day-cell .day-num { font-size: 15px; font-weight: 800; color: var(--text); transition: color 0.2s ease; }
 
-    /* Обводка ручкой вокруг выбранного дня */
     .day-cell.active {
       background: #332e26;
       border: 1.5px solid var(--gold);
       border-radius: 50% 44% 48% 42% / 46% 52% 44% 50%;
       box-shadow: 0 0 0 2px rgba(234, 182, 104, 0.2);
+      transform: scale(1.03);
     }
     .day-cell.active .day-name { color: var(--gold); }
     .day-cell.active .day-num { color: #fff; }
 
-    /* Дежурные и прогресс-бар */
     .duty-card {
       background: #26231e;
       border: 1px dashed #594f40;
@@ -384,6 +401,7 @@
       align-items: center;
       gap: 6px;
       color: var(--text);
+      animation: fadeInPaper 0.24s ease both;
     }
     .duty-card span.names { font-weight: 700; color: var(--gold); }
 
@@ -393,13 +411,13 @@
       border-radius: 3px;
       padding: 7px 10px;
       margin-bottom: 8px;
+      animation: fadeInPaper 0.24s ease both;
     }
     .progress-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--text); }
     .progress-track { width: 100%; height: 5px; background: #161512; border-radius: 2px; overflow: hidden; }
-    .progress-bar-fill { height: 100%; width: 0%; background: var(--gold); transition: width 0.25s ease; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--gold); transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease; }
     .progress-bar-fill.all-done { background: var(--green); }
 
-    /* Кнопка «Скопировать ДЗ» со скрепками по бокам */
     .share-hw-btn {
       position: relative;
       width: 100%;
@@ -417,39 +435,30 @@
       justify-content: center;
       gap: 6px;
       box-shadow: 0 3px 7px rgba(0,0,0,0.35);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
     }
-    .share-hw-btn::before { content: '📎'; position: absolute; left: 4px; top: -4px; font-size: 16px; transform: rotate(-15deg); }
-    .share-hw-btn::after { content: '📎'; position: absolute; right: 4px; top: -4px; font-size: 16px; transform: rotate(15deg); }
-    .share-hw-btn:active { transform: translateY(1px); }
+    .share-hw-btn::before { content: '📎'; position: absolute; left: 4px; top: -4px; font-size: 16px; transform: rotate(-15deg); transition: transform 0.2s ease; }
+    .share-hw-btn::after { content: '📎'; position: absolute; right: 4px; top: -4px; font-size: 16px; transform: rotate(15deg); transition: transform 0.2s ease; }
+    .share-hw-btn:hover { border-color: #6b5f4f; }
+    .share-hw-btn:hover::before { transform: rotate(-24deg) translateY(-1px); }
+    .share-hw-btn:hover::after { transform: rotate(24deg) translateY(-1px); }
+    .share-hw-btn:active { transform: translateY(1px) scale(0.99); }
 
     .loader { text-align: center; padding: 28px 0; color: var(--hint); font-size: 13px; }
     .cards-container { display: flex; flex-direction: column; gap: 12px; contain: layout style; position: relative; z-index: 1; }
 
-    /* КАРТОЧКА УРОКА — ВКЛЕЕННЫЙ ЛИСТ С ЗАКЛАДКАМИ И КРАСНЫМ ПОДЧЁРКИВАНИЕМ */
+    /* КАРТОЧКА УРОКА БЕЗ ПОЛОСЫ СЛЕВА */
     .card {
       position: relative;
       background: linear-gradient(180deg, #27241f 0%, #211f1a 100%);
       border: 1px solid #453e34;
       border-radius: 6px;
-      padding: 12px 12px 11px 16px;
+      padding: 12px 12px 11px 13px;
       cursor: pointer;
       box-shadow: 0 5px 14px rgba(0, 0, 0, 0.48), 2px 2px 0 #181613;
+      animation: fadeInPaper 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    /* Маленькие колечки-перфорация слева на карточке */
-    .card::before {
-      content: '';
-      position: absolute;
-      left: -8px;
-      top: 12px;
-      bottom: 12px;
-      width: 14px;
-      background-image: linear-gradient(180deg, #7c756b 0%, #b5ada0 45%, #47433d 100%);
-      background-size: 14px 4px;
-      background-repeat: repeat-y;
-      opacity: 0.7;
-      pointer-events: none;
-    }
-    /* Цветные бумажные закладки справа у края карточки */
     .card::after {
       content: '';
       position: absolute;
@@ -461,9 +470,12 @@
       border-radius: 0 3px 3px 0;
       opacity: 0.85;
       pointer-events: none;
+      transition: transform 0.2s ease;
     }
 
-    .card:active { opacity: 0.92; }
+    .card:hover { transform: translateY(-2px); border-color: #5c5244; }
+    .card:hover::after { transform: translateX(1px); }
+    .card:active { transform: scale(0.99); }
     .card.now-active { border-color: var(--green); }
     .card.is-exam-card { border-color: var(--red-ink); }
     .card.completed { opacity: 0.58; }
@@ -474,7 +486,6 @@
 
     .subject { font-size: 16.5px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    /* Время урока с красным ручным подчёркиванием снизу */
     .lesson-time-sub {
       font-size: 12px;
       color: var(--red-ink);
@@ -491,7 +502,6 @@
     .exam-badge.kr { background: rgba(212, 91, 82, 0.22); border: 1px solid var(--red-ink); color: #f5a6a0; }
     .exam-badge.sr { background: rgba(234, 182, 104, 0.18); border: 1px solid var(--gold); color: var(--gold); }
 
-    /* Правый бумажный стикер с кабинетом и кнопкой Изменить */
     .badge-group {
       display: flex;
       flex-direction: column;
@@ -514,9 +524,10 @@
       font-weight: 600;
       padding: 0;
       cursor: pointer;
+      transition: color 0.15s ease;
     }
+    .edit-lesson-btn:hover { color: var(--gold); }
 
-    /* Линованная строка домашнего задания с рукописным шрифтом */
     .homework-row { display: flex; align-items: flex-start; gap: 9px; margin-top: 6px; }
     .custom-check {
       margin-top: 2px;
@@ -530,15 +541,16 @@
       cursor: pointer;
       flex-shrink: 0;
       background: rgba(0,0,0,0.2);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
-    .card.completed .custom-check { background: var(--green); border-color: var(--green); }
+    .custom-check:active { transform: scale(0.85); }
+    .card.completed .custom-check { background: var(--green); border-color: var(--green); animation: checkBounce 0.25s ease; }
     .custom-check::after { content: '✓'; color: #fff; font-size: 12px; font-weight: 800; display: none; }
     .card.completed .custom-check::after { display: block; }
 
     .homework-content { flex: 1; }
     .homework-title { font-size: 10.5px; color: var(--hint); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; margin-bottom: 1px; }
 
-    /* Рукописная строка в тетради */
     .homework-text {
       font-family: 'Caveat', cursive;
       font-size: 21px;
@@ -553,6 +565,7 @@
         transparent 25px,
         rgba(255, 248, 231, 0.12) 26px
       );
+      transition: color 0.2s ease, opacity 0.2s ease;
     }
 
     .card-tools-bar { margin-top: 8px; display: flex; gap: 7px; flex-wrap: wrap; }
@@ -566,8 +579,10 @@
       border-radius: 3px;
       cursor: pointer;
       box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease;
     }
-    .mini-tool-chip:active { transform: translateY(1px); }
+    .mini-tool-chip:hover { border-color: var(--gold); color: var(--gold); }
+    .mini-tool-chip:active { transform: scale(0.94); }
 
     .empty-state, .weekend-state {
       text-align: center;
@@ -577,6 +592,7 @@
       background: #24211c;
       border: 1px dashed #4a4236;
       border-radius: 4px;
+      animation: fadeInPaper 0.26s ease both;
     }
     .weekend-state { color: var(--gold); font-weight: 700; }
 
@@ -601,11 +617,14 @@
       width: 100%; max-width: 440px; max-height: 86vh;
       padding: 18px 16px;
       display: flex; flex-direction: column;
+      animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #3d362c; padding-bottom: 8px; }
     .modal-header h3 { margin: 0; font-size: 17px; color: var(--text); }
-    .close-btn { background: #2f2a22; border: 1px solid #4f4638; color: var(--hint); width: 30px; height: 30px; border-radius: 4px; cursor: pointer; }
+    .close-btn { background: #2f2a22; border: 1px solid #4f4638; color: var(--hint); width: 30px; height: 30px; border-radius: 4px; cursor: pointer; transition: transform 0.15s ease, color 0.15s ease; }
+    .close-btn:hover { color: var(--text); }
+    .close-btn:active { transform: scale(0.92); }
 
     .detail-item { background: #2a2721; border: 1px solid #423b30; border-radius: 5px; padding: 10px 11px; margin-bottom: 9px; }
     .detail-label { font-size: 10.5px; color: var(--hint); text-transform: uppercase; margin-bottom: 3px; font-weight: 700; }
@@ -621,12 +640,14 @@
       font-family: inherit;
       font-size: 13.5px;
       outline: none;
+      transition: border-color 0.2s ease;
     }
     .note-textarea { height: 70px; resize: none; margin-top: 5px; }
     .note-textarea:focus, .form-input:focus { border-color: var(--gold); }
 
     .hw-chips-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-    .hw-chip { background: #302b23; border: 1px solid #4d4538; color: var(--gold); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 3px; cursor: pointer; }
+    .hw-chip { background: #302b23; border: 1px solid #4d4538; color: var(--gold); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 3px; cursor: pointer; transition: transform 0.15s ease; }
+    .hw-chip:active { transform: scale(0.94); }
 
     .form-group { margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
     .form-group label { font-size: 11.5px; color: var(--hint); font-weight: 700; }
@@ -641,12 +662,18 @@
       cursor: pointer;
       margin-top: 8px;
       width: 100%;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
+    .submit-btn:hover { filter: brightness(1.06); }
+    .submit-btn:active { transform: scale(0.98); }
     .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .secondary-btn { background: #2c2822; border: 1px solid #4a4236; color: var(--text); font-weight: 700; padding: 9px; border-radius: 5px; cursor: pointer; margin-top: 6px; width: 100%; }
+    .secondary-btn { background: #2c2822; border: 1px solid #4a4236; color: var(--text); font-weight: 700; padding: 9px; border-radius: 5px; cursor: pointer; margin-top: 6px; width: 100%; transition: transform 0.15s ease; }
+    .secondary-btn:active { transform: scale(0.98); }
     .danger-btn { background: rgba(212, 91, 82, 0.16); border: 1px solid var(--red-ink); color: #f5a6a0; font-weight: 700; padding: 9px; border-radius: 5px; cursor: pointer; margin-top: 6px; width: 100%; }
-    .teacher-action-btn { background: #2d2922; border: 1px dashed var(--gold); color: var(--gold); font-weight: 700; padding: 10px; border-radius: 5px; cursor: pointer; margin-top: 7px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .teacher-action-btn { background: #2d2922; border: 1px dashed var(--gold); color: var(--gold); font-weight: 700; padding: 10px; border-radius: 5px; cursor: pointer; margin-top: 7px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.15s ease, background-color 0.15s ease; }
+    .teacher-action-btn:hover { background: #363128; }
+    .teacher-action-btn:active { transform: scale(0.98); }
     .logout-btn { background: transparent; border: 1px solid var(--danger); color: var(--danger); font-weight: 700; padding: 9px; border-radius: 5px; cursor: pointer; margin-top: 12px; width: 100%; }
 
     .news-card, .changelog-card, .note-bank-item, .shop-item-card, .tabel-row, .leaderboard-row, .absence-item-card {
@@ -655,6 +682,7 @@
       border-radius: 5px;
       padding: 10px 12px;
       margin-bottom: 8px;
+      animation: fadeInPaper 0.24s ease both;
     }
     .news-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
     .news-date { font-size: 11px; color: var(--gold); font-weight: 700; }
@@ -665,12 +693,15 @@
     .changelog-date { font-size: 11px; color: var(--hint); }
     .changelog-list { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.45; color: var(--text); }
 
-    .flashcard-box { background: #2c2821; border: 1.5px dashed var(--gold); border-radius: 6px; padding: 16px 14px; text-align: center; cursor: pointer; min-height: 105px; display: flex; flex-direction: column; justify-content: center; gap: 6px; margin-bottom: 10px; }
-    .like-chip { background: #332e26; border: 1px solid #52493b; color: var(--gold); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 3px; cursor: pointer; }
+    .flashcard-box { background: #2c2821; border: 1.5px dashed var(--gold); border-radius: 6px; padding: 16px 14px; text-align: center; cursor: pointer; min-height: 105px; display: flex; flex-direction: column; justify-content: center; gap: 6px; margin-bottom: 10px; transition: transform 0.18s ease; }
+    .flashcard-box:active { transform: scale(0.98); }
+    .like-chip { background: #332e26; border: 1px solid #52493b; color: var(--gold); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 3px; cursor: pointer; transition: transform 0.15s ease; }
+    .like-chip:active { transform: scale(0.92); }
 
     /* АДВЕНТ-КАЛЕНДАРЬ */
     .advent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 8px; }
-    .advent-cell { background: #28251f; border: 1px solid #453e33; border-radius: 4px; padding: 9px 4px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; user-select: none; }
+    .advent-cell { background: #28251f; border: 1px solid #453e33; border-radius: 4px; padding: 9px 4px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; user-select: none; transition: transform 0.16s ease; }
+    .advent-cell:active { transform: scale(0.95); }
     .advent-cell.today-open { background: #2e3828; border: 1.5px solid var(--gold); }
     .advent-cell.special-dec15 { border-color: var(--red-ink); background: #332224; }
     .advent-cell.claimed { border-color: var(--green); opacity: 0.85; }
@@ -693,7 +724,8 @@
     .shop-item-card.vice-exclusive { border-color: var(--red-ink); background: #302226; }
     .vice-title-grad { color: #f29bb2; font-weight: 800; }
     .exclusive-timer-badge { display: inline-block; margin-top: 3px; font-size: 10px; font-weight: 700; color: var(--gold); }
-    .shop-buy-btn { background: var(--gold); border: none; color: var(--btn-text); font-weight: 800; font-size: 12px; padding: 6px 11px; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+    .shop-buy-btn { background: var(--gold); border: none; color: var(--btn-text); font-weight: 800; font-size: 12px; padding: 6px 11px; border-radius: 4px; cursor: pointer; white-space: nowrap; transition: transform 0.15s ease; }
+    .shop-buy-btn:active { transform: scale(0.95); }
     .shop-buy-btn.owned { background: #243329; border: 1px solid var(--green); color: #8fd9ad; }
     .shop-buy-btn.equipped { background: #332c22; border: 1px solid var(--gold); color: var(--gold); }
     .shop-buy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -705,7 +737,7 @@
     .grade-select { background: #1a1815; border: 1px solid #4a4236; color: var(--gold); padding: 5px 9px; border-radius: 4px; font-weight: 700; outline: none; }
 
     .leaderboard-filter-tabs { display: flex; background: #1d1b17; border: 1px solid #3f382e; border-radius: 4px; padding: 3px; margin-bottom: 10px; gap: 4px; flex-wrap: wrap; }
-    .leaderboard-filter-tab { flex: 1; text-align: center; padding: 5px 4px; font-size: 11px; font-weight: 700; color: var(--hint); border-radius: 3px; cursor: pointer; }
+    .leaderboard-filter-tab { flex: 1; text-align: center; padding: 5px 4px; font-size: 11px; font-weight: 700; color: var(--hint); border-radius: 3px; cursor: pointer; transition: background-color 0.18s ease, color 0.18s ease; }
     .leaderboard-filter-tab.active { background: #332d25; color: var(--gold); border: 1px solid #594f40; }
 
     .leaderboard-row { display: flex; justify-content: space-between; align-items: center; }
@@ -716,7 +748,9 @@
     .leader-class { font-size: 11px; color: var(--hint); }
     .leader-score { font-size: 14px; font-weight: 800; color: var(--gold); }
 
-    .subject-avg-card { display: flex; justify-content: space-between; align-items: center; background: #26231e; border: 1px solid #423b30; border-radius: 4px; padding: 9px 11px; cursor: pointer; }
+    .subject-avg-card { display: flex; justify-content: space-between; align-items: center; background: #26231e; border: 1px solid #423b30; border-radius: 4px; padding: 9px 11px; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
+    .subject-avg-card:hover { border-color: #615545; }
+    .subject-avg-card:active { transform: scale(0.98); }
     .avg-pill { font-size: 12.5px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
     .avg-5 { background: rgba(79, 168, 118, 0.2); color: #8fd9ad; border: 1px solid var(--green); }
     .avg-4 { background: rgba(123, 196, 232, 0.2); color: #a9dcf5; border: 1px solid #7bc4e8; }
@@ -725,7 +759,8 @@
 
     .sim-controls { display: flex; gap: 8px; margin: 8px 0; }
     .sim-grade-btns { display: flex; gap: 5px; flex: 1; }
-    .sim-g-btn { flex: 1; padding: 7px 0; background: #1d1b17; border: 1px solid #453e34; color: var(--text); font-weight: 700; border-radius: 4px; cursor: pointer; }
+    .sim-g-btn { flex: 1; padding: 7px 0; background: #1d1b17; border: 1px solid #453e34; color: var(--text); font-weight: 700; border-radius: 4px; cursor: pointer; transition: transform 0.14s ease, background-color 0.18s ease; }
+    .sim-g-btn:active { transform: scale(0.94); }
     .sim-g-btn.selected { background: var(--gold); border-color: var(--gold); color: var(--btn-text); }
 
     .sim-tags-container { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -739,11 +774,12 @@
     .absence-reason-text { font-size: 12.5px; color: var(--text); opacity: 0.9; }
 
     .theme-selector-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .theme-option-btn { background: #1e1c18; border: 1px solid #453e34; color: var(--text); font-size: 11.5px; font-weight: 600; padding: 5px 9px; border-radius: 4px; cursor: pointer; }
+    .theme-option-btn { background: #1e1c18; border: 1px solid #453e34; color: var(--text); font-size: 11.5px; font-weight: 600; padding: 5px 9px; border-radius: 4px; cursor: pointer; transition: transform 0.15s ease; }
+    .theme-option-btn:active { transform: scale(0.95); }
     .theme-option-btn.active { border-color: var(--gold); color: var(--gold); background: #302b22; }
 
     .toast-container { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 2000; display: flex; flex-direction: column; gap: 8px; width: 92%; max-width: 400px; pointer-events: none; }
-    .toast-pill { background: #29251f; border: 1.5px solid var(--gold); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.8); color: var(--text); padding: 10px 13px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+    .toast-pill { background: #29251f; border: 1.5px solid var(--gold); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.8); color: var(--text); padding: 10px 13px; border-radius: 6px; font-size: 13px; font-weight: 600; animation: modalPop 0.24s ease both; }
   </style>
 </head>
 <body>
@@ -756,8 +792,6 @@
   </div>
 
   <div class="notebook-shell">
-    <div class="notebook-spiral"></div>
-
     <div class="header-top">
       <div class="header-left">
         <div id="profile-btn" class="profile-btn" onclick="openProfileModal()">
@@ -1271,7 +1305,7 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzoRZ_Fd9Yv2FJq79lpF4HPg-NETJm4gSCqLVxU7_6pp2CHNON2A09U1X0eYRE4cyQ5/exec';
     const EVENT_CREATOR_LOGIN = 'yurkov998';
     const DEV_FULL_NAME = 'Юрков Максим';
-    const CACHE_KEY = 'diary_cached_data_v36_retro';
+    const CACHE_KEY = 'diary_cached_data_v37_clean_anim';
 
     const GRADE_THRESHOLDS = { 5: 4.56, 4: 3.56, 3: 2.56 };
 
@@ -1302,12 +1336,11 @@
 
     const APP_CHANGELOG = [
       {
-        version: 'v3.6 — Тёмный ретро-дневник на пружине',
+        version: 'v3.7 — Чистый край и плавные анимации',
         date: '14.12.2026',
         changes: [
-          'Полный переход на тёмную ретро-тетрадь в клетку со спиралью, скрепками и крафтовыми закладками.',
-          'Рукописный шрифт для домашнего задания на линованной бумаге и красное подчёркивание времени урока.',
-          'Сохранены все функции: Адвент, Магазин XP, Табель N.56, Конспекты, Карточки и Прямой журнал.'
+          'Убрана полоса слева у тетради и карточек уроков.',
+          'Добавлены плавные анимации появления карточек, нажатий кнопок, выбора дня и отметки ДЗ.'
         ]
       }
     ];
@@ -1316,7 +1349,7 @@
       default: {
         name: '📓 Тёмный крафт (База)',
         price: 0,
-        shopDesc: 'Классическая тёмная тетрадь в клетку на пружине',
+        shopDesc: 'Классическая тёмная тетрадь в клетку',
         particles: 'off',
         vars: {
           '--bg': '#161513',
@@ -2768,6 +2801,7 @@
 
         const card = document.createElement('div');
         card.className = `card ${isDone ? 'completed' : ''} ${examBadge && examBadge.type === 'kr' ? 'is-exam-card' : ''}`;
+        card.style.animationDelay = `${Math.min(idx * 45, 270)}ms`;
         card.onclick = () => openLessonDetails(item, lessonKey, timeString);
         card.innerHTML = `
           <div class="card-header">
@@ -2808,4 +2842,4 @@
     setInterval(updateBellTimer, 30000);
   </script>
 </body>
-    </html>
+  </html>
