@@ -56,7 +56,6 @@
       width: 100%;
     }
 
-    /* ТЁМНАЯ ТЕТРАДЬ В КЛЕТКУ БЕЗ ПОЛОСЫ СЛЕВА */
     .notebook-shell {
       position: relative;
       max-width: 520px;
@@ -74,25 +73,13 @@
     }
 
     @keyframes fadeInPaper {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes modalPop {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes checkBounce {
@@ -113,7 +100,6 @@
     .leaf:nth-child(3) { left: 66%; font-size: 14px; animation-duration: 15s; animation-delay: -9s; }
     .leaf:nth-child(4) { left: 86%; font-size: 17px; animation-duration: 18s; animation-delay: -3s; }
 
-    /* ВЕРХНЯЯ КРАФТОВАЯ ВКЛАДКА-ОБЛОЖКА */
     .header-top {
       position: relative;
       z-index: 2;
@@ -169,7 +155,6 @@
 
     .sync-status-tag { font-size: 10px; color: var(--gold); padding: 2px 5px; border-radius: 4px; white-space: nowrap; }
 
-    /* Бумажные ярлычки-иконки справа в шапке */
     .top-actions { display: flex; gap: 4px; flex-shrink: 0; }
     .icon-btn {
       position: relative;
@@ -207,7 +192,6 @@
       background: var(--red-ink); border-radius: 50%; border: 1px solid #1e1d1a; display: none;
     }
 
-    /* СТИКЕРЫ-БАННЕРЫ СО СКРЕПКАМИ И СКОТЧЕМ */
     .info-banners { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; position: relative; z-index: 1; }
 
     .banner-pill {
@@ -222,6 +206,16 @@
       animation: fadeInPaper 0.28s ease both;
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    /* Плашка школьного опроса */
+    .survey-banner {
+      background: linear-gradient(135deg, #27302a 0%, #202722 100%);
+      border: 1px solid #4d6956;
+      color: #e4f2e8;
+      cursor: pointer;
+    }
+    .survey-banner:hover { transform: translateY(-1px); border-color: #6f997c; }
+    .survey-banner:active { transform: translateY(1px) scale(0.99); }
 
     .advent-banner {
       background: linear-gradient(135deg, #333024 0%, #2a271e 100%);
@@ -323,7 +317,6 @@
     .event-progress-fill.done { background: var(--green); }
     .event-progress-text { font-size: 11px; font-weight: 700; color: var(--gold); }
 
-    /* ПЕРЕКЛЮЧАТЕЛЬ НЕДЕЛЬ В СКОБКАХ [ Текущая неделя ] */
     .week-segmented {
       display: flex;
       gap: 6px;
@@ -353,7 +346,6 @@
       box-shadow: inset 0 0 0 1px rgba(234, 182, 104, 0.25);
     }
 
-    /* ОТОРВАННЫЕ БУМАЖНЫЕ КВАДРАТИКИ ДНЕЙ НЕДЕЛИ */
     .days-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -447,7 +439,6 @@
     .loader { text-align: center; padding: 28px 0; color: var(--hint); font-size: 13px; }
     .cards-container { display: flex; flex-direction: column; gap: 12px; contain: layout style; position: relative; z-index: 1; }
 
-    /* КАРТОЧКА УРОКА БЕЗ ПОЛОСЫ СЛЕВА */
     .card {
       position: relative;
       background: linear-gradient(180deg, #27241f 0%, #211f1a 100%);
@@ -596,7 +587,7 @@
     }
     .weekend-state { color: var(--gold); font-weight: 700; }
 
-    /* МОДАЛКИ В СТИЛЕ ТЁМНОЙ ТЕТРАДИ */
+    /* МОДАЛКИ */
     .modal-overlay {
       position: fixed; inset: 0;
       background: rgba(10, 9, 8, 0.82);
@@ -627,8 +618,54 @@
     .close-btn:active { transform: scale(0.92); }
 
     .detail-item { background: #2a2721; border: 1px solid #423b30; border-radius: 5px; padding: 10px 11px; margin-bottom: 9px; }
-    .detail-label { font-size: 10.5px; color: var(--hint); text-transform: uppercase; margin-bottom: 3px; font-weight: 700; }
+    .detail-label { font-size: 10.5px; color: var(--hint); text-transform: uppercase; margin-bottom: 4px; font-weight: 700; }
     .detail-val { font-size: 14px; color: var(--text); line-height: 1.4; white-space: pre-line; }
+
+    /* Элементы опроса */
+    .survey-chips-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .survey-chip {
+      background: #1d1b17;
+      border: 1px solid #474035;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .survey-chip.selected {
+      background: #332c20;
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(234, 182, 104, 0.25);
+    }
+    .survey-section-divider {
+      margin: 12px 0 8px 0;
+      padding-top: 10px;
+      border-top: 1px dashed #4a4236;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .consent-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: #232a25;
+      border: 1px solid #465e4e;
+      border-radius: 5px;
+      padding: 10px;
+      margin-top: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      line-height: 1.35;
+      color: #dcebe0;
+    }
+    .consent-box input { margin-top: 2px; accent-color: var(--green); width: 16px; height: 16px; flex-shrink: 0; }
 
     .note-textarea, .form-input {
       width: 100%;
@@ -698,7 +735,6 @@
     .like-chip { background: #332e26; border: 1px solid #52493b; color: var(--gold); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 3px; cursor: pointer; transition: transform 0.15s ease; }
     .like-chip:active { transform: scale(0.92); }
 
-    /* АДВЕНТ-КАЛЕНДАРЬ */
     .advent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 8px; }
     .advent-cell { background: #28251f; border: 1px solid #453e33; border-radius: 4px; padding: 9px 4px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; user-select: none; transition: transform 0.16s ease; }
     .advent-cell:active { transform: scale(0.95); }
@@ -710,7 +746,6 @@
     .advent-icon { font-size: 19px; }
     .advent-sub { font-size: 9px; color: var(--hint); font-weight: 700; line-height: 1.1; }
 
-    /* ЦВЕТА НИКОВ */
     .name-color-dev { color: var(--gold) !important; font-weight: 900; }
     .name-color-ice { color: #9cd4f5 !important; font-weight: 800; }
     .name-color-cyber { color: #7bc4e8 !important; font-weight: 800; }
@@ -718,7 +753,6 @@
     .name-color-gold { color: #eab668 !important; font-weight: 800; }
     .name-color-rgb { background: linear-gradient(90deg, #e87a7a, #eab668, #78c996, #7bc4e8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
 
-    /* МАГАЗИН XP */
     .shop-balance-banner { background: #2c2821; border: 1px solid var(--gold); border-radius: 5px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .shop-item-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .shop-item-card.vice-exclusive { border-color: var(--red-ink); background: #302226; }
@@ -730,7 +764,6 @@
     .shop-buy-btn.equipped { background: #332c22; border: 1px solid var(--gold); color: var(--gold); }
     .shop-buy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* ТАБЕЛЬ И РЕЙТИНГ */
     .tabel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
     .tabel-hint { font-size: 11px; color: var(--hint); }
     .grades-table-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px dashed #3d362c; }
@@ -826,6 +859,10 @@
     </div>
 
     <div class="info-banners">
+      <div id="survey-quick-banner" class="banner-pill survey-banner" onclick="openSurveyModal()">
+        <span id="survey-banner-text">📋 Опрос для развития дневника на всю школу</span>
+        <span class="advent-open-hand" style="color: #8fd9ad;">Пройти →</span>
+      </div>
       <div id="advent-quick-banner" class="banner-pill advent-banner" onclick="openAdventModal()">
         <span id="advent-banner-text">🎄 Адвент-календарь • Подарок за 14 дек. получен ✓</span>
         <span class="advent-open-hand">Открыть →</span>
@@ -874,6 +911,84 @@
 
     <div id="loader" class="loader" style="display: none;">Синхронизация с таблицей...</div>
     <div id="cards-container" class="cards-container"></div>
+  </div>
+
+  <!-- МОДАЛКА: ОПРОС ДЛЯ РАСШИРЕНИЯ НА ВСЮ ШКОЛУ -->
+  <div id="survey-modal" class="modal-overlay" onclick="closeSurveyModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>📋 Опрос • Развитие дневника</h3>
+        <button class="close-btn" onclick="closeSurveyModal()">✕</button>
+      </div>
+      <form onsubmit="submitSurveyForm(event)" style="overflow-y: auto; max-height: 70vh; padding-right: 2px;">
+        <div class="detail-item" style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div class="detail-label">Участник опроса (из профиля)</div>
+            <div id="survey-user-auto" style="font-weight: 700; font-size: 13.5px; color: var(--gold);">—</div>
+          </div>
+          <span style="font-size: 11px; color: var(--hint);">Автозаполнение ✓</span>
+        </div>
+
+        <div class="form-group">
+          <label>1. Насколько часто ты пользуешься дневником? *</label>
+          <div class="survey-chips-grid" id="survey-freq-group">
+            <div class="survey-chip selected" data-val="Ежедневно" onclick="selectSingleSurveyChip('survey-freq-group', this)">Ежедневно</div>
+            <div class="survey-chip" data-val="Постоянно" onclick="selectSingleSurveyChip('survey-freq-group', this)">Постоянно</div>
+            <div class="survey-chip" data-val="2 раза в неделю" onclick="selectSingleSurveyChip('survey-freq-group', this)">2 раза в неделю</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>2. Какие разделы дневника для тебя самые полезные? (можно несколько)</label>
+          <div class="survey-chips-grid" id="survey-features-group">
+            <div class="survey-chip selected" data-val="Расписание и замены" onclick="toggleMultiSurveyChip(this)">📅 Расписание и замены</div>
+            <div class="survey-chip selected" data-val="Домашнее задание" onclick="toggleMultiSurveyChip(this)">📝 Домашнее задание</div>
+            <div class="survey-chip" data-val="Оценки и прогноз N.56" onclick="toggleMultiSurveyChip(this)">📊 Оценки и прогноз</div>
+            <div class="survey-chip" data-val="Рейтинг и Магазин XP" onclick="toggleMultiSurveyChip(this)">🏆 Рейтинг и XP</div>
+            <div class="survey-chip" data-val="Объявления и отсутствия" onclick="toggleMultiSurveyChip(this)">📢 Объявления</div>
+            <div class="survey-chip" data-val="Конспекты и карточки" onclick="toggleMultiSurveyChip(this)">📚 Конспекты и карточки</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>3. Чего не хватает или что стоит улучшить в первую очередь?</label>
+          <textarea id="survey-improvements" class="note-textarea" style="height: 62px;" placeholder="Напиши свои идеи или замечания..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>4. Какой стиль оформления тебе нравится больше?</label>
+          <div class="survey-chips-grid" id="survey-design-group">
+            <div class="survey-chip selected" data-val="Тёмная ретро-тетрадь" onclick="selectSingleSurveyChip('survey-design-group', this)">📓 Тёмная тетрадь</div>
+            <div class="survey-chip" data-val="Стекло и неон" onclick="selectSingleSurveyChip('survey-design-group', this)">🧊 Стекло и неон</div>
+            <div class="survey-chip" data-val="Строгий минимализм" onclick="selectSingleSurveyChip('survey-design-group', this)">🖤 Минимализм</div>
+          </div>
+        </div>
+
+        <div class="survey-section-divider">✨ Дополнительно (по желанию)</div>
+
+        <div class="form-group">
+          <label>5. Какие мероприятия, квесты или конкурсы ты хотел(а) бы видеть в дневнике и школе?</label>
+          <textarea id="survey-events-ideas" class="note-textarea" style="height: 62px;" placeholder="Например: квизы между классами, новогодние задания, турниры..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>6. Какие новые функции были бы интересны дальше?</label>
+          <div class="survey-chips-grid" id="survey-extra-group">
+            <div class="survey-chip" data-val="Серии дней без двоек" onclick="toggleMultiSurveyChip(this)">🔥 Серии без двоек</div>
+            <div class="survey-chip" data-val="Битва рядов в классе" onclick="toggleMultiSurveyChip(this)">⚔️ Битва рядов</div>
+            <div class="survey-chip" data-val="Таймер Помодоро за XP" onclick="toggleMultiSurveyChip(this)">⏱️ Таймер Помодоро</div>
+            <div class="survey-chip" data-val="Ачивки в профиле" onclick="toggleMultiSurveyChip(this)">🏅 Ачивки</div>
+          </div>
+        </div>
+
+        <label class="consent-box">
+          <input type="checkbox" id="survey-consent" required>
+          <span>Я согласен(на) на обработку и использование моих ответов из этого опроса для развития проекта и дальнейшей демонстрации результатов администрации школы.</span>
+        </label>
+
+        <button type="submit" id="survey-submit-btn" class="submit-btn">Отправить ответы в таблицу</button>
+      </form>
+    </div>
   </div>
 
   <!-- МОДАЛКА: БАНК КОНСПЕКТОВ -->
@@ -1027,6 +1142,7 @@
         </div>
 
         <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #453e34;">
+          <button type="button" class="secondary-btn" style="margin-top: 0; margin-bottom: 8px; font-size: 12px; border-color: #6f997c; color: #8fd9ad;" onclick="closeProfileModal(); openSurveyModal();">📋 Пройти опрос о развитии дневника</button>
           <button type="button" class="secondary-btn" style="margin-top: 0; margin-bottom: 8px; font-size: 12px; border-color: var(--gold); color: var(--gold);" onclick="closeProfileModal(); openChangelogModal();">📋 Лог обновлений дневника</button>
           <div style="display: flex; gap: 8px;">
             <button type="button" class="secondary-btn" style="margin-top: 0; font-size: 12px; flex: 1;" onclick="closeProfileModal(); openFeedbackModal();">⭐ Оставить отзыв</button>
@@ -1305,7 +1421,7 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzoRZ_Fd9Yv2FJq79lpF4HPg-NETJm4gSCqLVxU7_6pp2CHNON2A09U1X0eYRE4cyQ5/exec';
     const EVENT_CREATOR_LOGIN = 'yurkov998';
     const DEV_FULL_NAME = 'Юрков Максим';
-    const CACHE_KEY = 'diary_cached_data_v37_clean_anim';
+    const CACHE_KEY = 'diary_cached_data_v38_survey';
 
     const GRADE_THRESHOLDS = { 5: 4.56, 4: 3.56, 3: 2.56 };
 
@@ -1336,11 +1452,12 @@
 
     const APP_CHANGELOG = [
       {
-        version: 'v3.7 — Чистый край и плавные анимации',
+        version: 'v3.8 — Школьный опрос развития дневника',
         date: '14.12.2026',
         changes: [
-          'Убрана полоса слева у тетради и карточек уроков.',
-          'Добавлены плавные анимации появления карточек, нажатий кнопок, выбора дня и отметки ДЗ.'
+          'Добавлен встроенный опрос с автоподстановкой ФИ и класса из профиля.',
+          'Добавлен пункт согласия на обработку ответов для демонстрации администрации школы.',
+          'Все ответы автоматически собираются на отдельный лист «Опрос» в Google Таблице.'
         ]
       }
     ];
@@ -1528,6 +1645,115 @@
     function isAdminCreator() { return Boolean(savedAuth && String(savedAuth.login || '').trim().toLowerCase() === EVENT_CREATOR_LOGIN.toLowerCase()); }
     function isDevAccount(personName) { return isSamePerson(personName, DEV_FULL_NAME); }
     function getGradePillClass(numAvg) { return numAvg < GRADE_THRESHOLDS[3] ? 'avg-2' : (numAvg < GRADE_THRESHOLDS[4] ? 'avg-3' : (numAvg < GRADE_THRESHOLDS[5] ? 'avg-4' : 'avg-5')); }
+
+    /* ОПРОС РАЗВИТИЯ ДНЕВНИКА */
+    function getSurveyDoneKey() {
+      const uKey = currentUser ? `${normalizePersonName(currentUser.name)}_${normalizeClassStr(currentUser.className)}` : 'guest';
+      return `diary_survey_done_${uKey}`;
+    }
+
+    function updateSurveyBannerState() {
+      const bannerText = document.getElementById('survey-banner-text');
+      if (!bannerText) return;
+      if (localStorage.getItem(getSurveyDoneKey()) === 'true') {
+        bannerText.innerHTML = '📋 Опрос для развития дневника • Ответ записан ✓';
+      } else {
+        bannerText.innerHTML = '📋 Опрос для развития дневника на всю школу';
+      }
+    }
+
+    function openSurveyModal() {
+      if (!currentUser) { checkAuth(); return; }
+      const uName = currentUser.name || 'Ученик';
+      const uClass = normalizeClassStr(currentUser.className || '8А');
+      document.getElementById('survey-user-auto').innerText = `${uName} • ${uClass} класс`;
+      document.getElementById('survey-modal').classList.add('open');
+    }
+
+    function closeSurveyModal(e) {
+      if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return;
+      document.getElementById('survey-modal').classList.remove('open');
+    }
+
+    function selectSingleSurveyChip(groupId, chipEl) {
+      document.querySelectorAll(`#${groupId} .survey-chip`).forEach(c => c.classList.remove('selected'));
+      chipEl.classList.add('selected');
+    }
+
+    function toggleMultiSurveyChip(chipEl) {
+      chipEl.classList.toggle('selected');
+    }
+
+    async function submitSurveyForm(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const consentChecked = document.getElementById('survey-consent').checked;
+      if (!consentChecked) {
+        alert('Пожалуйста, отметьте согласие на обработку данных опроса.');
+        return;
+      }
+
+      const freqChip = document.querySelector('#survey-freq-group .survey-chip.selected');
+      const frequency = freqChip ? freqChip.getAttribute('data-val') : 'Ежедневно';
+
+      const importantFeatures = Array.from(document.querySelectorAll('#survey-features-group .survey-chip.selected'))
+        .map(c => c.getAttribute('data-val'))
+        .join(', ');
+
+      const improvements = document.getElementById('survey-improvements').value.trim();
+
+      const designChip = document.querySelector('#survey-design-group .survey-chip.selected');
+      const designPref = designChip ? designChip.getAttribute('data-val') : 'Тёмная ретро-тетрадь';
+
+      const eventsIdeas = document.getElementById('survey-events-ideas').value.trim();
+
+      const extraFeatures = Array.from(document.querySelectorAll('#survey-extra-group .survey-chip.selected'))
+        .map(c => c.getAttribute('data-val'))
+        .join(', ');
+
+      const btn = document.getElementById('survey-submit-btn');
+      btn.innerText = 'Отправка в таблицу...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'submitSurvey',
+            userName: currentUser.name,
+            userClass: normalizeClassStr(currentUser.className || '8А'),
+            userRole: currentUser.role || 'student',
+            consent: true,
+            frequency,
+            importantFeatures,
+            improvements,
+            designPref,
+            eventsIdeas,
+            extraFeatures
+          })
+        });
+        const respData = await res.json();
+        if (respData.status === 'success') {
+          localStorage.setItem(getSurveyDoneKey(), 'true');
+          updateSurveyBannerState();
+          btn.innerText = 'Ответы сохранены! ✓';
+          showToastNotification('📋 Спасибо! Твой ответ записан в таблицу опроса.');
+          setTimeout(() => {
+            closeSurveyModal();
+            btn.innerText = 'Отправить ответы в таблицу';
+            btn.disabled = false;
+          }, 700);
+        } else {
+          alert(respData.message || 'Не удалось сохранить опрос');
+          btn.innerText = 'Отправить ответы в таблицу';
+          btn.disabled = false;
+        }
+      } catch (err) {
+        alert('Ошибка сети при отправке опроса');
+        btn.innerText = 'Отправить ответы в таблицу';
+        btn.disabled = false;
+      }
+    }
 
     /* БАНК КОНСПЕКТОВ */
     function getBankStorageKey(subj) {
@@ -2137,6 +2363,8 @@
         return;
       }
 
+      updateSurveyBannerState();
+
       if (String(currentUser.activ || '').trim()) { activBox.style.display = 'block'; document.getElementById('prof-activ').innerText = currentUser.activ; }
       else activBox.style.display = 'none';
 
@@ -2569,7 +2797,7 @@
         currentWeekIndex = todayItem && twoWeeks.indexOf(todayItem) >= 7 ? 1 : 0;
       }
 
-      applyThemeAndParticles(); checkAuth(); updateAdventIndicators(); updateNewsBadge(); updateVacationCountdown();
+      applyThemeAndParticles(); checkAuth(); updateSurveyBannerState(); updateAdventIndicators(); updateNewsBadge(); updateVacationCountdown();
       checkBirthdays(); renderActiveEventsBanners(); updateBellTimer(); updateWeekButtons(); renderDaysGrid(); renderLessons();
     }
 
@@ -2842,4 +3070,4 @@
     setInterval(updateBellTimer, 30000);
   </script>
 </body>
-  </html>
+</html>
