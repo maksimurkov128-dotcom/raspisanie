@@ -31,7 +31,6 @@
       --hint: #a69b8a;
       --accent: #d99b52;
       --accent-dark: #9c682b;
-      --accent-glow: rgba(217, 155, 82, 0.35);
       --gold: #eab668;
       --gold-glow: rgba(234, 182, 104, 0.32);
       --red-ink: #d45b52;
@@ -39,7 +38,6 @@
       --btn-text: #18140f;
       --danger: #e05a52;
       --green: #4fa876;
-      --green-glow: rgba(79, 168, 118, 0.35);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -283,25 +281,6 @@
 
     .gold-text { font-weight: 700; color: var(--gold); }
 
-    .event-card-banner {
-      background: #2a261f;
-      border: 1px dashed var(--gold);
-      border-radius: 4px;
-      padding: 9px 11px;
-      margin-bottom: 10px;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.4);
-      animation: fadeInPaper 0.28s ease both;
-    }
-    .event-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
-    .event-title { font-size: 13px; font-weight: 800; color: var(--gold); }
-    .event-reward-pill { font-size: 10px; font-weight: 700; background: #383126; border: 1px solid var(--gold); color: var(--gold); padding: 1px 6px; border-radius: 3px; }
-    .event-desc { font-size: 12px; color: var(--text); opacity: 0.9; margin-bottom: 6px; }
-    .event-progress-row { display: flex; align-items: center; gap: 8px; }
-    .event-progress-track { flex: 1; height: 5px; background: #171512; border-radius: 2px; overflow: hidden; }
-    .event-progress-fill { height: 100%; background: var(--gold); transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-    .event-progress-fill.done { background: var(--green); }
-    .event-progress-text { font-size: 11px; font-weight: 700; color: var(--gold); }
-
     .week-segmented {
       display: flex;
       gap: 6px;
@@ -452,7 +431,6 @@
     .card:hover { transform: translateY(-2px); border-color: #5c5244; }
     .card:hover::after { transform: translateX(1px); }
     .card:active { transform: scale(0.99); }
-    .card.now-active { border-color: var(--green); }
     .card.is-exam-card { border-color: var(--red-ink); }
     .card.completed { opacity: 0.58; }
     .card.completed .homework-text { text-decoration: line-through; color: var(--hint); }
@@ -572,7 +550,6 @@
     }
     .weekend-state { color: var(--gold); font-weight: 700; }
 
-    /* МОДАЛКИ */
     .modal-overlay {
       position: fixed; inset: 0;
       background: rgba(10, 9, 8, 0.82);
@@ -606,7 +583,6 @@
     .detail-label { font-size: 10.5px; color: var(--hint); text-transform: uppercase; margin-bottom: 4px; font-weight: 700; }
     .detail-val { font-size: 14px; color: var(--text); line-height: 1.4; white-space: pre-line; }
 
-    /* Элементы опроса */
     .survey-chips-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .survey-chip {
       background: #1d1b17;
@@ -698,7 +674,7 @@
     .teacher-action-btn:active { transform: scale(0.98); }
     .logout-btn { background: transparent; border: 1px solid var(--danger); color: var(--danger); font-weight: 700; padding: 9px; border-radius: 5px; cursor: pointer; margin-top: 12px; width: 100%; }
 
-    .news-card, .changelog-card, .note-bank-item, .shop-item-card, .tabel-row, .absence-item-card {
+    .news-card, .changelog-card, .note-bank-item, .absence-item-card, .temp-grade-item {
       background: #292620;
       border: 1px solid #423b30;
       border-radius: 5px;
@@ -731,46 +707,35 @@
     .advent-icon { font-size: 19px; }
     .advent-sub { font-size: 9px; color: var(--hint); font-weight: 700; line-height: 1.1; }
 
-    .name-color-dev { color: var(--gold) !important; font-weight: 900; }
-    .name-color-ice { color: #9cd4f5 !important; font-weight: 800; }
-    .name-color-cyber { color: #7bc4e8 !important; font-weight: 800; }
-    .name-color-fire { color: #e88a5a !important; font-weight: 800; }
-    .name-color-gold { color: #eab668 !important; font-weight: 800; }
-    .name-color-rgb { background: linear-gradient(90deg, #e87a7a, #eab668, #78c996, #7bc4e8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
-
-    .shop-balance-banner { background: #2c2821; border: 1px solid var(--gold); border-radius: 5px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .shop-item-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .shop-item-card.vice-exclusive { border-color: var(--red-ink); background: #302226; }
-    .vice-title-grad { color: #f29bb2; font-weight: 800; }
-    .exclusive-timer-badge { display: inline-block; margin-top: 3px; font-size: 10px; font-weight: 700; color: var(--gold); }
-    .shop-buy-btn { background: var(--gold); border: none; color: var(--btn-text); font-weight: 800; font-size: 12px; padding: 6px 11px; border-radius: 4px; cursor: pointer; white-space: nowrap; transition: transform 0.15s ease; }
-    .shop-buy-btn:active { transform: scale(0.95); }
-    .shop-buy-btn.owned { background: #243329; border: 1px solid var(--green); color: #8fd9ad; }
-    .shop-buy-btn.equipped { background: #332c22; border: 1px solid var(--gold); color: var(--gold); }
-    .shop-buy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .tabel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-    .tabel-hint { font-size: 11px; color: var(--hint); }
     .grades-table-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px dashed #3d362c; }
     .grade-select { background: #1a1815; border: 1px solid #4a4236; color: var(--gold); padding: 5px 9px; border-radius: 4px; font-weight: 700; outline: none; }
 
-    .subject-avg-card { display: flex; justify-content: space-between; align-items: center; background: #26231e; border: 1px solid #423b30; border-radius: 4px; padding: 9px 11px; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
-    .subject-avg-card:hover { border-color: #615545; }
-    .subject-avg-card:active { transform: scale(0.98); }
-    .avg-pill { font-size: 12.5px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
+    .avg-pill { font-size: 13.5px; font-weight: 800; padding: 4px 10px; border-radius: 4px; }
     .avg-5 { background: rgba(79, 168, 118, 0.2); color: #8fd9ad; border: 1px solid var(--green); }
     .avg-4 { background: rgba(123, 196, 232, 0.2); color: #a9dcf5; border: 1px solid #7bc4e8; }
     .avg-3 { background: rgba(234, 182, 104, 0.2); color: var(--gold); border: 1px solid var(--gold); }
     .avg-2 { background: rgba(212, 91, 82, 0.2); color: #f5a6a0; border: 1px solid var(--red-ink); }
 
-    .sim-controls { display: flex; gap: 8px; margin: 8px 0; }
-    .sim-grade-btns { display: flex; gap: 5px; flex: 1; }
-    .sim-g-btn { flex: 1; padding: 7px 0; background: #1d1b17; border: 1px solid #453e34; color: var(--text); font-weight: 700; border-radius: 4px; cursor: pointer; transition: transform 0.14s ease, background-color 0.18s ease; }
-    .sim-g-btn:active { transform: scale(0.94); }
-    .sim-g-btn.selected { background: var(--gold); border-color: var(--gold); color: var(--btn-text); }
-
-    .sim-tags-container { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .sim-tag { background: #302b22; border: 1px solid var(--gold); color: var(--gold); font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 3px; cursor: pointer; }
+    .timer-pill-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #1d1b17;
+      border: 1px solid #453e34;
+      border-radius: 5px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .hypo-box {
+      background: #222823;
+      border: 1px dashed #5d7d67;
+      border-radius: 6px;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
 
     .absence-item-card { border-left: 3px solid #6b9ac4; }
     .absence-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
@@ -807,17 +772,14 @@
               <span id="profile-btn-text">Профиль</span>
               <span id="profile-crown-icon" style="display: none;">👑</span>
             </div>
-            <div id="profile-sub-line" class="profile-sub-line">8А • 0 XP</div>
+            <div id="profile-sub-line" class="profile-sub-line">8А</div>
           </div>
         </div>
         <span id="sync-status-tag" class="sync-status-tag"></span>
       </div>
 
       <div class="top-actions">
-        <div class="icon-btn" id="advent-header-btn" onclick="openAdventModal()" title="Новогодний Адвент-календарь">
-          🎁
-          <div id="advent-dot" class="advent-dot"></div>
-        </div>
+        <div class="icon-btn" id="advent-header-btn" onclick="openAdventModal()" title="Новогодний календарь">🎁</div>
         <div class="icon-btn" id="refresh-btn" onclick="forceReloadData()" title="Обновить расписание">⇄</div>
         <div class="icon-btn" onclick="openAnnouncements()" title="Объявления">
           🔔
@@ -836,7 +798,7 @@
         <span class="advent-open-hand" style="color: #8fd9ad;">Пройти →</span>
       </div>
       <div id="advent-quick-banner" class="banner-pill advent-banner" onclick="openAdventModal()">
-        <span id="advent-banner-text">🎄 Адвент-календарь • Подарок за 15 дек. ждёт!</span>
+        <span id="advent-banner-text">🎄 Календарь • Открыть окно дня</span>
         <span class="advent-open-hand">Открыть →</span>
       </div>
       <div class="banner-pill lesson-timer-banner">
@@ -847,8 +809,6 @@
         <span id="vacation-countdown" class="gold-text">считаем...</span>
       </div>
     </div>
-
-    <div id="events-banner-container"></div>
 
     <div class="week-segmented">
       <div id="btn-week-1" class="week-btn active" onclick="switchWeek(0)">[ Текущая неделя ]</div>
@@ -882,7 +842,66 @@
     <div id="cards-container" class="cards-container"></div>
   </div>
 
-  <!-- МОДАЛКА: ОПРОС ДЛЯ РАСШИРЕНИЯ НА ВСЮ ШКОЛУ -->
+  <!-- МОДАЛКА: ВРЕМЕННЫЙ РАСЧЁТ ОЦЕНОК (10 МИН + 5 МИН ГИПОТЕЗА) -->
+  <div id="temp-grades-modal" class="modal-overlay" onclick="closeTempGradesModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>🧮 Оценки и прогноз (10 мин)</h3>
+        <button class="close-btn" onclick="closeTempGradesModal()">✕</button>
+      </div>
+
+      <div style="overflow-y: auto; max-height: 70vh; padding-right: 2px;">
+        <div class="timer-pill-box">
+          <span id="temp-ttl-label">⏳ Хранение: —</span>
+          <span id="hypo-window-label" style="color: #8fd9ad; font-weight: 700;">Гипотеза: —</span>
+        </div>
+
+        <div class="detail-item" style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div class="detail-label">Средневзвешенный балл</div>
+            <div id="temp-sum-weights" style="font-size: 12px; color: var(--hint);">Сумма баллов (весов): 0</div>
+            <div id="temp-weighted-prod" style="font-size: 12px; color: var(--hint);">Сумма (оценка × балл): 0</div>
+          </div>
+          <div id="temp-avg-pill" class="avg-pill avg-5">0.00</div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-label">Добавить оценку и балл (вес)</div>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <select id="temp-g-val" class="grade-select" style="flex: 1;">
+              <option value="5">Оценка 5</option>
+              <option value="4">Оценка 4</option>
+              <option value="3">Оценка 3</option>
+              <option value="2">Оценка 2</option>
+            </select>
+            <input type="number" id="temp-g-weight" class="form-input" style="flex: 1;" min="1" max="100" value="5" placeholder="Балл (вес)">
+            <button type="button" class="submit-btn" style="margin-top: 0; width: auto; padding: 9px 14px;" onclick="addTempGrade()">+ Добавить</button>
+          </div>
+        </div>
+
+        <div id="temp-grades-list"></div>
+
+        <div id="hypo-section" class="hypo-box">
+          <div class="detail-label" style="color: #8fd9ad;">🔮 Гипотетическая оценка (доступна 5 минут)</div>
+          <div style="display: flex; gap: 6px; align-items: center; margin-top: 4px;">
+            <select id="hypo-g-val" class="grade-select" style="flex: 1;">
+              <option value="5">Оценка 5</option>
+              <option value="4">Оценка 4</option>
+              <option value="3">Оценка 3</option>
+              <option value="2">Оценка 2</option>
+            </select>
+            <input type="number" id="hypo-g-weight" class="form-input" style="flex: 1;" min="1" max="100" value="5" placeholder="Балл (вес)">
+            <button type="button" class="secondary-btn" style="margin-top: 0; width: auto; padding: 9px 12px; border-color: #8fd9ad; color: #8fd9ad;" onclick="toggleHypoGrade()">Прикинуть</button>
+          </div>
+          <div id="hypo-result-text" style="font-size: 12px; color: var(--text); margin-top: 7px;"></div>
+        </div>
+
+        <button type="button" class="danger-btn" onclick="clearTempGrades()">Очистить расчёт сейчас</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА: ОПРОС -->
   <div id="survey-modal" class="modal-overlay" onclick="closeSurveyModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -913,8 +932,7 @@
           <div class="survey-chips-grid" id="survey-features-group">
             <div class="survey-chip selected" data-val="Расписание и замены" onclick="toggleMultiSurveyChip(this)">📅 Расписание и замены</div>
             <div class="survey-chip selected" data-val="Домашнее задание" onclick="toggleMultiSurveyChip(this)">📝 Домашнее задание</div>
-            <div class="survey-chip" data-val="Оценки и прогноз N.56" onclick="toggleMultiSurveyChip(this)">📊 Оценки и прогноз</div>
-            <div class="survey-chip" data-val="Магазин XP и оформление" onclick="toggleMultiSurveyChip(this)">🛒 Магазин XP</div>
+            <div class="survey-chip" data-val="Оценки и прогноз" onclick="toggleMultiSurveyChip(this)">🧮 Оценки и прогноз</div>
             <div class="survey-chip" data-val="Объявления и отсутствия" onclick="toggleMultiSurveyChip(this)">📢 Объявления</div>
             <div class="survey-chip" data-val="Конспекты и карточки" onclick="toggleMultiSurveyChip(this)">📚 Конспекты и карточки</div>
           </div>
@@ -929,8 +947,8 @@
           <label>4. Какой стиль оформления тебе нравится больше?</label>
           <div class="survey-chips-grid" id="survey-design-group">
             <div class="survey-chip selected" data-val="Тёмная ретро-тетрадь" onclick="selectSingleSurveyChip('survey-design-group', this)">📓 Тёмная тетрадь</div>
-            <div class="survey-chip" data-val="Стекло и неон" onclick="selectSingleSurveyChip('survey-design-group', this)">🧊 Стекло и неон</div>
-            <div class="survey-chip" data-val="Строгий минимализм" onclick="selectSingleSurveyChip('survey-design-group', this)">🖤 Минимализм</div>
+            <div class="survey-chip" data-val="Хвойный переплёт" onclick="selectSingleSurveyChip('survey-design-group', this)">🎄 Хвойный переплёт</div>
+            <div class="survey-chip" data-val="Графитовый скетчбук" onclick="selectSingleSurveyChip('survey-design-group', this)">🏁 Графитовый скетчбук</div>
           </div>
         </div>
 
@@ -938,15 +956,15 @@
 
         <div class="form-group">
           <label>5. Какие мероприятия, квесты или конкурсы ты хотел(а) бы видеть в дневнике и школе?</label>
-          <textarea id="survey-events-ideas" class="note-textarea" style="height: 62px;" placeholder="Например: квизы, новогодние задания, школьные турниры..."></textarea>
+          <textarea id="survey-events-ideas" class="note-textarea" style="height: 62px;" placeholder="Например: квизы, школьные турниры, события..."></textarea>
         </div>
 
         <div class="form-group">
           <label>6. Какие новые функции были бы интересны дальше?</label>
           <div class="survey-chips-grid" id="survey-extra-group">
-            <div class="survey-chip" data-val="Серии дней без двоек" onclick="toggleMultiSurveyChip(this)">🔥 Серии без двоек</div>
-            <div class="survey-chip" data-val="Таймер Помодоро за XP" onclick="toggleMultiSurveyChip(this)">⏱️ Таймер Помодоро</div>
-            <div class="survey-chip" data-val="Ачивки в профиле" onclick="toggleMultiSurveyChip(this)">🏅 Ачивки</div>
+            <div class="survey-chip" data-val="Таймер Помодоро" onclick="toggleMultiSurveyChip(this)">⏱️ Таймер Помодоро</div>
+            <div class="survey-chip" data-val="Напоминания о ДЗ" onclick="toggleMultiSurveyChip(this)">🔔 Напоминания о ДЗ</div>
+            <div class="survey-chip" data-val="Экспорт конспектов" onclick="toggleMultiSurveyChip(this)">📄 Экспорт конспектов</div>
           </div>
         </div>
 
@@ -968,12 +986,9 @@
         <button class="close-btn" onclick="closeBulkGradesModal()">✕</button>
       </div>
       <form onsubmit="submitBulkGrades(event)" style="overflow-y: auto; max-height: 68vh; padding-right: 2px;">
-        <div style="font-size: 11.5px; color: var(--hint); margin-bottom: 8px; line-height: 1.4;">
-          Укажи предмет, дату и вес в первой строке, а ниже список <b>Ученик: Оценка</b> (поддерживаются 2–5 и Н).
-        </div>
         <div class="form-group">
           <label>Текст с оценками</label>
-          <textarea id="bulk-grades-text" class="note-textarea" style="height: 170px;" required placeholder="Предмет: Алгебра | Дата: 15.12.2026 | Вес: 5&#10;Жуков Егор: 5&#10;Юрков Максим: 5&#10;Александрова Виктория: 4"></textarea>
+          <textarea id="bulk-grades-text" class="note-textarea" style="height: 170px;" required placeholder="Предмет: Алгебра | Дата: 15.12.2026 | Вес: 5&#10;Жуков Егор: 5&#10;Юрков Максим: 5"></textarea>
         </div>
         <button type="submit" id="bulk-grades-btn" class="submit-btn">Загрузить в журнал</button>
       </form>
@@ -1033,15 +1048,15 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА: НОВОГОДНИЙ АДВЕНТ-КАЛЕНДАРЬ -->
+  <!-- МОДАЛКА: КАЛЕНДАРЬ (БЕЗ XP) -->
   <div id="advent-modal" class="modal-overlay" onclick="closeAdventModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h3>🎄 Адвент-календарь (7–28 дек.)</h3>
+        <h3>🎄 Календарь (7–28 дек.)</h3>
         <button class="close-btn" onclick="closeAdventModal()">✕</button>
       </div>
       <div style="font-size: 12px; color: var(--hint); margin-bottom: 10px;">
-        Заходи каждый день до каникул и забирай подарки! <b style="color: var(--gold);">15 декабря</b> — главная награда: тема <b>«🎄 Хвойный переплёт»</b>!
+        Все темы оформления уже открыты в профиле — здесь просто праздничные карточки декабря.
       </div>
       <div id="advent-grid-container" class="advent-grid" style="overflow-y: auto; max-height: 60vh; padding-right: 2px;"></div>
     </div>
@@ -1095,17 +1110,12 @@
           <div id="prof-extra-val" class="detail-val">—</div>
         </div>
 
-        <div style="display: flex; gap: 8px; margin-bottom: 10px;" id="student-tools-row">
-          <button type="button" class="teacher-action-btn" style="margin-top: 0; flex: 1; font-size: 12px;" onclick="closeProfileModal(); openShopModal();">
-            🛒 Магазин XP
-          </button>
-          <button type="button" class="teacher-action-btn" style="margin-top: 0; flex: 1; font-size: 12px;" onclick="closeProfileModal(); openQuarterTabelModal();">
-            📑 Табель четверти
-          </button>
-        </div>
+        <button type="button" class="teacher-action-btn" style="margin-top: 0; margin-bottom: 10px; font-size: 12.5px;" onclick="closeProfileModal(); openTempGradesModal();">
+          🧮 Оценки и прогноз (хранятся 10 мин)
+        </button>
 
         <div class="detail-item">
-          <div class="detail-label">🎨 Оформление и анимация</div>
+          <div class="detail-label">🎨 Оформление и частицы (всё открыто)</div>
           <div id="theme-options-container" class="theme-selector-grid"></div>
           <div id="particles-options-container" class="theme-selector-grid" style="margin-top: 8px;"></div>
         </div>
@@ -1116,19 +1126,7 @@
           <button class="teacher-action-btn" onclick="closeProfileModal(); openAddLessonModal();">➕ Добавить урок / замену</button>
           <button class="teacher-action-btn" onclick="closeProfileModal(); openTeacherAnnouncementModal();">📢 Создать объявление</button>
           <button class="teacher-action-btn" onclick="closeProfileModal(); openTeacherDutyModal();">🧹 Назначить дежурных</button>
-          <button id="btn-manage-events" style="display: none;" class="teacher-action-btn" onclick="closeProfileModal(); openEventsManagerModal();">⚡ Еженедельные события</button>
           <button class="teacher-action-btn" onclick="closeProfileModal(); openTeacherAbsencesModal();">📋 Журнал отсутствующих (<span id="prof-abs-count">0</span>)</button>
-        </div>
-
-        <div id="student-grades-section" style="display: none;">
-          <div class="detail-item" style="border-color: var(--gold);">
-            <div class="detail-label">⭐ Мои личные баллы (видите только вы):</div>
-            <div id="prof-total-xp" class="detail-val gold-text" style="font-size: 17px;">0 XP</div>
-          </div>
-          <div class="detail-item">
-            <div class="detail-label">📊 Средневзвешенный балл (порог N.56):</div>
-            <div id="prof-subjects-list" style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px;"></div>
-          </div>
         </div>
 
         <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #453e34;">
@@ -1142,34 +1140,6 @@
 
         <button class="logout-btn" onclick="handleLogout()">Выйти из профиля</button>
       </div>
-    </div>
-  </div>
-
-  <!-- МОДАЛКА: МАГАЗИН XP -->
-  <div id="shop-modal" class="modal-overlay" onclick="closeShopModal(event)">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>🛒 Магазин XP</h3><button class="close-btn" onclick="closeShopModal()">✕</button></div>
-      <div class="shop-balance-banner">
-        <div><div style="font-size: 11px; color: var(--hint);">Доступно для покупок:</div><div id="shop-balance-val" class="gold-text" style="font-size: 18px;">0 XP</div></div>
-        <div style="font-size: 11px; color: var(--hint); text-align: right; max-width: 170px;">Личный баланс виден только вам!</div>
-      </div>
-      <div style="overflow-y: auto; max-height: 58vh; padding-right: 2px;">
-        <div class="detail-label" style="margin-bottom: 6px;">🔥 Лимитированный эксклюзив (1 месяц)</div>
-        <div id="shop-exclusive-list"></div>
-        <div class="detail-label" style="margin: 12px 0 6px 0;">🎨 Оттенки тетради</div>
-        <div id="shop-themes-list"></div>
-        <div class="detail-label" style="margin: 12px 0 6px 0;">✨ Цвет имени в профиле</div>
-        <div id="shop-colors-list"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- МОДАЛКА: ТАБЕЛЬ ЧЕТВЕРТИ -->
-  <div id="tabel-modal" class="modal-overlay" onclick="closeQuarterTabelModal(event)">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>📑 Табель четверти (порог N.56)</h3><button class="close-btn" onclick="closeQuarterTabelModal()">✕</button></div>
-      <div style="font-size: 12px; color: var(--hint); margin-bottom: 10px;">Итоговая оценка повышается от <b>N.56</b> (5 от 4.56, 4 от 3.56, 3 от 2.56).</div>
-      <div id="tabel-subjects-list" style="overflow-y: auto; max-height: 62vh; padding-right: 2px;"></div>
     </div>
   </div>
 
@@ -1194,26 +1164,6 @@
         <div class="form-group"><label>Тип урока</label><select id="add-l-type" class="form-input"><option value="">Обычный урок</option><option value="К/Р">К/Р</option><option value="П/Р">П/Р</option><option value="С/Р">С/Р</option><option value="Тест">Тест</option></select></div>
         <button type="submit" id="add-l-submit-btn" class="submit-btn">Добавить в расписание</button>
       </form>
-    </div>
-  </div>
-
-  <!-- СОБЫТИЯ -->
-  <div id="events-manager-modal" class="modal-overlay" onclick="closeEventsManagerModal(event)">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>⚡ Еженедельные события</h3><button class="close-btn" onclick="closeEventsManagerModal()">✕</button></div>
-      <div style="overflow-y: auto; max-height: 68vh; padding-right: 2px;">
-        <form onsubmit="submitNewEvent(event)">
-          <div class="form-group"><label>Название события</label><input type="text" id="ev-title" class="form-input" required></div>
-          <div class="form-group"><label>Описание</label><input type="text" id="ev-desc" class="form-input" required></div>
-          <div class="form-group"><label>Условие</label><select id="ev-cond-type" class="form-input" onchange="updateEventParamPlaceholder()"><option value="3_fives">N пятёрок за неделю</option><option value="x1.5_subj">×1.5 XP по предметам</option><option value="no_twos">Неделя без двоек</option></select></div>
-          <div class="form-group" id="ev-param-group"><label id="ev-param-label">Параметр</label><input type="text" id="ev-param" class="form-input" value="3"></div>
-          <div class="form-group"><label>Бонус XP</label><input type="number" id="ev-bonus-xp" class="form-input" value="100"></div>
-          <div class="form-group"><label>Фон</label><select id="ev-reward-bg" class="form-input"><option value="">Без фона</option><option value="⭐,✨,💫">⭐ Звёзды</option><option value="🎄,🎁,✨,❄️">🎄 Ёлка</option><option value="🔥,✨,⚡">🔥 Огонь</option><option value="1,0,1,0">💻 Матрица</option></select></div>
-          <div class="form-group"><label>Код темы</label><input type="text" id="ev-reward-theme" class="form-input"></div>
-          <button type="submit" id="ev-submit-btn" class="submit-btn">Запустить событие</button>
-        </form>
-        <div style="margin-top: 14px;"><div id="events-manage-list"></div></div>
-      </div>
     </div>
   </div>
 
@@ -1248,37 +1198,6 @@
         <div class="form-group"><label>Комментарий</label><textarea id="fb-comment" class="note-textarea" style="height: 90px;" required></textarea></div>
         <button type="submit" id="fb-submit-btn" class="submit-btn">Отправить отзыв</button>
       </form>
-    </div>
-  </div>
-
-  <!-- КАЛЬКУЛЯТОР ПРОГНОЗА -->
-  <div id="subject-calc-modal" class="modal-overlay" onclick="closeSubjectCalcModal(event)">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3 id="calc-subject-title">Предмет</h3><button class="close-btn" onclick="closeSubjectCalcModal()">✕</button></div>
-      <div style="overflow-y: auto; max-height: 68vh; padding-right: 2px;">
-        <div class="detail-item" style="display: flex; justify-content: space-between; align-items: center;">
-          <div><div class="detail-label">Средний балл (N.56)</div><div id="calc-formula-info" style="font-size: 12px; color: var(--hint);">—</div></div>
-          <div id="calc-current-avg" class="avg-pill avg-5" style="font-size: 17px; padding: 5px 11px;">0.00</div>
-        </div>
-        <div class="detail-item">
-          <div class="detail-label">🧮 Симулятор</div>
-          <div class="sim-controls">
-            <div class="sim-grade-btns">
-              <button type="button" class="sim-g-btn selected" onclick="selectSimGrade(5, this)">5</button>
-              <button type="button" class="sim-g-btn" onclick="selectSimGrade(4, this)">4</button>
-              <button type="button" class="sim-g-btn" onclick="selectSimGrade(3, this)">3</button>
-              <button type="button" class="sim-g-btn" onclick="selectSimGrade(2, this)">2</button>
-            </div>
-            <select id="sim-weight-select" class="grade-select"><option value="3">Вес 3</option><option value="5" selected>Вес 5</option><option value="7">Вес 7</option><option value="10">Вес 10</option></select>
-          </div>
-          <div style="display: flex; gap: 6px;">
-            <button type="button" class="submit-btn" style="margin-top: 0; padding: 8px; font-size: 13px;" onclick="addSimulatedGrade()">+ Добавить</button>
-            <button type="button" class="secondary-btn" style="margin-top: 0; padding: 8px; font-size: 13px; width: auto;" onclick="clearSimulatedGrades()">Сброс</button>
-          </div>
-          <div id="sim-tags-box" class="sim-tags-container"></div>
-        </div>
-        <div class="detail-item"><div class="detail-label">📖 Все оценки</div><div id="calc-grades-history" style="margin-top: 6px;"></div></div>
-      </div>
     </div>
   </div>
 
@@ -1396,165 +1315,97 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzoRZ_Fd9Yv2FJq79lpF4HPg-NETJm4gSCqLVxU7_6pp2CHNON2A09U1X0eYRE4cyQ5/exec';
-    const EVENT_CREATOR_LOGIN = 'yurkov998';
-    const DEV_FULL_NAME = 'Юрков Максим';
-    const CACHE_KEY = 'diary_cached_data_v39_private_xp';
+    const CACHE_KEY = 'diary_cached_data_v40_no_xp_temp_calc';
 
     const GRADE_THRESHOLDS = { 5: 4.56, 4: 3.56, 3: 2.56 };
+    const TEMP_GRADES_TTL_MS = 10 * 60 * 1000;
+    const HYPO_WINDOW_MS = 5 * 60 * 1000;
 
-    const ADVENT_REWARDS = {
-      7:  { icon: '❄️', title: '+15 XP', xp: 15 },
-      8:  { icon: '⛄', title: '+20 XP', xp: 20 },
-      9:  { icon: '🍬', title: '+15 XP', xp: 15 },
-      10: { icon: '🎄', title: 'Фон «Ёлка»', xp: 10, bg: '🎄,🎁,✨,❄️' },
-      11: { icon: '⭐', title: '+25 XP', xp: 25 },
-      12: { icon: '🔔', title: '+20 XP', xp: 20 },
-      13: { icon: '🧦', title: '+30 XP', xp: 30 },
-      14: { icon: '🕯️', title: '+25 XP', xp: 25 },
-      15: { icon: '👑', title: 'Хвойный переплёт', xp: 30, theme: 'new_year', bg: '🎄,🎁,✨,❄️' },
-      16: { icon: '🍪', title: '+20 XP', xp: 20 },
-      17: { icon: '🛷', title: '+25 XP', xp: 25 },
-      18: { icon: '💎', title: 'Ник «Лёд»', xp: 15, color: 'color_ice' },
-      19: { icon: '🧣', title: '+25 XP', xp: 25 },
-      20: { icon: '🎆', title: 'Фон «Салют»', xp: 20, bg: '🎆,✨,🎇,🥂' },
-      21: { icon: '🦌', title: '+30 XP', xp: 30 },
-      22: { icon: '🥂', title: '+30 XP', xp: 30 },
-      23: { icon: '🎶', title: '+25 XP', xp: 25 },
-      24: { icon: '🌟', title: '+35 XP', xp: 35 },
-      25: { icon: '🎅', title: 'Фон «Санта»', xp: 25, bg: '🎅,🦌,🛷,❄️' },
-      26: { icon: '🎁', title: '+40 XP', xp: 40 },
-      27: { icon: '🎊', title: '+45 XP', xp: 45 },
-      28: { icon: '🏆', title: 'Финал +50 XP', xp: 50 }
-    };
+    const CALENDAR_CARDS = [
+      { day: 7, icon: '❄️', label: 'Зима' },
+      { day: 8, icon: '⛄', label: 'Снеговик' },
+      { day: 9, icon: '🍬', label: 'Леденец' },
+      { day: 10, icon: '🎄', label: 'Ёлка' },
+      { day: 11, icon: '⭐', label: 'Звезда' },
+      { day: 12, icon: '🔔', label: 'Звонок' },
+      { day: 13, icon: '🧦', label: 'Уют' },
+      { day: 14, icon: '🕯️', label: 'Вечер' },
+      { day: 15, icon: '📓', label: 'Тетрадь' },
+      { day: 16, icon: '🍪', label: 'Перерыв' },
+      { day: 17, icon: '🛷', label: 'Спуск' },
+      { day: 18, icon: '💎', label: 'Иней' },
+      { day: 19, icon: '🧣', label: 'Тепло' },
+      { day: 20, icon: '🎆', label: 'Огни' },
+      { day: 21, icon: '🦌', label: 'Север' },
+      { day: 22, icon: '🥂', label: 'Праздник' },
+      { day: 23, icon: '🎶', label: 'Настрой' },
+      { day: 24, icon: '🌟', label: 'Сияние' },
+      { day: 25, icon: '🎅', label: 'Подарки' },
+      { day: 26, icon: '🎁', label: 'Сюрприз' },
+      { day: 27, icon: '🎊', label: 'Финал' },
+      { day: 28, icon: '⛷️', label: 'Каникулы' }
+    ];
 
     const APP_CHANGELOG = [
       {
-        version: 'v3.9 — Приватный режим и опрос школы',
+        version: 'v4.0 — Без XP, все темы открыты и временный расчёт оценок',
         date: '15.12.2026',
         changes: [
-          'Убран публичный рейтинг учеников и блок ближайших дней рождения — личные баллы XP теперь видит только владелец профиля.',
-          'Добавлен массовый импорт оценок текстом для старост и учителей.',
-          'Обновлены варианты частоты в школьном опросе (Постоянно / 1 раз в день / 3 раза в неделю / Реже).'
+          'Полностью убраны XP, цвета ников и продажа — все темы доступны сразу в профиле.',
+          'Добавлен расчёт оценок с хранением 10 минут и окном 5 минут для гипотетической оценки.'
         ]
       }
     ];
 
     const THEMES_REGISTRY = {
       default: {
-        name: '📓 Тёмный крафт (База)',
-        price: 0,
-        shopDesc: 'Классическая тёмная тетрадь в клетку',
-        particles: 'off',
+        name: '📓 Тёмный крафт',
         vars: {
-          '--bg': '#161513',
-          '--paper-bg': '#1e1d1a',
-          '--kraft-card': '#24211c',
-          '--text': '#f3ede2',
-          '--hint': '#a69b8a',
-          '--accent': '#d99b52',
-          '--accent-dark': '#9c682b',
-          '--gold': '#eab668',
-          '--blue-ink': '#b9cfe6'
+          '--bg': '#161513', '--paper-bg': '#1e1d1a', '--kraft-card': '#24211c',
+          '--text': '#f3ede2', '--hint': '#a69b8a', '--accent': '#d99b52',
+          '--accent-dark': '#9c682b', '--gold': '#eab668', '--blue-ink': '#b9cfe6'
         }
       },
       new_year: {
         name: '🎄 Хвойный переплёт',
-        price: 0,
-        shopDesc: 'Тёмно-хвойная бумага из Адвента (15 дек.)',
-        particles: '🎄,🎁,✨,❄️',
         vars: {
-          '--bg': '#111613',
-          '--paper-bg': '#171f1a',
-          '--kraft-card': '#1e2822',
-          '--text': '#f2efe6',
-          '--hint': '#98ab9e',
-          '--accent': '#d96b52',
-          '--accent-dark': '#963f2c',
-          '--gold': '#ecc06b',
-          '--blue-ink': '#bde0c8'
+          '--bg': '#111613', '--paper-bg': '#171f1a', '--kraft-card': '#1e2822',
+          '--text': '#f2efe6', '--hint': '#98ab9e', '--accent': '#d96b52',
+          '--accent-dark': '#963f2c', '--gold': '#ecc06b', '--blue-ink': '#bde0c8'
         }
       },
       vice_city: {
         name: '🌴 Закатный пергамент',
-        price: 199,
-        exclusive: true,
-        expiresAt: '2026-12-24T23:59:59',
-        shopDesc: 'Эксклюзивный винтажный блокнот с неоновыми чернилами',
-        particles: '🌴,🦩,🌅,✨',
         vars: {
-          '--bg': '#17111a',
-          '--paper-bg': '#201824',
-          '--kraft-card': '#291f2e',
-          '--text': '#f7ebf2',
-          '--hint': '#b89cb0',
-          '--accent': '#e8689d',
-          '--accent-dark': '#a33966',
-          '--gold': '#7ddbc9',
-          '--blue-ink': '#f2b8d4'
+          '--bg': '#17111a', '--paper-bg': '#201824', '--kraft-card': '#291f2e',
+          '--text': '#f7ebf2', '--hint': '#b89cb0', '--accent': '#e8689d',
+          '--accent-dark': '#a33966', '--gold': '#7ddbc9', '--blue-ink': '#f2b8d4'
         }
       },
       neon: {
         name: '🌌 Черничный молескин',
-        price: 150,
-        shopDesc: 'Глубокий тёмно-синий переплёт',
-        particles: 'off',
         vars: {
-          '--bg': '#11131a',
-          '--paper-bg': '#181b24',
-          '--kraft-card': '#1f232e',
-          '--text': '#edf0f7',
-          '--hint': '#96a0b8',
-          '--accent': '#7da6e8',
-          '--accent-dark': '#496da8',
-          '--gold': '#e8be74',
-          '--blue-ink': '#b8d2f7'
+          '--bg': '#11131a', '--paper-bg': '#181b24', '--kraft-card': '#1f232e',
+          '--text': '#edf0f7', '--hint': '#96a0b8', '--accent': '#7da6e8',
+          '--accent-dark': '#496da8', '--gold': '#e8be74', '--blue-ink': '#b8d2f7'
         }
       },
       sakura: {
         name: '🌸 Бордовый ежедневник',
-        price: 200,
-        shopDesc: 'Тёплая вишнёво-крафтовая бумага',
-        particles: 'off',
         vars: {
-          '--bg': '#1a1214',
-          '--paper-bg': '#24191c',
-          '--kraft-card': '#2e2024',
-          '--text': '#f7ecee',
-          '--hint': '#ba9ca2',
-          '--accent': '#e07b8e',
-          '--accent-dark': '#9e4757',
-          '--gold': '#ecc278',
-          '--blue-ink': '#f2c4ce'
+          '--bg': '#1a1214', '--paper-bg': '#24191c', '--kraft-card': '#2e2024',
+          '--text': '#f7ecee', '--hint': '#ba9ca2', '--accent': '#e07b8e',
+          '--accent-dark': '#9e4757', '--gold': '#ecc278', '--blue-ink': '#f2c4ce'
         }
       },
       mono_bw: {
         name: '🏁 Графитовый скетчбук',
-        price: 250,
-        shopDesc: 'Строгий чёрно-белый альбом для набросков',
-        particles: 'off',
         vars: {
-          '--bg': '#121212',
-          '--paper-bg': '#1a1a1a',
-          '--kraft-card': '#222222',
-          '--text': '#f2f2f2',
-          '--hint': '#9c9c9c',
-          '--accent': '#d4d4d4',
-          '--accent-dark': '#8a8a8a',
-          '--gold': '#e6e6e6',
-          '--blue-ink': '#d9d9d9'
+          '--bg': '#121212', '--paper-bg': '#1a1a1a', '--kraft-card': '#222222',
+          '--text': '#f2f2f2', '--hint': '#9c9c9c', '--accent': '#d4d4d4',
+          '--accent-dark': '#8a8a8a', '--gold': '#e6e6e6', '--blue-ink': '#d9d9d9'
         }
       }
-    };
-
-    const NAME_COLORS_SHOP = [
-      { id: 'color_cyber', name: '⚡ Чернильный неон', desc: 'Голубой акцент имени в профиле', price: 100, cssClass: 'name-color-cyber' },
-      { id: 'color_fire',  name: '🔥 Медные чернила', desc: 'Тёплый медный оттенок имени', price: 150, cssClass: 'name-color-fire' },
-      { id: 'color_gold',  name: '👑 Золотое тиснение', desc: 'Золотой ник в профиле', price: 200, cssClass: 'name-color-gold' },
-      { id: 'color_rgb',   name: '🌈 Радужные чернила', desc: 'Многоцветный перелив в профиле', price: 300, cssClass: 'name-color-rgb' }
-    ];
-
-    const EXTRA_NAME_COLORS = {
-      color_ice: { name: '❄️ Ледяные чернила', desc: 'Награда Адвент-календаря (18 декабря)', cssClass: 'name-color-ice' }
     };
 
     const SCHOOL_ACTIVS = [
@@ -1576,12 +1427,11 @@
 
     const VACATION_DATE = new Date(2026, 11, 28);
 
-    let allItems = [], allNews = [], allDuty = [], allStudents = [], allGrades = [], allAbsences = [], allEvents = [], allPurchases = [];
-    let allSchoolClasses = [];
+    let allItems = [], allNews = [], allDuty = [], allStudents = [], allGrades = [], allAbsences = [], allSchoolClasses = [];
     let twoWeeks = [], currentWeekIndex = 0, selectedDateInfo = null, currentRenderedDayLessons = [];
     let currentEditingLessonKey = null, currentTeacherLessonItem = null;
-    let activeCalcSubject = '', activeCalcRealGrades = [], activeCalcSimGrades = [], selectedSimGradeVal = 5, selectedFeedbackRating = 5;
-    let activeBankSubject = '', activeFlashSubject = '', flashcardsList = [], flashIndex = 0, flashShowingBack = false;
+    let selectedFeedbackRating = 5, activeBankSubject = '', activeFlashSubject = '', flashcardsList = [], flashIndex = 0, flashShowingBack = false;
+    let tempGradesInterval = null, hypoActive = false;
 
     let currentUser = JSON.parse(localStorage.getItem('diary_current_user') || 'null');
     let savedAuth = JSON.parse(localStorage.getItem('diary_auth_creds') || 'null');
@@ -1596,34 +1446,171 @@
       return Number.isFinite(n) ? n : fallback;
     }
 
-    function parseGradeNumeric(rawGradeStr) {
-      const s = String(rawGradeStr || '').trim().toUpperCase().replace(',', '.');
-      if (!s || s === 'Н' || s === 'H') return null;
-      if (/^[2-5]([+-])?$/.test(s)) {
-        const base = Number(s[0]);
-        if (s.endsWith('+')) return Math.min(5, base + 0.25);
-        if (s.endsWith('-')) return Math.max(2, base - 0.25);
-        return base;
-      }
-      if (/^[2-5]\s*\/\s*[2-5]$/.test(s)) {
-        const parts = s.split('/').map(p => Number(p.trim()));
-        if (parts.length === 2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])) {
-          return (parts[0] + parts[1]) / 2;
-        }
-      }
-      const direct = Number(s);
-      if (Number.isFinite(direct) && direct >= 2 && direct <= 5) return direct;
-      return null;
-    }
-
     function isTeacher() { return Boolean(currentUser && currentUser.role === 'teacher'); }
     function isStarosta() { return Boolean(currentUser && currentUser.role === 'starosta'); }
     function isManager() { return isTeacher() || isStarosta(); }
-    function isAdminCreator() { return Boolean(savedAuth && String(savedAuth.login || '').trim().toLowerCase() === EVENT_CREATOR_LOGIN.toLowerCase()); }
-    function isDevAccount(personName) { return isSamePerson(personName, DEV_FULL_NAME); }
     function getGradePillClass(numAvg) { return numAvg < GRADE_THRESHOLDS[3] ? 'avg-2' : (numAvg < GRADE_THRESHOLDS[4] ? 'avg-3' : (numAvg < GRADE_THRESHOLDS[5] ? 'avg-4' : 'avg-5')); }
 
-    /* ОПРОС РАЗВИТИЯ ДНЕВНИКА */
+    /* ВРЕМЕННЫЙ РАСЧЁТ ОЦЕНОК (10 МИН + 5 МИН ГИПОТЕЗА) */
+    function getTempGradesKey() {
+      const uKey = currentUser ? normalizePersonName(currentUser.name) : 'guest';
+      return `diary_temp_grades_${uKey}`;
+    }
+
+    function loadValidTempGradesState() {
+      const raw = JSON.parse(localStorage.getItem(getTempGradesKey()) || 'null');
+      if (!raw || !raw.startedAt) return { startedAt: null, items: [] };
+      const elapsed = Date.now() - Number(raw.startedAt);
+      if (elapsed >= TEMP_GRADES_TTL_MS) {
+        localStorage.removeItem(getTempGradesKey());
+        return { startedAt: null, items: [] };
+      }
+      return { startedAt: Number(raw.startedAt), items: Array.isArray(raw.items) ? raw.items : [] };
+    }
+
+    function saveTempGradesState(state) {
+      if (!state.items.length || !state.startedAt) {
+        localStorage.removeItem(getTempGradesKey());
+        return;
+      }
+      localStorage.setItem(getTempGradesKey(), JSON.stringify(state));
+    }
+
+    function openTempGradesModal() {
+      hypoActive = false;
+      document.getElementById('hypo-result-text').innerText = '';
+      renderTempGradesModal();
+      document.getElementById('temp-grades-modal').classList.add('open');
+      if (tempGradesInterval) clearInterval(tempGradesInterval);
+      tempGradesInterval = setInterval(() => {
+        if (!document.getElementById('temp-grades-modal').classList.contains('open')) {
+          clearInterval(tempGradesInterval);
+          return;
+        }
+        renderTempGradesModal();
+      }, 1000);
+    }
+
+    function closeTempGradesModal(e) {
+      if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return;
+      if (tempGradesInterval) clearInterval(tempGradesInterval);
+      document.getElementById('temp-grades-modal').classList.remove('open');
+    }
+
+    function addTempGrade() {
+      const gVal = safeNum(document.getElementById('temp-g-val').value, 5);
+      const weight = safeNum(document.getElementById('temp-g-weight').value, 5);
+      if (weight <= 0) { alert('Укажите балл (вес) больше 0'); return; }
+      const state = loadValidTempGradesState();
+      if (!state.startedAt) state.startedAt = Date.now();
+      state.items.push({ grade: gVal, weight });
+      saveTempGradesState(state);
+      renderTempGradesModal();
+    }
+
+    function removeTempGrade(idx) {
+      const state = loadValidTempGradesState();
+      state.items.splice(idx, 1);
+      if (!state.items.length) state.startedAt = null;
+      saveTempGradesState(state);
+      renderTempGradesModal();
+    }
+
+    function clearTempGrades() {
+      hypoActive = false;
+      localStorage.removeItem(getTempGradesKey());
+      document.getElementById('hypo-result-text').innerText = '';
+      renderTempGradesModal();
+    }
+
+    function toggleHypoGrade() {
+      const state = loadValidTempGradesState();
+      if (!state.startedAt) {
+        alert('Сначала добавь хотя бы одну оценку, чтобы запустить отсчёт.');
+        return;
+      }
+      const elapsed = Date.now() - state.startedAt;
+      if (elapsed > HYPO_WINDOW_MS) {
+        alert('5-минутное окно для гипотетической оценки уже закончилось.');
+        return;
+      }
+      hypoActive = !hypoActive;
+      renderTempGradesModal();
+    }
+
+    function renderTempGradesModal() {
+      const state = loadValidTempGradesState();
+      const ttlEl = document.getElementById('temp-ttl-label');
+      const hypoWinEl = document.getElementById('hypo-window-label');
+      const listEl = document.getElementById('temp-grades-list');
+      const avgPill = document.getElementById('temp-avg-pill');
+      const sumWeightsEl = document.getElementById('temp-sum-weights');
+      const weightedProdEl = document.getElementById('temp-weighted-prod');
+      const hypoResEl = document.getElementById('hypo-result-text');
+
+      if (!state.startedAt || !state.items.length) {
+        ttlEl.innerText = '⏳ Хранение: 10:00 (ожидает ввода)';
+        hypoWinEl.innerText = 'Гипотеза: 5:00';
+        sumWeightsEl.innerText = 'Сумма баллов (весов): 0';
+        weightedProdEl.innerText = 'Сумма (оценка × балл): 0';
+        avgPill.innerText = '0.00';
+        avgPill.className = 'avg-pill avg-5';
+        listEl.innerHTML = '<div class="empty-state" style="padding: 16px;">Оценок пока нет. Введи оценку и её балл.</div>';
+        return;
+      }
+
+      const elapsed = Date.now() - state.startedAt;
+      const remTotalSec = Math.max(0, Math.ceil((TEMP_GRADES_TTL_MS - elapsed) / 1000));
+      const remHypoSec = Math.max(0, Math.ceil((HYPO_WINDOW_MS - elapsed) / 1000));
+
+      const fmtSec = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+      ttlEl.innerText = `⏳ Удаление через: ${fmtSec(remTotalSec)}`;
+      hypoWinEl.innerText = remHypoSec > 0 ? `Гипотеза: ${fmtSec(remHypoSec)}` : 'Гипотеза закрыта';
+      hypoWinEl.style.color = remHypoSec > 0 ? '#8fd9ad' : 'var(--hint)';
+
+      let sumWeights = 0;
+      let sumWeightedProd = 0;
+      listEl.innerHTML = '';
+
+      state.items.forEach((it, idx) => {
+        const w = safeNum(it.weight, 0);
+        const g = safeNum(it.grade, 0);
+        sumWeights += w;
+        sumWeightedProd += g * w;
+
+        const row = document.createElement('div');
+        row.className = 'temp-grade-item';
+        row.style.display = 'flex';
+        row.style.justifyContent = 'space-between';
+        row.style.alignItems = 'center';
+        row.innerHTML = `
+          <span style="font-size: 13px;">Оценка <b>${g}</b> • балл: <b>${w}</b> (оценка×балл = <b>${g * w}</b>)</span>
+          <button type="button" class="like-chip" onclick="removeTempGrade(${idx})">✕</button>
+        `;
+        listEl.appendChild(row);
+      });
+
+      const avg = sumWeights > 0 ? (sumWeightedProd / sumWeights) : 0;
+      sumWeightsEl.innerText = `Сумма баллов (весов): ${sumWeights}`;
+      weightedProdEl.innerText = `Сумма (оценка × балл): ${sumWeightedProd}`;
+      avgPill.innerText = avg.toFixed(2);
+      avgPill.className = `avg-pill ${getGradePillClass(avg)}`;
+
+      if (hypoActive && remHypoSec > 0) {
+        const hg = safeNum(document.getElementById('hypo-g-val').value, 5);
+        const hw = safeNum(document.getElementById('hypo-g-weight').value, 5);
+        if (hw > 0) {
+          const newSumW = sumWeights + hw;
+          const newProd = sumWeightedProd + hg * hw;
+          const newAvg = (newProd / newSumW).toFixed(2);
+          hypoResEl.innerHTML = `С гипотетической <b>${hg}</b> (балл <b>${hw}</b>): средний балл будет <b>${newAvg}</b> (сумма баллов: ${newSumW}, оценка×балл: ${newProd})`;
+        }
+      } else if (!hypoActive) {
+        hypoResEl.innerText = '';
+      }
+    }
+
+    /* ОПРОС */
     function getSurveyDoneKey() {
       const uKey = currentUser ? `${normalizePersonName(currentUser.name)}_${normalizeClassStr(currentUser.className)}` : 'guest';
       return `diary_survey_done_${uKey}`;
@@ -1664,32 +1651,22 @@
     async function submitSurveyForm(e) {
       e.preventDefault();
       if (!currentUser) return;
-      const consentChecked = document.getElementById('survey-consent').checked;
-      if (!consentChecked) {
+      if (!document.getElementById('survey-consent').checked) {
         alert('Пожалуйста, отметьте согласие на обработку данных опроса.');
         return;
       }
 
       const freqChip = document.querySelector('#survey-freq-group .survey-chip.selected');
       const frequency = freqChip ? freqChip.getAttribute('data-val') : 'Постоянно';
-
-      const importantFeatures = Array.from(document.querySelectorAll('#survey-features-group .survey-chip.selected'))
-        .map(c => c.getAttribute('data-val'))
-        .join(', ');
-
+      const importantFeatures = Array.from(document.querySelectorAll('#survey-features-group .survey-chip.selected')).map(c => c.getAttribute('data-val')).join(', ');
       const improvements = document.getElementById('survey-improvements').value.trim();
-
       const designChip = document.querySelector('#survey-design-group .survey-chip.selected');
       const designPref = designChip ? designChip.getAttribute('data-val') : 'Тёмная ретро-тетрадь';
-
       const eventsIdeas = document.getElementById('survey-events-ideas').value.trim();
-
-      const extraFeatures = Array.from(document.querySelectorAll('#survey-extra-group .survey-chip.selected'))
-        .map(c => c.getAttribute('data-val'))
-        .join(', ');
+      const extraFeatures = Array.from(document.querySelectorAll('#survey-extra-group .survey-chip.selected')).map(c => c.getAttribute('data-val')).join(', ');
 
       const btn = document.getElementById('survey-submit-btn');
-      btn.innerText = 'Отправка в таблицу...';
+      btn.innerText = 'Отправка...';
       btn.disabled = true;
 
       try {
@@ -1714,7 +1691,7 @@
           localStorage.setItem(getSurveyDoneKey(), 'true');
           updateSurveyBannerState();
           btn.innerText = 'Ответы сохранены! ✓';
-          showToastNotification('📋 Спасибо! Твой ответ записан в таблицу опроса.');
+          showToastNotification('📋 Спасибо! Ответ записан на лист «Опрос».');
           setTimeout(() => {
             closeSurveyModal();
             btn.innerText = 'Отправить ответы в таблицу';
@@ -1732,15 +1709,9 @@
       }
     }
 
-    /* МАССОВЫЙ ИМПОРТ ОЦЕНОК ТЕКСТОМ */
-    function openBulkGradesModal() {
-      document.getElementById('bulk-grades-modal').classList.add('open');
-    }
-
-    function closeBulkGradesModal(e) {
-      if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return;
-      document.getElementById('bulk-grades-modal').classList.remove('open');
-    }
+    /* МАССОВЫЙ ИМПОРТ */
+    function openBulkGradesModal() { document.getElementById('bulk-grades-modal').classList.add('open'); }
+    function closeBulkGradesModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('bulk-grades-modal').classList.remove('open'); }
 
     async function submitBulkGrades(e) {
       e.preventDefault();
@@ -1749,7 +1720,6 @@
       const btn = document.getElementById('bulk-grades-btn');
       btn.innerText = 'Загрузка...';
       btn.disabled = true;
-
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
@@ -1764,7 +1734,7 @@
         if (respData.status === 'success') {
           showToastNotification(`📥 Обработано оценок: <b>${respData.savedCount || 0}</b>`);
           document.getElementById('bulk-grades-text').value = '';
-          document.getElementById('bulk-grades-modal').classList.remove('open');
+          closeBulkGradesModal();
           await loadData(true);
         } else {
           alert(respData.message || 'Ошибка при импорте');
@@ -1868,12 +1838,6 @@
 
     function checkAndNotifyChanges(oldData, newData) {
       if (!oldData || !newData || !currentUser) return;
-      const oldGrades = (oldData.grades || []).filter(g => isSamePerson(g['Ученик'] || '', currentUser.name));
-      const newGrades = (newData.grades || []).filter(g => isSamePerson(g['Ученик'] || '', currentUser.name));
-      if (newGrades.length > oldGrades.length) {
-        const latest = newGrades[newGrades.length - 1];
-        showToastNotification(`⭐ Новая оценка: <b>${latest['Оценка'] || ''}</b> по предмету «${latest['Предмет'] || 'Предмет'}»!`);
-      }
       if ((newData.announcements || []).length > (oldData.announcements || []).length) {
         showToastNotification(`📢 Опубликовано новое объявление!`);
       }
@@ -1892,218 +1856,19 @@
       else tag.innerText = '';
     }
 
-    function getMyShopState() {
-      const ownedItems = new Set(['default']);
-      let spentXP = 0, adventBonusXP = 0, activeColorId = isAdminCreator() ? 'color_dev' : '';
-      if (currentUser) {
-        allPurchases.forEach(p => {
-          if (!isSamePerson(currentUser.name, p['Ученик'] || '')) return;
-          const itemId = String(p['Товар'] || '').trim();
-          const price = safeNum(p['Цена'], 0);
-          const color = String(p['Активный_цвет'] || '').trim();
-          if (itemId && itemId !== 'init' && !ownedItems.has(itemId)) {
-            ownedItems.add(itemId);
-            if (itemId.startsWith('advent_') && price < 0) adventBonusXP += Math.abs(price);
-            else spentXP += price;
-          }
-          if (color) activeColorId = color;
-        });
-      }
-      let gradesXP = 0;
-      if (currentUser && !isTeacher()) {
-        allGrades.forEach(g => {
-          if (!isSamePerson(currentUser.name, g['Ученик'] || '')) return;
-          const numVal = parseGradeNumeric(g['Оценка'] || '');
-          const weight = safeNum(g['Вес'], 5);
-          if (numVal !== null && weight > 0) {
-            gradesXP += Math.round(numVal * weight);
-          }
-        });
-        getUserCompletedEvents().forEach(ev => {
-          gradesXP += safeNum(ev['Бонус_XP'], 0);
-        });
-      }
-      const earnedXP = safeNum(gradesXP + adventBonusXP, 0);
-      const safeSpent = safeNum(spentXP, 0);
-      return {
-        ownedItems,
-        spentXP: safeSpent,
-        earnedXP,
-        availableXP: Math.max(0, earnedXP - safeSpent),
-        activeColorId
-      };
-    }
-
-    function getNameColorCssClass(colorId, personName = '') {
-      if (colorId === 'color_dev' || (!colorId && isDevAccount(personName))) return 'name-color-dev';
-      if (EXTRA_NAME_COLORS[colorId]) return EXTRA_NAME_COLORS[colorId].cssClass;
-      const found = NAME_COLORS_SHOP.find(c => c.id === colorId);
-      return found ? found.cssClass : '';
-    }
-
-    function getAdventTodayState() {
-      const now = new Date(), isDecemberWindow = (now.getMonth() === 11 && now.getDate() >= 7 && now.getDate() <= 28);
-      const isTodayClaimed = isDecemberWindow && getMyShopState().ownedItems.has(`advent_${now.getDate()}`);
-      return { isDecemberWindow, day: now.getDate(), isTodayClaimed };
-    }
-
-    function updateAdventIndicators() {
-      const state = getAdventTodayState(), btn = document.getElementById('advent-header-btn'), dot = document.getElementById('advent-dot'), banner = document.getElementById('advent-quick-banner'), bannerText = document.getElementById('advent-banner-text');
-      if (!state.isDecemberWindow) { if (banner) banner.style.display = 'none'; if (dot) dot.style.display = 'none'; if (btn) btn.classList.remove('advent-pulse'); return; }
-      if (banner) banner.style.display = 'flex';
-      if (!state.isTodayClaimed) {
-        if (dot) dot.style.display = 'block'; if (btn) btn.classList.add('advent-pulse');
-        if (bannerText) bannerText.innerHTML = `🎄 Адвент-календарь • Подарок за <b>${state.day} дек.</b> ждёт!`;
-      } else {
-        if (dot) dot.style.display = 'none'; if (btn) btn.classList.remove('advent-pulse');
-        if (bannerText) bannerText.innerHTML = `🎄 Адвент-календарь • Подарок за ${state.day} дек. получен ✓`;
-      }
-    }
-
-    function openAdventModal() { renderAdventGrid(); document.getElementById('advent-modal').classList.add('open'); }
-    function closeAdventModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('advent-modal').classList.remove('open'); }
-
-    function renderAdventGrid() {
-      const grid = document.getElementById('advent-grid-container'); grid.innerHTML = '';
-      const now = new Date(), curMonth = now.getMonth(), curDay = now.getDate(), shopState = getMyShopState();
-      for (let d = 7; d <= 28; d++) {
-        const reward = ADVENT_REWARDS[d], isClaimed = shopState.ownedItems.has(`advent_${d}`), isToday = (curMonth === 11 && curDay === d), isPast = (curMonth === 11 && d < curDay) || curMonth > 11;
+    function openAdventModal() {
+      const grid = document.getElementById('advent-grid-container');
+      grid.innerHTML = '';
+      const now = new Date(), curDay = now.getDate();
+      CALENDAR_CARDS.forEach(item => {
         const cell = document.createElement('div');
-        let cls = 'advent-cell' + (d === 15 ? ' special-dec15' : ''), iconHtml = reward.icon, subText = reward.title;
-        if (isClaimed) { cls += ' claimed'; iconHtml = '✅'; }
-        else if (isToday) { cls += ' today-open'; iconHtml = '🎁'; subText = 'Забрать!'; }
-        else if (isPast) { cls += ' missed'; iconHtml = '❄️'; subText = 'Пропущено'; }
-        else { cls += ' locked'; iconHtml = d === 15 ? '🎄' : '🔒'; subText = d === 15 ? 'Супер-приз!' : 'Закрыто'; }
-        cell.className = cls;
-        cell.innerHTML = `<div class="advent-day-num">${d} дек</div><div class="advent-icon">${iconHtml}</div><div class="advent-sub">${subText}</div>`;
-        if (isToday && !isClaimed) cell.onclick = () => claimAdventGift(d);
+        cell.className = `advent-cell ${curDay === item.day ? 'today-open' : ''}`;
+        cell.innerHTML = `<div class="advent-day-num">${item.day} дек</div><div class="advent-icon">${item.icon}</div><div class="advent-sub">${item.label}</div>`;
         grid.appendChild(cell);
-      }
-    }
-
-    let isClaimingAdvent = false;
-    async function claimAdventGift(dayNum) {
-      if (isClaimingAdvent) return;
-      const reward = ADVENT_REWARDS[dayNum]; if (!reward) return;
-      isClaimingAdvent = true; showToastNotification('⏳ Открываем подарок...');
-      try {
-        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'claimAdvent', auth: savedAuth, day: dayNum, bonusXp: reward.xp || 0, rewardBg: reward.bg || '', rewardTheme: reward.theme || '', rewardColor: reward.color || '' }) });
-        const respData = await res.json();
-        if (respData.status === 'success') {
-          const nextColor = reward.color || getMyShopState().activeColorId;
-          allPurchases.push({ 'Ученик': currentUser.name, 'Класс': normalizeClassStr(currentUser.className), 'Товар': `advent_${dayNum}`, 'Цена': -(reward.xp || 0), 'Активный_цвет': nextColor });
-          if (reward.theme) { allPurchases.push({ 'Ученик': currentUser.name, 'Класс': normalizeClassStr(currentUser.className), 'Товар': reward.theme, 'Цена': 0, 'Активный_цвет': nextColor }); selectUserTheme(reward.theme); }
-          if (reward.bg) { const k = normalizePersonName(currentUser.name); const bgs = new Set(JSON.parse(localStorage.getItem(`diary_unlocked_bgs_${k}`) || '["default","off"]')); bgs.add(reward.bg); localStorage.setItem(`diary_unlocked_bgs_${k}`, JSON.stringify(Array.from(bgs))); selectUserParticles(reward.bg); }
-          if (reward.color) allPurchases.forEach(p => { if (isSamePerson(currentUser.name, p['Ученик'] || '')) p['Активный_цвет'] = reward.color; });
-          syncSnapshotFromMemory(); applyThemeAndParticles(); updateProfileUI(); updateAdventIndicators(); renderAdventGrid();
-          showToastNotification(`🎉 Подарок за ${dayNum} декабря: <b>${reward.title}</b>!`);
-        } else alert(respData.message || 'Не удалось открыть подарок');
-      } catch (err) { alert('Ошибка сети'); } finally { isClaimingAdvent = false; }
-    }
-
-    function openShopModal() { renderShopContent(); document.getElementById('shop-modal').classList.add('open'); }
-    function closeShopModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('shop-modal').classList.remove('open'); }
-
-    function renderShopContent() {
-      const shopState = getMyShopState();
-      document.getElementById('shop-balance-val').innerText = `${shopState.availableXP} XP`;
-      const excBox = document.getElementById('shop-exclusive-list'); excBox.innerHTML = '';
-      const vcObj = THEMES_REGISTRY.vice_city, vcOwned = isAdminCreator() || shopState.ownedItems.has('vice_city'), vcEquipped = selectedThemeId === 'vice_city';
-      const isExpired = new Date() > new Date(vcObj.expiresAt), daysLeft = Math.max(0, Math.ceil((new Date(vcObj.expiresAt) - new Date()) / 86400000));
-      const vcBtnHtml = vcEquipped ? `<button type="button" class="shop-buy-btn equipped" disabled>Активна ✓</button>` : (vcOwned ? `<button type="button" class="shop-buy-btn owned" onclick="selectUserTheme('vice_city'); renderShopContent();">Применить</button>` : (isExpired ? `<button type="button" class="shop-buy-btn" disabled>Завершено</button>` : `<button type="button" class="shop-buy-btn" ${shopState.availableXP < vcObj.price ? 'disabled' : ''} onclick="buyShopItem('vice_city', ${vcObj.price})">${vcObj.price} XP</button>`));
-      const excCard = document.createElement('div'); excCard.className = 'shop-item-card vice-exclusive';
-      excCard.innerHTML = `<div><div style="font-size: 14px;" class="vice-title-grad">${vcObj.name}</div><div style="font-size: 11px; color: var(--hint); margin-top: 2px;">${vcObj.shopDesc}</div><div class="exclusive-timer-badge">${isExpired ? '⏰ Завершено' : `⏳ Осталось ${daysLeft} дн. (до 24.12.2026)`}</div></div>${vcBtnHtml}`;
-      excBox.appendChild(excCard);
-
-      const themesBox = document.getElementById('shop-themes-list'); themesBox.innerHTML = '';
-      ['neon', 'sakura', 'mono_bw'].forEach(tKey => {
-        const tObj = THEMES_REGISTRY[tKey], isOwned = isAdminCreator() || shopState.ownedItems.has(tKey), isEquipped = selectedThemeId === tKey;
-        const btnHtml = isEquipped ? `<button type="button" class="shop-buy-btn equipped" disabled>Активна ✓</button>` : (isOwned ? `<button type="button" class="shop-buy-btn owned" onclick="selectUserTheme('${tKey}'); renderShopContent();">Применить</button>` : `<button type="button" class="shop-buy-btn" ${shopState.availableXP < tObj.price ? 'disabled' : ''} onclick="buyShopItem('${tKey}', ${tObj.price})">${tObj.price} XP</button>`);
-        const card = document.createElement('div'); card.className = 'shop-item-card';
-        card.innerHTML = `<div><div style="font-weight: 700; font-size: 13.5px; color: var(--text);">${tObj.name}</div><div style="font-size: 11px; color: var(--hint);">${tObj.shopDesc}</div></div>${btnHtml}`;
-        themesBox.appendChild(card);
       });
-
-      const colorsBox = document.getElementById('shop-colors-list'); colorsBox.innerHTML = '';
-      const availableColors = [];
-      if (isAdminCreator()) availableColors.push({ id: 'color_dev', name: '👑 DEV • Создатель', desc: 'Эксклюзивный стиль разработчика', price: 0, cssClass: 'name-color-dev' });
-      if (isAdminCreator() || shopState.ownedItems.has('color_ice')) availableColors.push({ id: 'color_ice', name: '❄️ Ледяные чернила', desc: 'Награда Адвент-календаря (18 декабря)', price: 0, cssClass: 'name-color-ice' });
-      availableColors.push(...NAME_COLORS_SHOP);
-
-      availableColors.forEach(col => {
-        const isOwned = col.id === 'color_dev' || shopState.ownedItems.has(col.id), isEquipped = shopState.activeColorId === col.id;
-        const btnHtml = isEquipped ? `<button type="button" class="shop-buy-btn equipped" onclick="equipNameColor('')">Снять</button>` : (isOwned ? `<button type="button" class="shop-buy-btn owned" onclick="equipNameColor('${col.id}')">Надеть</button>` : `<button type="button" class="shop-buy-btn" ${shopState.availableXP < col.price ? 'disabled' : ''} onclick="buyShopItem('${col.id}', ${col.price})">${col.price} XP</button>`);
-        const card = document.createElement('div'); card.className = 'shop-item-card';
-        card.innerHTML = `<div><div style="font-weight: 800; font-size: 13.5px;" class="${col.cssClass}">${col.name}</div><div style="font-size: 11px; color: var(--hint);">${col.desc}</div></div>${btnHtml}`;
-        colorsBox.appendChild(card);
-      });
+      document.getElementById('advent-modal').classList.add('open');
     }
-
-    async function buyShopItem(itemId, price) {
-      if (getMyShopState().availableXP < price) { alert('Недостаточно баллов XP!'); return; }
-      try {
-        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'buyShopItem', auth: savedAuth, itemId, price }) });
-        const respData = await res.json();
-        if (respData.status === 'success') {
-          const isColor = itemId.startsWith('color_');
-          allPurchases.push({ 'Ученик': currentUser.name, 'Класс': normalizeClassStr(currentUser.className), 'Товар': itemId, 'Цена': price, 'Активный_цвет': isColor ? itemId : getMyShopState().activeColorId });
-          if (isColor) allPurchases.forEach(p => { if (isSamePerson(currentUser.name, p['Ученик'] || '')) p['Активный_цвет'] = itemId; });
-          else if (THEMES_REGISTRY[itemId]) selectUserTheme(itemId);
-          syncSnapshotFromMemory(); updateProfileUI(); renderShopContent(); showToastNotification(`🎉 Покупка активирована!`);
-        } else alert(respData.message || 'Не удалось совершить покупку');
-      } catch (err) { alert('Ошибка сети'); }
-    }
-
-    async function equipNameColor(colorId) {
-      try {
-        await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'equipNameColor', auth: savedAuth, colorId }) });
-        let found = false;
-        allPurchases.forEach(p => { if (isSamePerson(currentUser.name, p['Ученик'] || '')) { p['Активный_цвет'] = colorId; found = true; } });
-        if (!found) allPurchases.push({ 'Ученик': currentUser.name, 'Класс': normalizeClassStr(currentUser.className), 'Товар': 'init', 'Цена': 0, 'Активный_цвет': colorId });
-        syncSnapshotFromMemory(); updateProfileUI(); renderShopContent();
-      } catch (err) { alert('Ошибка при смене цвета имени'); }
-    }
-
-    function openQuarterTabelModal() {
-      const listEl = document.getElementById('tabel-subjects-list'); listEl.innerHTML = '';
-      if (!currentUser || isTeacher()) return;
-      const myGrades = allGrades.filter(g => isSamePerson(currentUser.name, g['Ученик'] || ''));
-      const bySubject = {};
-      myGrades.forEach(g => {
-        const subj = String(g['Предмет'] || 'Предмет').trim();
-        const val = String(g['Оценка'] || '').trim().toUpperCase();
-        const isAbs = val === 'Н' || val === 'H';
-        const weight = isAbs ? 0 : safeNum(g['Вес'], 5);
-        const numVal = parseGradeNumeric(val);
-        if (!bySubject[subj]) bySubject[subj] = { sum: 0, weights: 0, count: 0 };
-        if (!isAbs && numVal !== null && weight > 0) {
-          bySubject[subj].sum += numVal * weight;
-          bySubject[subj].weights += weight;
-          bySubject[subj].count += 1;
-        }
-      });
-      const subjects = Object.keys(bySubject).sort();
-      if (!subjects.length) { listEl.innerHTML = '<div class="empty-state">Оценок за четверть пока нет ✨</div>'; document.getElementById('tabel-modal').classList.add('open'); return; }
-      subjects.forEach(subj => {
-        const st = bySubject[subj], avgNum = st.weights > 0 ? (st.sum / st.weights) : 0, avgStr = st.weights > 0 ? avgNum.toFixed(2) : '—';
-        let forecastGrade = 5, badgeClass = 'avg-5';
-        if (avgNum < GRADE_THRESHOLDS[3]) { forecastGrade = 2; badgeClass = 'avg-2'; }
-        else if (avgNum < GRADE_THRESHOLDS[4]) { forecastGrade = 3; badgeClass = 'avg-3'; }
-        else if (avgNum < GRADE_THRESHOLDS[5]) { forecastGrade = 4; badgeClass = 'avg-4'; }
-        let adviceText = `✅ Отличный результат (≥ ${GRADE_THRESHOLDS[5]}), итоговая 5!`;
-        if (st.weights === 0) adviceText = 'Нет оценок с весом';
-        else if (forecastGrade < 5) {
-          const targetGrade = forecastGrade + 1, targetThreshold = GRADE_THRESHOLDS[targetGrade];
-          const neededFives = Math.max(1, Math.ceil((targetThreshold * st.weights - st.sum) / (5 * (5 - targetThreshold))));
-          adviceText = `🎯 До итоговой <b>${targetGrade}</b> (${targetThreshold.toFixed(2)}) нужно: <b>${neededFives}</b> (вес 5)`;
-        }
-        const row = document.createElement('div'); row.className = 'tabel-row';
-        row.innerHTML = `<div class="tabel-top"><div><div style="font-weight: 700; font-size: 14px;">${subj}</div><div style="font-size: 11px; color: var(--hint);">Средний балл: <b>${avgStr}</b> (оценок: ${st.count})</div></div><div class="avg-pill ${badgeClass}">Итог: ${st.weights > 0 ? forecastGrade : '—'}</div></div><div class="tabel-hint">${adviceText}</div>`;
-        listEl.appendChild(row);
-      });
-      document.getElementById('tabel-modal').classList.add('open');
-    }
-    function closeQuarterTabelModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('tabel-modal').classList.remove('open'); }
+    function closeAdventModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('advent-modal').classList.remove('open'); }
 
     function openChangelogModal() {
       const list = document.getElementById('changelog-list'); list.innerHTML = '';
@@ -2116,31 +1881,8 @@
     }
     function closeChangelogModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('changelog-modal').classList.remove('open'); }
 
-    function getUnlockedRewardsSet() {
-      const userKey = currentUser ? normalizePersonName(currentUser.name) : 'guest';
-      const savedThemes = new Set(JSON.parse(localStorage.getItem(`diary_unlocked_themes_${userKey}`) || '["default"]'));
-      const savedBgs = new Set(JSON.parse(localStorage.getItem(`diary_unlocked_bgs_${userKey}`) || '["off","default"]'));
-      savedThemes.add('default'); savedBgs.add('off'); savedBgs.add('default');
-
-      if (isAdminCreator()) {
-        Object.keys(THEMES_REGISTRY).forEach(k => savedThemes.add(k));
-        ['🎄,🎁,✨,❄️', '🎆,✨,🎇,🥂', '🎅,🦌,🛷,❄️', '⭐,✨,💫'].forEach(p => savedBgs.add(p));
-        return { themes: savedThemes, bgs: savedBgs };
-      }
-
-      getMyShopState().ownedItems.forEach(id => {
-        if (THEMES_REGISTRY[id]) savedThemes.add(id);
-        if (id.startsWith('advent_')) { const dayN = Number(id.split('_')[1]); if (ADVENT_REWARDS[dayN] && ADVENT_REWARDS[dayN].bg) savedBgs.add(ADVENT_REWARDS[dayN].bg); }
-      });
-
-      return { themes: savedThemes, bgs: savedBgs };
-    }
-
+    /* ВСЕ ТЕМЫ И ЧАСТИЦЫ В СВОБОДНОМ ДОСТУПЕ */
     function applyThemeAndParticles() {
-      const unlocked = getUnlockedRewardsSet();
-      if (!unlocked.themes.has(selectedThemeId)) { selectedThemeId = 'default'; localStorage.setItem('diary_selected_theme', 'default'); }
-      if (!unlocked.bgs.has(selectedParticlesStr)) { selectedParticlesStr = 'off'; localStorage.setItem('diary_selected_particles', 'off'); }
-
       const themeObj = THEMES_REGISTRY[selectedThemeId] || THEMES_REGISTRY.default;
       const root = document.documentElement;
       Object.entries(themeObj.vars).forEach(([k, v]) => root.style.setProperty(k, v));
@@ -2158,25 +1900,28 @@
     function renderThemeSelector() {
       const themeBox = document.getElementById('theme-options-container'), partBox = document.getElementById('particles-options-container');
       if (!themeBox || !partBox) return;
-      const unlocked = getUnlockedRewardsSet();
       themeBox.innerHTML = '';
       Object.keys(THEMES_REGISTRY).forEach(tKey => {
-        if (!unlocked.themes.has(tKey)) return;
         const btn = document.createElement('button'); btn.type = 'button';
         btn.className = `theme-option-btn ${selectedThemeId === tKey ? 'active' : ''}`;
-        btn.innerText = THEMES_REGISTRY[tKey].name; btn.onclick = () => selectUserTheme(tKey);
+        btn.innerText = THEMES_REGISTRY[tKey].name;
+        btn.onclick = () => selectUserTheme(tKey);
         themeBox.appendChild(btn);
       });
 
       partBox.innerHTML = '';
-      const bgOptions = [{ id: 'off', label: '🚫 Без частиц' }, { id: 'default', label: '❄️ Снежинки' }];
-      const extraBgNames = { '🎄,🎁,✨,❄️': '🎄 Ёлка', '🎆,✨,🎇,🥂': '🎆 Салют', '🎅,🦌,🛷,❄️': '🎅 Санта', '⭐,✨,💫': '⭐ Звёзды' };
-      Object.entries(extraBgNames).forEach(([bgStr, label]) => { if (unlocked.bgs.has(bgStr)) bgOptions.push({ id: bgStr, label }); });
-
+      const bgOptions = [
+        { id: 'off', label: '🚫 Без частиц' },
+        { id: 'default', label: '❄️ Снежинки' },
+        { id: '🎄,🎁,✨,❄️', label: '🎄 Ёлка' },
+        { id: '🎆,✨,🎇,🥂', label: '🎆 Салют' },
+        { id: '⭐,✨,💫', label: '⭐ Звёзды' }
+      ];
       bgOptions.forEach(opt => {
         const btn = document.createElement('button'); btn.type = 'button';
         btn.className = `theme-option-btn ${selectedParticlesStr === opt.id ? 'active' : ''}`;
-        btn.innerText = opt.label; btn.onclick = () => selectUserParticles(opt.id);
+        btn.innerText = opt.label;
+        btn.onclick = () => selectUserParticles(opt.id);
         partBox.appendChild(btn);
       });
     }
@@ -2204,70 +1949,11 @@
       return false;
     }
 
-    function normalizeDateToDDMM(val) {
-      if (!val) return '';
-      let s = String(val).trim().toLowerCase().replace(/\.$/, '');
-      if (s.includes('t')) { const d = new Date(s); if (!isNaN(d.getTime())) return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`; }
-      const months = { 'января': '01', 'февраля': '02', 'марта': '03', 'апреля': '04', 'мая': '05', 'июня': '06', 'июля': '07', 'августа': '08', 'сентября': '09', 'октября': '10', 'ноября': '11', 'декабря': '12' };
-      for (const [word, num] of Object.entries(months)) { if (s.includes(word)) { const m = s.match(/(\d{1,2})/); if (m) return m[1].padStart(2, '0') + '.' + num; } }
-      const dm = s.match(/(\d{1,2})\.(\d{1,2})/);
-      return dm ? dm[1].padStart(2, '0') + '.' + dm[2].padStart(2, '0') : s;
-    }
-
     function cleanDateStr(dStr) {
       if (!dStr) return '';
       let s = String(dStr).trim();
       if (s.includes('T') || s.includes('t')) { const d = new Date(s); if (!isNaN(d.getTime())) return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`; }
       return s.replace(/\.$/, '');
-    }
-
-    function getCurrentWeekPaddedSet() {
-      const set = new Set();
-      if (twoWeeks && twoWeeks.length >= 7) twoWeeks.slice(0, 7).forEach(d => set.add(d.padded));
-      return set;
-    }
-
-    function getUserCompletedEvents() {
-      if (!currentUser || !allEvents) return [];
-      const weekSet = getCurrentWeekPaddedSet();
-      let myWeekFives = 0, classWeekTwos = 0;
-      allGrades.forEach(g => {
-        const gDate = normalizeDateToDDMM(g['Дата'] || '');
-        const gVal = parseGradeNumeric(g['Оценка'] || '');
-        if (weekSet.has(gDate) && isSamePerson(currentUser.name, g['Ученик'] || '') && gVal === 5) myWeekFives++;
-        if (weekSet.has(gDate) && gVal === 2) classWeekTwos++;
-      });
-      return allEvents.filter(ev => {
-        if (String(ev['Активно'] || '').trim().toUpperCase() !== 'ДА') return false;
-        const cType = String(ev['Тип_условия'] || '').trim();
-        if (cType === '3_fives') return myWeekFives >= (safeNum(ev['Параметр'], 3));
-        if (cType === 'no_twos') return classWeekTwos === 0;
-        return false;
-      });
-    }
-
-    function renderActiveEventsBanners() {
-      const container = document.getElementById('events-banner-container'); container.innerHTML = '';
-      const activeList = allEvents.filter(ev => String(ev['Активно'] || '').trim().toUpperCase() === 'ДА');
-      if (!activeList.length || !currentUser) return;
-      const weekSet = getCurrentWeekPaddedSet();
-      let myWeekFives = 0, classWeekTwos = 0;
-      allGrades.forEach(g => {
-        const gDate = normalizeDateToDDMM(g['Дата'] || '');
-        const gVal = parseGradeNumeric(g['Оценка'] || '');
-        if (weekSet.has(gDate) && isSamePerson(currentUser.name, g['Ученик'] || '') && gVal === 5) myWeekFives++;
-        if (weekSet.has(gDate) && gVal === 2) classWeekTwos++;
-      });
-      activeList.forEach(ev => {
-        const cType = String(ev['Тип_условия'] || '').trim(), param = String(ev['Параметр'] || '').trim(), bonusXp = safeNum(ev['Бонус_XP'], 0);
-        let percent = 0, statusLabel = '', isDone = false;
-        if (cType === '3_fives') { const target = safeNum(param, 3); percent = Math.round((Math.min(myWeekFives, target) / target) * 100); isDone = myWeekFives >= target; statusLabel = isDone ? `Выполнено (${myWeekFives}/${target}) ✅` : `${myWeekFives} из ${target} пятёрок`; }
-        else if (cType === 'no_twos') { isDone = classWeekTwos === 0; percent = isDone ? 100 : 0; statusLabel = isDone ? `Без двоек ✅` : `Двоек: ${classWeekTwos}`; }
-        else if (cType === 'x1.5_subj') { percent = 100; isDone = true; statusLabel = `×1.5 XP (${param || 'Все'}) 🔥`; }
-        const card = document.createElement('div'); card.className = 'event-card-banner';
-        card.innerHTML = `<div class="event-card-top"><span class="event-title">⚡ ${ev['Название'] || 'Событие'}</span><span class="event-reward-pill">🎁 +${bonusXp} XP</span></div>${ev['Описание'] ? `<div class="event-desc">${ev['Описание']}</div>` : ''}<div class="event-progress-row"><div class="event-progress-track"><div class="event-progress-fill ${isDone ? 'done' : ''}" style="width: ${percent}%;"></div></div><span class="event-progress-text">${statusLabel}</span></div>`;
-        container.appendChild(card);
-      });
     }
 
     function openAddLessonModal() {
@@ -2310,48 +1996,6 @@
       } catch (err) { alert('Ошибка сети'); btn.innerText = '🗑️ Убрать урок'; btn.disabled = false; }
     }
 
-    function updateEventParamPlaceholder() {
-      const type = document.getElementById('ev-cond-type').value, group = document.getElementById('ev-param-group'), label = document.getElementById('ev-param-label'), input = document.getElementById('ev-param');
-      if (type === '3_fives') { group.style.display = 'flex'; label.innerText = 'Сколько пятёрок нужно?'; input.value = '3'; }
-      else if (type === 'x1.5_subj') { group.style.display = 'flex'; label.innerText = 'Предметы через запятую (или Все)'; input.value = 'Алгебра, Физика'; }
-      else { group.style.display = 'none'; input.value = ''; }
-    }
-
-    function openEventsManagerModal() { updateEventParamPlaceholder(); renderManageEventsList(); document.getElementById('events-manager-modal').classList.add('open'); }
-    function closeEventsManagerModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('events-manager-modal').classList.remove('open'); }
-
-    function renderManageEventsList() {
-      const listEl = document.getElementById('events-manage-list'); listEl.innerHTML = '';
-      allEvents.slice().reverse().forEach(ev => {
-        const isActive = String(ev['Активно'] || '').trim().toUpperCase() === 'ДА';
-        const row = document.createElement('div'); row.className = 'detail-item'; row.style.display = 'flex'; row.style.justifyContent = 'space-between'; row.style.alignItems = 'center'; row.style.gap = '8px';
-        row.innerHTML = `<div><div style="font-weight:700; font-size:13px;">${ev['Название']}</div><div style="font-size:11px; color:var(--hint);">${ev['Описание']} (+${safeNum(ev['Бонус_XP'], 0)} XP)</div></div><button type="button" class="secondary-btn" style="width:auto; margin-top:0; padding:6px 10px; font-size:11px;" onclick="toggleEventStatus('${ev['ID']}')">${isActive ? '✅ Активно' : '⏸ Выкл'}</button>`;
-        listEl.appendChild(row);
-      });
-    }
-
-    async function submitNewEvent(e) {
-      e.preventDefault();
-      const btn = document.getElementById('ev-submit-btn'); btn.innerText = 'Создание...'; btn.disabled = true;
-      const payload = { action: 'createEvent', auth: savedAuth, title: document.getElementById('ev-title').value.trim(), description: document.getElementById('ev-desc').value.trim(), condType: document.getElementById('ev-cond-type').value, param: document.getElementById('ev-param').value.trim(), bonusXp: safeNum(document.getElementById('ev-bonus-xp').value, 0), rewardBg: document.getElementById('ev-reward-bg').value, rewardTheme: document.getElementById('ev-reward-theme').value.trim() };
-      try {
-        const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
-        const respData = await res.json();
-        if (respData.status === 'success') {
-          allEvents.push({ 'ID': respData.id || ('ev_' + Date.now()), 'Активно': 'ДА', 'Название': payload.title, 'Описание': payload.description, 'Тип_условия': payload.condType, 'Параметр': payload.param, 'Бонус_XP': payload.bonusXp, 'Награда_фон': payload.rewardBg, 'Награда_тема': payload.rewardTheme });
-          syncSnapshotFromMemory(); applyThemeAndParticles(); renderActiveEventsBanners(); renderManageEventsList();
-          btn.innerText = 'Запущено! ✓'; setTimeout(() => { closeEventsManagerModal(); btn.innerText = 'Запустить событие'; btn.disabled = false; }, 700);
-        } else { alert(respData.message || 'Ошибка'); btn.innerText = 'Запустить событие'; btn.disabled = false; }
-      } catch (err) { alert('Ошибка сети'); btn.innerText = 'Запустить событие'; btn.disabled = false; }
-    }
-
-    async function toggleEventStatus(evId) {
-      await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'toggleEvent', auth: savedAuth, id: evId }) });
-      const target = allEvents.find(x => String(x['ID']) === String(evId));
-      if (target) target['Активно'] = String(target['Активно'] || '').toUpperCase() === 'ДА' ? 'НЕТ' : 'ДА';
-      syncSnapshotFromMemory(); applyThemeAndParticles(); renderActiveEventsBanners(); renderManageEventsList();
-    }
-
     function appendHwTemplate(text) { const el = document.getElementById('t-edit-homework'); el.value = (el.value && !el.value.endsWith(' ') ? el.value + ' ' : el.value) + text; el.focus(); }
     function setHwTemplate(text) { const el = document.getElementById('t-edit-homework'); el.value = text; el.focus(); }
 
@@ -2371,9 +2015,7 @@
       const btnText = document.getElementById('profile-btn-text');
       const crownIcon = document.getElementById('profile-crown-icon');
       const subLine = document.getElementById('profile-sub-line');
-      const studentGradesSec = document.getElementById('student-grades-section');
       const managerActionsSec = document.getElementById('manager-actions-section');
-      const studentToolsRow = document.getElementById('student-tools-row');
       const absBadge = document.getElementById('absence-badge');
       const activBox = document.getElementById('prof-activ-box');
 
@@ -2390,12 +2032,6 @@
       if (String(currentUser.activ || '').trim()) { activBox.style.display = 'block'; document.getElementById('prof-activ').innerText = currentUser.activ; }
       else activBox.style.display = 'none';
 
-      const eventsBtn = document.getElementById('btn-manage-events');
-      if (eventsBtn) eventsBtn.style.display = isAdminCreator() ? 'flex' : 'none';
-
-      const shopState = getMyShopState();
-      const myColorClass = getNameColorCssClass(shopState.activeColorId, currentUser.name);
-
       if (currentUser.role === 'teacher') {
         btnText.innerText = currentUser.name;
         crownIcon.style.display = 'none';
@@ -2405,99 +2041,28 @@
         document.getElementById('prof-class').innerText = currentUser.className || 'Все классы';
         document.getElementById('prof-extra-label').innerText = 'Предметы';
         document.getElementById('prof-extra-val').innerText = currentUser.subjects || 'Все предметы';
-        studentGradesSec.style.display = 'none'; studentToolsRow.style.display = 'none'; managerActionsSec.style.display = 'block';
+        managerActionsSec.style.display = 'block';
         const relevantAbs = getManagerRelevantAbsences();
         document.getElementById('prof-abs-count').innerText = relevantAbs.length;
         absBadge.innerText = relevantAbs.length; absBadge.style.display = relevantAbs.length > 0 ? 'block' : 'none';
       } else {
         const isSt = currentUser.role === 'starosta';
         btnText.innerText = isSt ? `${currentUser.name} (Староста)` : currentUser.name;
-        crownIcon.style.display = (isSt || isAdminCreator()) ? 'inline' : 'none';
-        subLine.innerText = `${currentUser.className || '8А'} • ${shopState.earnedXP} XP`;
-
-        document.getElementById('prof-type-label').innerText = isAdminCreator() ? '👑 Создатель дневника • Староста' : (isSt ? '⭐ Староста класса' : 'Ученик');
-        document.getElementById('prof-name').innerHTML = myColorClass ? `<span class="${myColorClass}">${currentUser.name}</span>` : currentUser.name;
+        crownIcon.style.display = isSt ? 'inline' : 'none';
+        subLine.innerText = `${currentUser.className || '8А'}`;
+        document.getElementById('prof-type-label').innerText = isSt ? '⭐ Староста класса' : 'Ученик';
+        document.getElementById('prof-name').innerText = currentUser.name;
         document.getElementById('prof-class').innerText = currentUser.className;
         document.getElementById('prof-extra-label').innerText = 'Группа по английскому';
         document.getElementById('prof-extra-val').innerText = `${currentUser.group} группа (${currentUser.gender === 'м' ? 'Юноши' : 'Девушки'})`;
         managerActionsSec.style.display = isSt ? 'block' : 'none';
-        studentGradesSec.style.display = 'block'; studentToolsRow.style.display = 'flex';
         if (isSt) {
           const relevantAbs = getManagerRelevantAbsences();
           document.getElementById('prof-abs-count').innerText = relevantAbs.length;
           absBadge.innerText = relevantAbs.length; absBadge.style.display = relevantAbs.length > 0 ? 'block' : 'none';
         } else absBadge.style.display = 'none';
-        renderStudentProfileGrades();
       }
       renderThemeSelector();
-    }
-
-    function renderStudentProfileGrades() {
-      if (!currentUser || isTeacher()) return;
-      const myGrades = allGrades.filter(g => isSamePerson(currentUser.name, g['Ученик'] || ''));
-      const bySubject = {};
-      myGrades.forEach(g => {
-        const subj = String(g['Предмет'] || 'Предмет').trim();
-        const val = String(g['Оценка'] || '').trim().toUpperCase();
-        const isAbs = val === 'Н' || val === 'H';
-        const weight = isAbs ? 0 : safeNum(g['Вес'], 5);
-        const numVal = parseGradeNumeric(val);
-        if (!Array.isArray(bySubject[subj])) bySubject[subj] = [];
-        bySubject[subj].push({
-          val,
-          numVal: numVal === null ? NaN : numVal,
-          weight,
-          date: g['Дата'] || '',
-          author: g['Выставил'] || '',
-          isAbs
-        });
-      });
-
-      const shopState = getMyShopState();
-      document.getElementById('prof-total-xp').innerText = `${shopState.earnedXP} XP (Баланс: ${shopState.availableXP} XP)`;
-      const subjListEl = document.getElementById('prof-subjects-list'); subjListEl.innerHTML = '';
-      const subjects = Object.keys(bySubject).sort();
-      if (!subjects.length) { subjListEl.innerHTML = '<div style="color:var(--hint); font-size:13px;">Оценок пока нет ✨</div>'; return; }
-
-      subjects.forEach(subj => {
-        const items = Array.isArray(bySubject[subj]) ? bySubject[subj] : [];
-        let sum = 0, weights = 0;
-        items.forEach(it => {
-          if (!it.isAbs && Number.isFinite(it.numVal) && it.weight > 0) {
-            sum += it.numVal * it.weight;
-            weights += it.weight;
-          }
-        });
-        const avg = weights > 0 ? (sum / weights).toFixed(2) : '—';
-        const badgeClass = avg !== '—' ? getGradePillClass(Number(avg)) : 'avg-5';
-        const card = document.createElement('div'); card.className = 'subject-avg-card'; card.onclick = () => openSubjectCalcModal(subj, items);
-        card.innerHTML = `<div><div style="font-weight: 700; font-size: 13.5px;">${subj}</div><div style="font-size: 11px; color: var(--hint);">Записей: ${items.length} • Нажми для прогноза</div></div><div class="avg-pill ${badgeClass}">${avg}</div>`;
-        subjListEl.appendChild(card);
-      });
-    }
-
-    function openSubjectCalcModal(subjName, gradesItems) { activeCalcSubject = subjName; activeCalcRealGrades = gradesItems.slice(); activeCalcSimGrades = []; document.getElementById('calc-subject-title').innerText = subjName; recalcSubjectForecast(); document.getElementById('subject-calc-modal').classList.add('open'); }
-    function closeSubjectCalcModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('subject-calc-modal').classList.remove('open'); }
-    function selectSimGrade(val, btnEl) { selectedSimGradeVal = val; document.querySelectorAll('#subject-calc-modal .sim-g-btn').forEach(b => b.classList.remove('selected')); btnEl.classList.add('selected'); }
-    function addSimulatedGrade() { activeCalcSimGrades.push({ numVal: selectedSimGradeVal, weight: safeNum(document.getElementById('sim-weight-select').value, 5) }); recalcSubjectForecast(); }
-    function removeSimulatedGrade(index) { activeCalcSimGrades.splice(index, 1); recalcSubjectForecast(); }
-    function clearSimulatedGrades() { activeCalcSimGrades = []; recalcSubjectForecast(); }
-
-    function recalcSubjectForecast() {
-      let sum = 0, weights = 0;
-      activeCalcRealGrades.forEach(it => { if (!it.isAbs && Number.isFinite(it.numVal) && it.weight > 0) { sum += it.numVal * it.weight; weights += it.weight; } });
-      activeCalcSimGrades.forEach(it => { sum += it.numVal * it.weight; weights += it.weight; });
-      const avg = weights > 0 ? (sum / weights).toFixed(2) : '0.00';
-      const avgEl = document.getElementById('calc-current-avg'); avgEl.innerText = avg; avgEl.className = `avg-pill ${getGradePillClass(Number(avg))}`;
-      document.getElementById('calc-formula-info').innerText = `Сумма баллов: ${sum} / Общий вес: ${weights}`;
-      const tagsBox = document.getElementById('sim-tags-box'); tagsBox.innerHTML = '';
-      activeCalcSimGrades.forEach((sg, idx) => { const tag = document.createElement('span'); tag.className = 'sim-tag'; tag.innerHTML = `+${sg.numVal} (вес ${sg.weight}) ✕`; tag.onclick = () => removeSimulatedGrade(idx); tagsBox.appendChild(tag); });
-      const histEl = document.getElementById('calc-grades-history'); histEl.innerHTML = '';
-      activeCalcRealGrades.forEach(g => {
-        const row = document.createElement('div'); row.style.display = 'flex'; row.style.justifyContent = 'space-between'; row.style.fontSize = '13px'; row.style.padding = '5px 0';
-        row.innerHTML = `<span>📅 ${g.date}</span><span><b>${g.val}</b> ${g.isAbs ? '(без веса)' : `(вес ${g.weight})`}</span>`;
-        histEl.appendChild(row);
-      });
     }
 
     function openTeacherDutyModal() {
@@ -2708,14 +2273,13 @@
     }
 
     function syncSnapshotFromMemory() {
-      saveLocalSnapshot({ schedule: allItems, announcements: allNews, duty: allDuty, students: allStudents, grades: allGrades, absences: allAbsences, events: allEvents, purchases: allPurchases, allClasses: allSchoolClasses });
+      saveLocalSnapshot({ schedule: allItems, announcements: allNews, duty: allDuty, students: allStudents, grades: allGrades, absences: allAbsences, allClasses: allSchoolClasses });
     }
 
     function applyDataToApp(data) {
       if (!data || typeof data !== 'object') return;
       allItems = data.schedule || []; allNews = data.announcements || []; allDuty = data.duty || [];
-      allStudents = data.students || []; allGrades = data.grades || []; allAbsences = data.absences || []; allEvents = data.events || [];
-      allPurchases = data.purchases || []; allSchoolClasses = data.allClasses || [];
+      allStudents = data.students || []; allGrades = data.grades || []; allAbsences = data.absences || []; allSchoolClasses = data.allClasses || [];
 
       if (currentUser && allStudents.length) {
         const fresh = allStudents.find(s => isSamePerson(s['Имя'] || s['ФИО'] || '', currentUser.name));
@@ -2735,8 +2299,8 @@
         currentWeekIndex = todayItem && twoWeeks.indexOf(todayItem) >= 7 ? 1 : 0;
       }
 
-      applyThemeAndParticles(); checkAuth(); updateSurveyBannerState(); updateAdventIndicators(); updateNewsBadge(); updateVacationCountdown();
-      renderActiveEventsBanners(); updateBellTimer(); updateWeekButtons(); renderDaysGrid(); renderLessons();
+      applyThemeAndParticles(); checkAuth(); updateSurveyBannerState(); updateNewsBadge(); updateVacationCountdown();
+      updateBellTimer(); updateWeekButtons(); renderDaysGrid(); renderLessons();
     }
 
     async function loadData(force = false) {
