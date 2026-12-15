@@ -173,6 +173,7 @@
     }
     .icon-btn:hover { border-color: #7a6b55; }
     .icon-btn:active { transform: translateY(2px) scale(0.95); }
+    .icon-btn.advent-pulse { border-color: var(--gold); box-shadow: 0 0 10px var(--gold-glow); }
 
     .spin-anim { animation: spin 0.7s linear infinite; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
@@ -184,6 +185,10 @@
       border: 1px solid #1e1d1a; display: none;
     }
     .absence-badge { background: #5a82a6; }
+    .advent-dot {
+      position: absolute; top: -3px; right: -3px; width: 8px; height: 8px;
+      background: var(--red-ink); border-radius: 50%; border: 1px solid #1e1d1a; display: none;
+    }
 
     .info-banners { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; position: relative; z-index: 1; }
 
@@ -695,6 +700,9 @@
     .advent-cell { background: #28251f; border: 1px solid #453e33; border-radius: 4px; padding: 9px 4px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; user-select: none; transition: transform 0.16s ease; }
     .advent-cell:active { transform: scale(0.95); }
     .advent-cell.today-open { background: #2e3828; border: 1.5px solid var(--gold); }
+    .advent-cell.special-dec15 { border-color: var(--red-ink); background: #332224; }
+    .advent-cell.claimed { border-color: var(--green); opacity: 0.85; }
+    .advent-cell.missed, .advent-cell.locked { opacity: 0.45; cursor: not-allowed; }
     .advent-day-num { font-size: 11.5px; font-weight: 800; color: var(--text); }
     .advent-icon { font-size: 19px; }
     .advent-sub { font-size: 9px; color: var(--hint); font-weight: 700; line-height: 1.1; }
@@ -774,7 +782,10 @@
       </div>
 
       <div class="top-actions">
-        <div class="icon-btn" id="advent-header-btn" onclick="openAdventModal()" title="Новогодний календарь">🎁</div>
+        <div class="icon-btn" id="advent-header-btn" onclick="openAdventModal()" title="Адвент-календарь">
+          🎁
+          <div id="advent-dot" class="advent-dot"></div>
+        </div>
         <div class="icon-btn" id="refresh-btn" onclick="forceReloadData()" title="Обновить расписание">⇄</div>
         <div class="icon-btn" onclick="openAnnouncements()" title="Объявления">
           🔔
@@ -793,7 +804,7 @@
         <span class="advent-open-hand" style="color: #8fd9ad;">Пройти →</span>
       </div>
       <div id="advent-quick-banner" class="banner-pill advent-banner" onclick="openAdventModal()">
-        <span id="advent-banner-text">🎄 Календарь • Открыть окно дня</span>
+        <span id="advent-banner-text">🎄 Адвент-календарь • Открыть окно дня</span>
         <span class="advent-open-hand">Открыть →</span>
       </div>
       <div class="banner-pill lesson-timer-banner">
@@ -1026,15 +1037,15 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА: КАЛЕНДАРЬ -->
+  <!-- МОДАЛКА: АДВЕНТ-КАЛЕНДАРЬ -->
   <div id="advent-modal" class="modal-overlay" onclick="closeAdventModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h3>🎄 Календарь (7–28 дек.)</h3>
+        <h3>🎄 Адвент-календарь (7–28 дек.)</h3>
         <button class="close-btn" onclick="closeAdventModal()">✕</button>
       </div>
       <div style="font-size: 12px; color: var(--hint); margin-bottom: 10px;">
-        Все темы оформления открыты в профиле — здесь праздничные карточки декабря.
+        Открывай окошко текущего дня. Все темы оформления уже доступны в профиле — начисление XP отключено.
       </div>
       <div id="advent-grid-container" class="advent-grid" style="overflow-y: auto; max-height: 60vh; padding-right: 2px;"></div>
     </div>
@@ -1265,44 +1276,45 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzoRZ_Fd9Yv2FJq79lpF4HPg-NETJm4gSCqLVxU7_6pp2CHNON2A09U1X0eYRE4cyQ5/exec';
-    const CACHE_KEY = 'diary_cached_data_v41_clean_starosta';
+    const CACHE_KEY = 'diary_cached_data_v42_full_index';
 
     const GRADE_THRESHOLDS = { 5: 4.56, 4: 3.56, 3: 2.56 };
     const TEMP_GRADES_TTL_MS = 10 * 60 * 1000;
     const HYPO_WINDOW_MS = 5 * 60 * 1000;
 
-    const CALENDAR_CARDS = [
-      { day: 7, icon: '❄️', label: 'Зима' },
-      { day: 8, icon: '⛄', label: 'Снеговик' },
-      { day: 9, icon: '🍬', label: 'Леденец' },
-      { day: 10, icon: '🎄', label: 'Ёлка' },
-      { day: 11, icon: '⭐', label: 'Звезда' },
-      { day: 12, icon: '🔔', label: 'Звонок' },
-      { day: 13, icon: '🧦', label: 'Уют' },
-      { day: 14, icon: '🕯️', label: 'Вечер' },
-      { day: 15, icon: '📓', label: 'Тетрадь' },
-      { day: 16, icon: '🍪', label: 'Перерыв' },
-      { day: 17, icon: '🛷', label: 'Спуск' },
-      { day: 18, icon: '💎', label: 'Иней' },
-      { day: 19, icon: '🧣', label: 'Тепло' },
-      { day: 20, icon: '🎆', label: 'Огни' },
-      { day: 21, icon: '🦌', label: 'Север' },
-      { day: 22, icon: '🥂', label: 'Праздник' },
-      { day: 23, icon: '🎶', label: 'Настрой' },
-      { day: 24, icon: '🌟', label: 'Сияние' },
-      { day: 25, icon: '🎅', label: 'Подарки' },
-      { day: 26, icon: '🎁', label: 'Сюрприз' },
-      { day: 27, icon: '🎊', label: 'Финал' },
-      { day: 28, icon: '⛷️', label: 'Каникулы' }
-    ];
+    const ADVENT_DAYS_CONFIG = {
+      7:  { icon: '❄️', title: 'Зимний старт' },
+      8:  { icon: '⛄', title: 'Снеговик' },
+      9:  { icon: '🍬', title: 'Карамель' },
+      10: { icon: '🎄', title: 'Ёлка' },
+      11: { icon: '⭐', title: 'Звезда' },
+      12: { icon: '🔔', title: 'Звонок' },
+      13: { icon: '🧦', title: 'Уют' },
+      14: { icon: '🕯️', title: 'Вечер' },
+      15: { icon: '📓', title: 'Тетрадь' },
+      16: { icon: '🍪', title: 'Перерыв' },
+      17: { icon: '🛷', title: 'Спуск' },
+      18: { icon: '💎', title: 'Иней' },
+      19: { icon: '🧣', title: 'Тепло' },
+      20: { icon: '🎆', title: 'Огни' },
+      21: { icon: '🦌', title: 'Север' },
+      22: { icon: '🥂', title: 'Праздник' },
+      23: { icon: '🎶', title: 'Настрой' },
+      24: { icon: '🌟', title: 'Сияние' },
+      25: { icon: '🎅', title: 'Подарки' },
+      26: { icon: '🎁', title: 'Сюрприз' },
+      27: { icon: '🎊', title: 'Финал' },
+      28: { icon: '⛷️', title: 'Каникулы' }
+    };
 
     const APP_CHANGELOG = [
       {
-        version: 'v4.1 — Профиль старосты без оценок',
+        version: 'v4.2 — Адвент-календарь, приватность и калькулятор на 10 мин',
         date: '15.12.2026',
         changes: [
-          'Убраны кнопки управления журналом и оценками из профиля старосты и карточек уроков.',
-          'Сохранён временный калькулятор оценок (10 минут хранения и 5 минут на гипотетическую оценку).'
+          'Восстановлен интерактивный Адвент-календарь (7–28 дек.) без начисления XP и без закрытых тем.',
+          'Все темы оформления и частицы открыты сразу, убраны XP, цвета ников и публичные рейтинги.',
+          'Добавлен расчёт оценок на 10 минут с 5-минутным окном для гипотетической оценки.'
         ]
       }
     ];
@@ -1400,6 +1412,113 @@
     function isStarosta() { return Boolean(currentUser && currentUser.role === 'starosta'); }
     function isManager() { return isTeacher() || isStarosta(); }
     function getGradePillClass(numAvg) { return numAvg < GRADE_THRESHOLDS[3] ? 'avg-2' : (numAvg < GRADE_THRESHOLDS[4] ? 'avg-3' : (numAvg < GRADE_THRESHOLDS[5] ? 'avg-4' : 'avg-5')); }
+
+    /* АДВЕНТ-КАЛЕНДАРЬ */
+    function getAdventOpenedSet() {
+      const uKey = currentUser ? normalizePersonName(currentUser.name) : 'guest';
+      return new Set(JSON.parse(localStorage.getItem(`diary_advent_opened_${uKey}`) || '[]'));
+    }
+
+    function saveAdventOpenedDay(dayNum) {
+      const uKey = currentUser ? normalizePersonName(currentUser.name) : 'guest';
+      const set = getAdventOpenedSet();
+      set.add(Number(dayNum));
+      localStorage.setItem(`diary_advent_opened_${uKey}`, JSON.stringify(Array.from(set)));
+    }
+
+    function getAdventTodayState() {
+      const now = new Date();
+      const isDecemberWindow = now.getMonth() === 11 && now.getDate() >= 7 && now.getDate() <= 28;
+      const isTodayOpened = isDecemberWindow && getAdventOpenedSet().has(now.getDate());
+      return { isDecemberWindow, day: now.getDate(), isTodayOpened };
+    }
+
+    function updateAdventIndicators() {
+      const state = getAdventTodayState();
+      const btn = document.getElementById('advent-header-btn');
+      const dot = document.getElementById('advent-dot');
+      const banner = document.getElementById('advent-quick-banner');
+      const bannerText = document.getElementById('advent-banner-text');
+
+      if (!state.isDecemberWindow) {
+        if (banner) banner.style.display = 'none';
+        if (dot) dot.style.display = 'none';
+        if (btn) btn.classList.remove('advent-pulse');
+        return;
+      }
+
+      if (banner) banner.style.display = 'flex';
+      if (!state.isTodayOpened) {
+        if (dot) dot.style.display = 'block';
+        if (btn) btn.classList.add('advent-pulse');
+        if (bannerText) bannerText.innerHTML = `🎄 Адвент-календарь • Открыть окно за <b>${state.day} дек.</b>`;
+      } else {
+        if (dot) dot.style.display = 'none';
+        if (btn) btn.classList.remove('advent-pulse');
+        if (bannerText) bannerText.innerHTML = `🎄 Адвент-календарь • Окно за ${state.day} дек. открыто ✓`;
+      }
+    }
+
+    function openAdventModal() {
+      renderAdventGrid();
+      document.getElementById('advent-modal').classList.add('open');
+    }
+
+    function closeAdventModal(e) {
+      if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return;
+      document.getElementById('advent-modal').classList.remove('open');
+    }
+
+    function renderAdventGrid() {
+      const grid = document.getElementById('advent-grid-container');
+      grid.innerHTML = '';
+      const now = new Date();
+      const curMonth = now.getMonth();
+      const curDay = now.getDate();
+      const openedSet = getAdventOpenedSet();
+
+      for (let d = 7; d <= 28; d++) {
+        const info = ADVENT_DAYS_CONFIG[d];
+        const isOpened = openedSet.has(d);
+        const isToday = curMonth === 11 && curDay === d;
+        const isPast = (curMonth === 11 && d < curDay) || curMonth > 11;
+
+        const cell = document.createElement('div');
+        let cls = 'advent-cell' + (d === 15 ? ' special-dec15' : '');
+        let iconHtml = info.icon;
+        let subText = info.title;
+
+        if (isOpened) {
+          cls += ' claimed';
+          iconHtml = '✅';
+          subText = 'Открыто';
+        } else if (isToday) {
+          cls += ' today-open';
+          iconHtml = '🎁';
+          subText = 'Открыть';
+        } else if (isPast) {
+          cls += ' missed';
+          iconHtml = '❄️';
+          subText = 'Прошло';
+        } else {
+          cls += ' locked';
+          iconHtml = '🔒';
+          subText = 'Скоро';
+        }
+
+        cell.className = cls;
+        cell.innerHTML = `<div class="advent-day-num">${d} дек</div><div class="advent-icon">${iconHtml}</div><div class="advent-sub">${subText}</div>`;
+        if (isToday && !isOpened) {
+          cell.onclick = () => {
+            saveAdventOpenedDay(d);
+            updateAdventIndicators();
+            renderAdventGrid();
+            showToastNotification(`🎄 Открыто окошко за ${d} декабря: <b>${info.title}</b>`);
+          };
+        }
+        grid.appendChild(cell);
+      }
+    }
 
     /* ВРЕМЕННЫЙ РАСЧЁТ ОЦЕНОК (10 МИН + 5 МИН ГИПОТЕЗА) */
     function getTempGradesKey() {
@@ -1768,20 +1887,6 @@
       else tag.innerText = '';
     }
 
-    function openAdventModal() {
-      const grid = document.getElementById('advent-grid-container');
-      grid.innerHTML = '';
-      const now = new Date(), curDay = now.getDate();
-      CALENDAR_CARDS.forEach(item => {
-        const cell = document.createElement('div');
-        cell.className = `advent-cell ${curDay === item.day ? 'today-open' : ''}`;
-        cell.innerHTML = `<div class="advent-day-num">${item.day} дек</div><div class="advent-icon">${item.icon}</div><div class="advent-sub">${item.label}</div>`;
-        grid.appendChild(cell);
-      });
-      document.getElementById('advent-modal').classList.add('open');
-    }
-    function closeAdventModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('advent-modal').classList.remove('open'); }
-
     function openChangelogModal() {
       const list = document.getElementById('changelog-list'); list.innerHTML = '';
       APP_CHANGELOG.forEach(item => {
@@ -1939,6 +2044,7 @@
       }
 
       updateSurveyBannerState();
+      updateAdventIndicators();
 
       if (String(currentUser.activ || '').trim()) { activBox.style.display = 'block'; document.getElementById('prof-activ').innerText = currentUser.activ; }
       else activBox.style.display = 'none';
@@ -2210,7 +2316,7 @@
         currentWeekIndex = todayItem && twoWeeks.indexOf(todayItem) >= 7 ? 1 : 0;
       }
 
-      applyThemeAndParticles(); checkAuth(); updateSurveyBannerState(); updateNewsBadge(); updateVacationCountdown();
+      applyThemeAndParticles(); checkAuth(); updateSurveyBannerState(); updateAdventIndicators(); updateNewsBadge(); updateVacationCountdown();
       updateBellTimer(); updateWeekButtons(); renderDaysGrid(); renderLessons();
     }
 
@@ -2423,4 +2529,4 @@
     setInterval(updateBellTimer, 30000);
   </script>
 </body>
-  </html>
+                                                                                                                                       </html>
