@@ -150,7 +150,7 @@
 
     .profile-meta { display: flex; flex-direction: column; min-width: 0; }
     .profile-name-line { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; }
-    #profile-btn-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 155px; }
+    #profile-btn-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; }
     .profile-sub-line { font-size: 11px; color: var(--hint); font-weight: 600; }
 
     .sync-status-tag { font-size: 10px; color: var(--gold); padding: 2px 5px; border-radius: 4px; white-space: nowrap; }
@@ -207,7 +207,6 @@
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Плашка школьного опроса */
     .survey-banner {
       background: linear-gradient(135deg, #27302a 0%, #202722 100%);
       border: 1px solid #4d6956;
@@ -280,20 +279,6 @@
       width: fit-content;
       max-width: 100%;
       gap: 6px;
-    }
-
-    .bday-banner {
-      background: #332226;
-      border: 1px solid #593a41;
-      color: #f5dfe3;
-      display: none;
-      width: fit-content;
-      max-width: 100%;
-    }
-    .bday-banner.today-bday {
-      background: #47272d;
-      border-color: var(--gold);
-      font-weight: 700;
     }
 
     .gold-text { font-weight: 700; color: var(--gold); }
@@ -713,7 +698,7 @@
     .teacher-action-btn:active { transform: scale(0.98); }
     .logout-btn { background: transparent; border: 1px solid var(--danger); color: var(--danger); font-weight: 700; padding: 9px; border-radius: 5px; cursor: pointer; margin-top: 12px; width: 100%; }
 
-    .news-card, .changelog-card, .note-bank-item, .shop-item-card, .tabel-row, .leaderboard-row, .absence-item-card {
+    .news-card, .changelog-card, .note-bank-item, .shop-item-card, .tabel-row, .absence-item-card {
       background: #292620;
       border: 1px solid #423b30;
       border-radius: 5px;
@@ -768,18 +753,6 @@
     .tabel-hint { font-size: 11px; color: var(--hint); }
     .grades-table-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px dashed #3d362c; }
     .grade-select { background: #1a1815; border: 1px solid #4a4236; color: var(--gold); padding: 5px 9px; border-radius: 4px; font-weight: 700; outline: none; }
-
-    .leaderboard-filter-tabs { display: flex; background: #1d1b17; border: 1px solid #3f382e; border-radius: 4px; padding: 3px; margin-bottom: 10px; gap: 4px; flex-wrap: wrap; }
-    .leaderboard-filter-tab { flex: 1; text-align: center; padding: 5px 4px; font-size: 11px; font-weight: 700; color: var(--hint); border-radius: 3px; cursor: pointer; transition: background-color 0.18s ease, color 0.18s ease; }
-    .leaderboard-filter-tab.active { background: #332d25; color: var(--gold); border: 1px solid #594f40; }
-
-    .leaderboard-row { display: flex; justify-content: space-between; align-items: center; }
-    .leaderboard-row.top-1 { border-color: var(--gold); }
-    .leader-rank { font-weight: 800; font-size: 14px; width: 26px; color: var(--gold); }
-    .leader-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-    .leader-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
-    .leader-class { font-size: 11px; color: var(--hint); }
-    .leader-score { font-size: 14px; font-weight: 800; color: var(--gold); }
 
     .subject-avg-card { display: flex; justify-content: space-between; align-items: center; background: #26231e; border: 1px solid #423b30; border-radius: 4px; padding: 9px 11px; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
     .subject-avg-card:hover { border-color: #615545; }
@@ -846,7 +819,6 @@
           <div id="advent-dot" class="advent-dot"></div>
         </div>
         <div class="icon-btn" id="refresh-btn" onclick="forceReloadData()" title="Обновить расписание">⇄</div>
-        <div class="icon-btn" onclick="openLeaderboardModal()" title="Рейтинг и Битва классов">🏆</div>
         <div class="icon-btn" onclick="openAnnouncements()" title="Объявления">
           🔔
           <div id="news-badge" class="news-badge">0</div>
@@ -864,7 +836,7 @@
         <span class="advent-open-hand" style="color: #8fd9ad;">Пройти →</span>
       </div>
       <div id="advent-quick-banner" class="banner-pill advent-banner" onclick="openAdventModal()">
-        <span id="advent-banner-text">🎄 Адвент-календарь • Подарок за 14 дек. получен ✓</span>
+        <span id="advent-banner-text">🎄 Адвент-календарь • Подарок за 15 дек. ждёт!</span>
         <span class="advent-open-hand">Открыть →</span>
       </div>
       <div class="banner-pill lesson-timer-banner">
@@ -873,9 +845,6 @@
       <div class="banner-pill vacation-banner">
         <span>❄️ До зимних каникул:</span>
         <span id="vacation-countdown" class="gold-text">считаем...</span>
-      </div>
-      <div id="bday-banner" class="banner-pill bday-banner">
-        <span id="bday-text">🎂 Дни рождения...</span>
       </div>
     </div>
 
@@ -931,12 +900,12 @@
 
         <div class="form-group">
           <label>1. Насколько часто ты пользуешься дневником? *</label>
-         <div class="survey-chips-grid" id="survey-freq-group">
-  <div class="survey-chip selected" data-val="Постоянно" onclick="selectSingleSurveyChip('survey-freq-group', this)">Постоянно</div>
-  <div class="survey-chip" data-val="1 раз в день" onclick="selectSingleSurveyChip('survey-freq-group', this)">1 раз в день</div>
-  <div class="survey-chip" data-val="3 раза в неделю" onclick="selectSingleSurveyChip('survey-freq-group', this)">3 раза в неделю</div>
-  <div class="survey-chip" data-val="Реже" onclick="selectSingleSurveyChip('survey-freq-group', this)">Реже</div>
-</div>
+          <div class="survey-chips-grid" id="survey-freq-group">
+            <div class="survey-chip selected" data-val="Постоянно" onclick="selectSingleSurveyChip('survey-freq-group', this)">Постоянно</div>
+            <div class="survey-chip" data-val="1 раз в день" onclick="selectSingleSurveyChip('survey-freq-group', this)">1 раз в день</div>
+            <div class="survey-chip" data-val="3 раза в неделю" onclick="selectSingleSurveyChip('survey-freq-group', this)">3 раза в неделю</div>
+            <div class="survey-chip" data-val="Реже" onclick="selectSingleSurveyChip('survey-freq-group', this)">Реже</div>
+          </div>
         </div>
 
         <div class="form-group">
@@ -945,7 +914,7 @@
             <div class="survey-chip selected" data-val="Расписание и замены" onclick="toggleMultiSurveyChip(this)">📅 Расписание и замены</div>
             <div class="survey-chip selected" data-val="Домашнее задание" onclick="toggleMultiSurveyChip(this)">📝 Домашнее задание</div>
             <div class="survey-chip" data-val="Оценки и прогноз N.56" onclick="toggleMultiSurveyChip(this)">📊 Оценки и прогноз</div>
-            <div class="survey-chip" data-val="Рейтинг и Магазин XP" onclick="toggleMultiSurveyChip(this)">🏆 Рейтинг и XP</div>
+            <div class="survey-chip" data-val="Магазин XP и оформление" onclick="toggleMultiSurveyChip(this)">🛒 Магазин XP</div>
             <div class="survey-chip" data-val="Объявления и отсутствия" onclick="toggleMultiSurveyChip(this)">📢 Объявления</div>
             <div class="survey-chip" data-val="Конспекты и карточки" onclick="toggleMultiSurveyChip(this)">📚 Конспекты и карточки</div>
           </div>
@@ -969,14 +938,13 @@
 
         <div class="form-group">
           <label>5. Какие мероприятия, квесты или конкурсы ты хотел(а) бы видеть в дневнике и школе?</label>
-          <textarea id="survey-events-ideas" class="note-textarea" style="height: 62px;" placeholder="Например: квизы между классами, новогодние задания, турниры..."></textarea>
+          <textarea id="survey-events-ideas" class="note-textarea" style="height: 62px;" placeholder="Например: квизы, новогодние задания, школьные турниры..."></textarea>
         </div>
 
         <div class="form-group">
           <label>6. Какие новые функции были бы интересны дальше?</label>
           <div class="survey-chips-grid" id="survey-extra-group">
             <div class="survey-chip" data-val="Серии дней без двоек" onclick="toggleMultiSurveyChip(this)">🔥 Серии без двоек</div>
-            <div class="survey-chip" data-val="Битва рядов в классе" onclick="toggleMultiSurveyChip(this)">⚔️ Битва рядов</div>
             <div class="survey-chip" data-val="Таймер Помодоро за XP" onclick="toggleMultiSurveyChip(this)">⏱️ Таймер Помодоро</div>
             <div class="survey-chip" data-val="Ачивки в профиле" onclick="toggleMultiSurveyChip(this)">🏅 Ачивки</div>
           </div>
@@ -988,6 +956,26 @@
         </label>
 
         <button type="submit" id="survey-submit-btn" class="submit-btn">Отправить ответы в таблицу</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА: МАССОВЫЙ ИМПОРТ ОЦЕНОК ТЕКСТОМ -->
+  <div id="bulk-grades-modal" class="modal-overlay" onclick="closeBulkGradesModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>📥 Импорт оценок текстом</h3>
+        <button class="close-btn" onclick="closeBulkGradesModal()">✕</button>
+      </div>
+      <form onsubmit="submitBulkGrades(event)" style="overflow-y: auto; max-height: 68vh; padding-right: 2px;">
+        <div style="font-size: 11.5px; color: var(--hint); margin-bottom: 8px; line-height: 1.4;">
+          Укажи предмет, дату и вес в первой строке, а ниже список <b>Ученик: Оценка</b> (поддерживаются 2–5 и Н).
+        </div>
+        <div class="form-group">
+          <label>Текст с оценками</label>
+          <textarea id="bulk-grades-text" class="note-textarea" style="height: 170px;" required placeholder="Предмет: Алгебра | Дата: 15.12.2026 | Вес: 5&#10;Жуков Егор: 5&#10;Юрков Максим: 5&#10;Александрова Виктория: 4"></textarea>
+        </div>
+        <button type="submit" id="bulk-grades-btn" class="submit-btn">Загрузить в журнал</button>
       </form>
     </div>
   </div>
@@ -1053,7 +1041,7 @@
         <button class="close-btn" onclick="closeAdventModal()">✕</button>
       </div>
       <div style="font-size: 12px; color: var(--hint); margin-bottom: 10px;">
-        Заходи каждый день до каникул и забирай подарки! <b style="color: var(--gold);">15 декабря</b> — главная награда: тема <b>«🎄 Тёплый крафт»</b>!
+        Заходи каждый день до каникул и забирай подарки! <b style="color: var(--gold);">15 декабря</b> — главная награда: тема <b>«🎄 Хвойный переплёт»</b>!
       </div>
       <div id="advent-grid-container" class="advent-grid" style="overflow-y: auto; max-height: 60vh; padding-right: 2px;"></div>
     </div>
@@ -1123,6 +1111,7 @@
         </div>
 
         <div id="manager-actions-section" style="display: none;">
+          <button class="teacher-action-btn" onclick="closeProfileModal(); openBulkGradesModal();">📥 Импорт оценок текстом</button>
           <button class="teacher-action-btn" onclick="closeProfileModal(); openDirectGradeBookModal();">📊 Прямой журнал (любая дата)</button>
           <button class="teacher-action-btn" onclick="closeProfileModal(); openAddLessonModal();">➕ Добавить урок / замену</button>
           <button class="teacher-action-btn" onclick="closeProfileModal(); openTeacherAnnouncementModal();">📢 Создать объявление</button>
@@ -1133,7 +1122,7 @@
 
         <div id="student-grades-section" style="display: none;">
           <div class="detail-item" style="border-color: var(--gold);">
-            <div class="detail-label">🏆 Мои баллы (Рейтинг / Баланс магазина):</div>
+            <div class="detail-label">⭐ Мои личные баллы (видите только вы):</div>
             <div id="prof-total-xp" class="detail-val gold-text" style="font-size: 17px;">0 XP</div>
           </div>
           <div class="detail-item">
@@ -1162,14 +1151,14 @@
       <div class="modal-header"><h3>🛒 Магазин XP</h3><button class="close-btn" onclick="closeShopModal()">✕</button></div>
       <div class="shop-balance-banner">
         <div><div style="font-size: 11px; color: var(--hint);">Доступно для покупок:</div><div id="shop-balance-val" class="gold-text" style="font-size: 18px;">0 XP</div></div>
-        <div style="font-size: 11px; color: var(--hint); text-align: right; max-width: 170px;">Покупки не понижают место в рейтинге!</div>
+        <div style="font-size: 11px; color: var(--hint); text-align: right; max-width: 170px;">Личный баланс виден только вам!</div>
       </div>
       <div style="overflow-y: auto; max-height: 58vh; padding-right: 2px;">
         <div class="detail-label" style="margin-bottom: 6px;">🔥 Лимитированный эксклюзив (1 месяц)</div>
         <div id="shop-exclusive-list"></div>
         <div class="detail-label" style="margin: 12px 0 6px 0;">🎨 Оттенки тетради</div>
         <div id="shop-themes-list"></div>
-        <div class="detail-label" style="margin: 12px 0 6px 0;">✨ Цвет имени в рейтинге</div>
+        <div class="detail-label" style="margin: 12px 0 6px 0;">✨ Цвет имени в профиле</div>
         <div id="shop-colors-list"></div>
       </div>
     </div>
@@ -1313,19 +1302,6 @@
     </div>
   </div>
 
-  <div id="leaderboard-modal" class="modal-overlay" onclick="closeLeaderboardModal(event)">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>🏆 Рейтинг и Битва классов</h3><button class="close-btn" onclick="closeLeaderboardModal()">✕</button></div>
-      <div id="lb-subtitle" style="font-size: 12px; color: var(--hint); margin-bottom: 10px;">Баллы = Оценка × Вес</div>
-      <div class="leaderboard-filter-tabs">
-        <div id="lb-tab-all" class="leaderboard-filter-tab active" onclick="setLeaderboardFilter('all')">Топ школы</div>
-        <div id="lb-tab-my" class="leaderboard-filter-tab" onclick="setLeaderboardFilter('my')">Мой класс</div>
-        <div id="lb-tab-classes" class="leaderboard-filter-tab" onclick="setLeaderboardFilter('classes')">⚔️ Классы</div>
-      </div>
-      <div id="leaderboard-list" style="overflow-y: auto; max-height: 50vh;"></div>
-    </div>
-  </div>
-
   <div id="lesson-modal" class="modal-overlay" onclick="closeLessonModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-header"><h3 id="modal-subject-title">Урок</h3><button class="close-btn" onclick="closeLessonModal()">✕</button></div>
@@ -1422,7 +1398,7 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzoRZ_Fd9Yv2FJq79lpF4HPg-NETJm4gSCqLVxU7_6pp2CHNON2A09U1X0eYRE4cyQ5/exec';
     const EVENT_CREATOR_LOGIN = 'yurkov998';
     const DEV_FULL_NAME = 'Юрков Максим';
-    const CACHE_KEY = 'diary_cached_data_v38_survey';
+    const CACHE_KEY = 'diary_cached_data_v39_private_xp';
 
     const GRADE_THRESHOLDS = { 5: 4.56, 4: 3.56, 3: 2.56 };
 
@@ -1435,7 +1411,7 @@
       12: { icon: '🔔', title: '+20 XP', xp: 20 },
       13: { icon: '🧦', title: '+30 XP', xp: 30 },
       14: { icon: '🕯️', title: '+25 XP', xp: 25 },
-      15: { icon: '👑', title: 'Тема «Эспрессо»', xp: 30, theme: 'new_year', bg: '🎄,🎁,✨,❄️' },
+      15: { icon: '👑', title: 'Хвойный переплёт', xp: 30, theme: 'new_year', bg: '🎄,🎁,✨,❄️' },
       16: { icon: '🍪', title: '+20 XP', xp: 20 },
       17: { icon: '🛷', title: '+25 XP', xp: 25 },
       18: { icon: '💎', title: 'Ник «Лёд»', xp: 15, color: 'color_ice' },
@@ -1453,12 +1429,12 @@
 
     const APP_CHANGELOG = [
       {
-        version: 'v3.8 — Школьный опрос развития дневника',
-        date: '14.12.2026',
+        version: 'v3.9 — Приватный режим и опрос школы',
+        date: '15.12.2026',
         changes: [
-          'Добавлен встроенный опрос с автоподстановкой ФИ и класса из профиля.',
-          'Добавлен пункт согласия на обработку ответов для демонстрации администрации школы.',
-          'Все ответы автоматически собираются на отдельный лист «Опрос» в Google Таблице.'
+          'Убран публичный рейтинг учеников и блок ближайших дней рождения — личные баллы XP теперь видит только владелец профиля.',
+          'Добавлен массовый импорт оценок текстом для старост и учителей.',
+          'Обновлены варианты частоты в школьном опросе (Постоянно / 1 раз в день / 3 раза в неделю / Реже).'
         ]
       }
     ];
@@ -1571,10 +1547,10 @@
     };
 
     const NAME_COLORS_SHOP = [
-      { id: 'color_cyber', name: '⚡ Чернильный неон', desc: 'Голубой акцент в рейтинге', price: 100, cssClass: 'name-color-cyber' },
+      { id: 'color_cyber', name: '⚡ Чернильный неон', desc: 'Голубой акцент имени в профиле', price: 100, cssClass: 'name-color-cyber' },
       { id: 'color_fire',  name: '🔥 Медные чернила', desc: 'Тёплый медный оттенок имени', price: 150, cssClass: 'name-color-fire' },
-      { id: 'color_gold',  name: '👑 Золотое тиснение', desc: 'Золотой ник в рейтинге', price: 200, cssClass: 'name-color-gold' },
-      { id: 'color_rgb',   name: '🌈 Радужные чернила', desc: 'Многоцветный перелив', price: 300, cssClass: 'name-color-rgb' }
+      { id: 'color_gold',  name: '👑 Золотое тиснение', desc: 'Золотой ник в профиле', price: 200, cssClass: 'name-color-gold' },
+      { id: 'color_rgb',   name: '🌈 Радужные чернила', desc: 'Многоцветный перелив в профиле', price: 300, cssClass: 'name-color-rgb' }
     ];
 
     const EXTRA_NAME_COLORS = {
@@ -1600,10 +1576,10 @@
 
     const VACATION_DATE = new Date(2026, 11, 28);
 
-    let allItems = [], allNews = [], allDuty = [], allBirthdays = [], allStudents = [], allGrades = [], allAbsences = [], allEvents = [], allPurchases = [];
-    let globalTop50 = [], globalClassBattle = [], allSchoolClasses = [];
+    let allItems = [], allNews = [], allDuty = [], allStudents = [], allGrades = [], allAbsences = [], allEvents = [], allPurchases = [];
+    let allSchoolClasses = [];
     let twoWeeks = [], currentWeekIndex = 0, selectedDateInfo = null, currentRenderedDayLessons = [];
-    let currentEditingLessonKey = null, currentTeacherLessonItem = null, currentLeaderboardMode = 'all';
+    let currentEditingLessonKey = null, currentTeacherLessonItem = null;
     let activeCalcSubject = '', activeCalcRealGrades = [], activeCalcSimGrades = [], selectedSimGradeVal = 5, selectedFeedbackRating = 5;
     let activeBankSubject = '', activeFlashSubject = '', flashcardsList = [], flashIndex = 0, flashShowingBack = false;
 
@@ -1695,7 +1671,7 @@
       }
 
       const freqChip = document.querySelector('#survey-freq-group .survey-chip.selected');
-      const frequency = freqChip ? freqChip.getAttribute('data-val') : 'Ежедневно';
+      const frequency = freqChip ? freqChip.getAttribute('data-val') : 'Постоянно';
 
       const importantFeatures = Array.from(document.querySelectorAll('#survey-features-group .survey-chip.selected'))
         .map(c => c.getAttribute('data-val'))
@@ -1752,6 +1728,51 @@
       } catch (err) {
         alert('Ошибка сети при отправке опроса');
         btn.innerText = 'Отправить ответы в таблицу';
+        btn.disabled = false;
+      }
+    }
+
+    /* МАССОВЫЙ ИМПОРТ ОЦЕНОК ТЕКСТОМ */
+    function openBulkGradesModal() {
+      document.getElementById('bulk-grades-modal').classList.add('open');
+    }
+
+    function closeBulkGradesModal(e) {
+      if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return;
+      document.getElementById('bulk-grades-modal').classList.remove('open');
+    }
+
+    async function submitBulkGrades(e) {
+      e.preventDefault();
+      const rawText = document.getElementById('bulk-grades-text').value.trim();
+      if (!rawText) return;
+      const btn = document.getElementById('bulk-grades-btn');
+      btn.innerText = 'Загрузка...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'bulkImportGrades',
+            auth: savedAuth,
+            className: normalizeClassStr(currentUser ? currentUser.className : '8А'),
+            rawText
+          })
+        });
+        const respData = await res.json();
+        if (respData.status === 'success') {
+          showToastNotification(`📥 Обработано оценок: <b>${respData.savedCount || 0}</b>`);
+          document.getElementById('bulk-grades-text').value = '';
+          document.getElementById('bulk-grades-modal').classList.remove('open');
+          await loadData(true);
+        } else {
+          alert(respData.message || 'Ошибка при импорте');
+        }
+      } catch (err) {
+        alert('Ошибка сети при импорте');
+      } finally {
+        btn.innerText = 'Загрузить в журнал';
         btn.disabled = false;
       }
     }
@@ -2373,6 +2394,7 @@
       if (eventsBtn) eventsBtn.style.display = isAdminCreator() ? 'flex' : 'none';
 
       const shopState = getMyShopState();
+      const myColorClass = getNameColorCssClass(shopState.activeColorId, currentUser.name);
 
       if (currentUser.role === 'teacher') {
         btnText.innerText = currentUser.name;
@@ -2394,7 +2416,7 @@
         subLine.innerText = `${currentUser.className || '8А'} • ${shopState.earnedXP} XP`;
 
         document.getElementById('prof-type-label').innerText = isAdminCreator() ? '👑 Создатель дневника • Староста' : (isSt ? '⭐ Староста класса' : 'Ученик');
-        document.getElementById('prof-name').innerHTML = isAdminCreator() ? `<span class="name-color-dev">${currentUser.name}</span>` : currentUser.name;
+        document.getElementById('prof-name').innerHTML = myColorClass ? `<span class="${myColorClass}">${currentUser.name}</span>` : currentUser.name;
         document.getElementById('prof-class').innerText = currentUser.className;
         document.getElementById('prof-extra-label').innerText = 'Группа по английскому';
         document.getElementById('prof-extra-val').innerText = `${currentUser.group} группа (${currentUser.gender === 'м' ? 'Юноши' : 'Девушки'})`;
@@ -2547,71 +2569,6 @@
     }
     function closeTeacherAbsencesModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('teacher-absences-modal').classList.remove('open'); }
 
-    function setLeaderboardFilter(mode) {
-      currentLeaderboardMode = mode;
-      ['all', 'my', 'classes'].forEach(m => { const el = document.getElementById(`lb-tab-${m}`); if (el) el.className = `leaderboard-filter-tab ${mode === m ? 'active' : ''}`; });
-      renderLeaderboard();
-    }
-    function openLeaderboardModal() {
-      document.getElementById('lb-tab-my').innerText = (currentUser && currentUser.className) ? currentUser.className : 'Мой класс';
-      setLeaderboardFilter(currentLeaderboardMode);
-      document.getElementById('leaderboard-modal').classList.add('open');
-    }
-    function closeLeaderboardModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('leaderboard-modal').classList.remove('open'); }
-
-    function renderLeaderboard() {
-      const listEl = document.getElementById('leaderboard-list'); listEl.innerHTML = '';
-      const myClass = normalizeClassStr(currentUser ? currentUser.className : ''), myShopState = getMyShopState();
-
-      if (currentLeaderboardMode === 'classes') {
-        globalClassBattle.forEach((cls, idx) => {
-          const scoreVal = safeNum(cls.totalScore, 0);
-          const row = document.createElement('div'); row.className = `leaderboard-row ${idx === 0 && scoreVal > 0 ? 'top-1' : ''}`;
-          row.innerHTML = `<div class="leader-rank">${idx + 1}</div><div class="leader-info"><span class="leader-name">${cls.className} класс</span><span class="leader-class">Учеников: ${cls.studentCount}</span></div><div class="leader-score">${scoreVal} XP</div>`;
-          listEl.appendChild(row);
-        });
-        return;
-      }
-
-      if (currentLeaderboardMode === 'my') {
-        const classScores = {};
-        allStudents.forEach(st => {
-          const rawName = String(st['Имя'] || st['ФИО'] || '').trim();
-          if (!rawName || rawName.length < 3) return;
-          const isMe = currentUser && isSamePerson(rawName, currentUser.name);
-          const colorId = isMe ? myShopState.activeColorId : (st['ЦветИмени'] || '');
-          classScores[normalizePersonName(rawName)] = { name: rawName, className: myClass || '—', score: 0, colorClass: getNameColorCssClass(colorId, rawName) };
-        });
-        allGrades.forEach(g => {
-          const gradeVal = parseGradeNumeric(g['Оценка'] || '');
-          const weight = safeNum(g['Вес'], 5);
-          if (gradeVal === null || weight <= 0) return;
-          const add = Math.round(gradeVal * weight);
-          for (const k in classScores) { if (isSamePerson(classScores[k].name, g['Ученик'] || '')) { classScores[k].score += add; break; } }
-        });
-        allPurchases.forEach(p => {
-          const id = String(p['Товар'] || ''), price = safeNum(p['Цена'], 0);
-          if (id.startsWith('advent_') && price < 0) { for (const k in classScores) { if (isSamePerson(classScores[k].name, p['Ученик'] || '')) { classScores[k].score += Math.abs(price); break; } } }
-        });
-        Object.values(classScores).sort((a, b) => safeNum(b.score, 0) - safeNum(a.score, 0)).forEach((leader, idx) => {
-          const scoreVal = safeNum(leader.score, 0);
-          const row = document.createElement('div'); row.className = `leaderboard-row ${idx === 0 && scoreVal > 0 ? 'top-1' : ''}`;
-          row.innerHTML = `<div class="leader-rank">${idx + 1}</div><div class="leader-info"><span class="leader-name ${leader.colorClass}">${leader.name}</span><span class="leader-class">${leader.className} класс</span></div><div class="leader-score">${scoreVal} XP</div>`;
-          listEl.appendChild(row);
-        });
-        return;
-      }
-
-      globalTop50.forEach((leader, idx) => {
-        const isMe = currentUser && isSamePerson(leader.name, currentUser.name) && leader.className === myClass;
-        const colorId = isMe ? myShopState.activeColorId : (leader.nameColor || '');
-        const scoreVal = safeNum(leader.score, 0);
-        const row = document.createElement('div'); row.className = `leaderboard-row ${idx === 0 && scoreVal > 0 ? 'top-1' : ''}`;
-        row.innerHTML = `<div class="leader-rank">${idx + 1}</div><div class="leader-info"><span class="leader-name ${getNameColorCssClass(colorId, leader.name)}">${leader.name}</span><span class="leader-class">${leader.className} класс</span></div><div class="leader-score">${scoreVal} XP</div>`;
-        listEl.appendChild(row);
-      });
-    }
-
     function checkAuth() {
       if (!currentUser || !savedAuth) {
         currentUser = null; savedAuth = null;
@@ -2739,26 +2696,6 @@
       else counterEl.innerText = `Каникулы идут! ⛷️`;
     }
 
-    function checkBirthdays() {
-      const banner = document.getElementById('bday-banner'), textEl = document.getElementById('bday-text');
-      const list = allBirthdays.filter(b => matchesCurrentClass(b, false));
-      if (!list.length) { banner.style.display = 'none'; return; }
-      const now = new Date(), todayZero = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const parsed = list.map(b => {
-        const ddmm = normalizeDateToDDMM(cleanDateStr(b['Дата'] || '')), parts = ddmm.split('.');
-        let daysUntil = 9999;
-        if (parts.length === 2) {
-          let nextB = new Date(todayZero.getFullYear(), Number(parts[1]) - 1, Number(parts[0]));
-          if (nextB < todayZero) nextB = new Date(todayZero.getFullYear() + 1, Number(parts[1]) - 1, Number(parts[0]));
-          daysUntil = Math.round((nextB - todayZero) / 86400000);
-        }
-        return { name: b['Имя'] || 'Ученик', displayDate: ddmm, daysUntil };
-      }).sort((a, b) => a.daysUntil - b.daysUntil);
-      banner.style.display = 'flex';
-      const nearest = parsed[0];
-      textEl.innerHTML = nearest.daysUntil === 0 ? `🎉 Сегодня ДР у: <b>${nearest.name}</b>! 🎂` : `🎂 Ближайший ДР (${currentUser ? currentUser.className : '8А'}): <b>${nearest.name}</b> (${nearest.displayDate})`;
-    }
-
     function generate14Days() {
       const now = new Date(), day = now.getDay(), diff = day === 0 ? -6 : 1 - day;
       const monday = new Date(now); monday.setDate(now.getDate() + diff); monday.setHours(0, 0, 0, 0);
@@ -2771,14 +2708,14 @@
     }
 
     function syncSnapshotFromMemory() {
-      saveLocalSnapshot({ schedule: allItems, announcements: allNews, duty: allDuty, birthdays: allBirthdays, students: allStudents, grades: allGrades, absences: allAbsences, events: allEvents, purchases: allPurchases, globalTop50, globalClassBattle, allClasses: allSchoolClasses });
+      saveLocalSnapshot({ schedule: allItems, announcements: allNews, duty: allDuty, students: allStudents, grades: allGrades, absences: allAbsences, events: allEvents, purchases: allPurchases, allClasses: allSchoolClasses });
     }
 
     function applyDataToApp(data) {
       if (!data || typeof data !== 'object') return;
-      allItems = data.schedule || []; allNews = data.announcements || []; allDuty = data.duty || []; allBirthdays = data.birthdays || [];
+      allItems = data.schedule || []; allNews = data.announcements || []; allDuty = data.duty || [];
       allStudents = data.students || []; allGrades = data.grades || []; allAbsences = data.absences || []; allEvents = data.events || [];
-      allPurchases = data.purchases || []; globalTop50 = data.globalTop50 || []; globalClassBattle = data.globalClassBattle || []; allSchoolClasses = data.allClasses || [];
+      allPurchases = data.purchases || []; allSchoolClasses = data.allClasses || [];
 
       if (currentUser && allStudents.length) {
         const fresh = allStudents.find(s => isSamePerson(s['Имя'] || s['ФИО'] || '', currentUser.name));
@@ -2799,7 +2736,7 @@
       }
 
       applyThemeAndParticles(); checkAuth(); updateSurveyBannerState(); updateAdventIndicators(); updateNewsBadge(); updateVacationCountdown();
-      checkBirthdays(); renderActiveEventsBanners(); updateBellTimer(); updateWeekButtons(); renderDaysGrid(); renderLessons();
+      renderActiveEventsBanners(); updateBellTimer(); updateWeekButtons(); renderDaysGrid(); renderLessons();
     }
 
     async function loadData(force = false) {
@@ -3071,4 +3008,4 @@
     setInterval(updateBellTimer, 30000);
   </script>
 </body>
-</html>
+  </html>
