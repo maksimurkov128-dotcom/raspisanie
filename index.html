@@ -173,7 +173,6 @@
     }
     .icon-btn:hover { border-color: #7a6b55; }
     .icon-btn:active { transform: translateY(2px) scale(0.95); }
-    .icon-btn.advent-pulse { border-color: var(--gold); box-shadow: 0 0 10px var(--gold-glow); }
 
     .spin-anim { animation: spin 0.7s linear infinite; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
@@ -185,10 +184,6 @@
       border: 1px solid #1e1d1a; display: none;
     }
     .absence-badge { background: #5a82a6; }
-    .advent-dot {
-      position: absolute; top: -3px; right: -3px; width: 8px; height: 8px;
-      background: var(--red-ink); border-radius: 50%; border: 1px solid #1e1d1a; display: none;
-    }
 
     .info-banners { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; position: relative; z-index: 1; }
 
@@ -700,14 +695,10 @@
     .advent-cell { background: #28251f; border: 1px solid #453e33; border-radius: 4px; padding: 9px 4px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; user-select: none; transition: transform 0.16s ease; }
     .advent-cell:active { transform: scale(0.95); }
     .advent-cell.today-open { background: #2e3828; border: 1.5px solid var(--gold); }
-    .advent-cell.special-dec15 { border-color: var(--red-ink); background: #332224; }
-    .advent-cell.claimed { border-color: var(--green); opacity: 0.85; }
-    .advent-cell.missed, .advent-cell.locked { opacity: 0.45; cursor: not-allowed; }
     .advent-day-num { font-size: 11.5px; font-weight: 800; color: var(--text); }
     .advent-icon { font-size: 19px; }
     .advent-sub { font-size: 9px; color: var(--hint); font-weight: 700; line-height: 1.1; }
 
-    .grades-table-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px dashed #3d362c; }
     .grade-select { background: #1a1815; border: 1px solid #4a4236; color: var(--gold); padding: 5px 9px; border-radius: 4px; font-weight: 700; outline: none; }
 
     .avg-pill { font-size: 13.5px; font-weight: 800; padding: 4px 10px; border-radius: 4px; }
@@ -736,6 +727,10 @@
       margin-top: 10px;
       margin-bottom: 10px;
     }
+
+    .sim-g-btn { flex: 1; padding: 7px 0; background: #1d1b17; border: 1px solid #453e34; color: var(--text); font-weight: 700; border-radius: 4px; cursor: pointer; transition: transform 0.14s ease, background-color 0.18s ease; }
+    .sim-g-btn:active { transform: scale(0.94); }
+    .sim-g-btn.selected { background: var(--gold); border-color: var(--gold); color: var(--btn-text); }
 
     .absence-item-card { border-left: 3px solid #6b9ac4; }
     .absence-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
@@ -978,23 +973,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА: МАССОВЫЙ ИМПОРТ ОЦЕНОК ТЕКСТОМ -->
-  <div id="bulk-grades-modal" class="modal-overlay" onclick="closeBulkGradesModal(event)">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header">
-        <h3>📥 Импорт оценок текстом</h3>
-        <button class="close-btn" onclick="closeBulkGradesModal()">✕</button>
-      </div>
-      <form onsubmit="submitBulkGrades(event)" style="overflow-y: auto; max-height: 68vh; padding-right: 2px;">
-        <div class="form-group">
-          <label>Текст с оценками</label>
-          <textarea id="bulk-grades-text" class="note-textarea" style="height: 170px;" required placeholder="Предмет: Алгебра | Дата: 15.12.2026 | Вес: 5&#10;Жуков Егор: 5&#10;Юрков Максим: 5"></textarea>
-        </div>
-        <button type="submit" id="bulk-grades-btn" class="submit-btn">Загрузить в журнал</button>
-      </form>
-    </div>
-  </div>
-
   <!-- МОДАЛКА: БАНК КОНСПЕКТОВ -->
   <div id="notes-bank-modal" class="modal-overlay" onclick="closeNotesBankModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
@@ -1048,7 +1026,7 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА: КАЛЕНДАРЬ (БЕЗ XP) -->
+  <!-- МОДАЛКА: КАЛЕНДАРЬ -->
   <div id="advent-modal" class="modal-overlay" onclick="closeAdventModal(event)">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -1056,7 +1034,7 @@
         <button class="close-btn" onclick="closeAdventModal()">✕</button>
       </div>
       <div style="font-size: 12px; color: var(--hint); margin-bottom: 10px;">
-        Все темы оформления уже открыты в профиле — здесь просто праздничные карточки декабря.
+        Все темы оформления открыты в профиле — здесь праздничные карточки декабря.
       </div>
       <div id="advent-grid-container" class="advent-grid" style="overflow-y: auto; max-height: 60vh; padding-right: 2px;"></div>
     </div>
@@ -1121,8 +1099,6 @@
         </div>
 
         <div id="manager-actions-section" style="display: none;">
-          <button class="teacher-action-btn" onclick="closeProfileModal(); openBulkGradesModal();">📥 Импорт оценок текстом</button>
-          <button class="teacher-action-btn" onclick="closeProfileModal(); openDirectGradeBookModal();">📊 Прямой журнал (любая дата)</button>
           <button class="teacher-action-btn" onclick="closeProfileModal(); openAddLessonModal();">➕ Добавить урок / замену</button>
           <button class="teacher-action-btn" onclick="closeProfileModal(); openTeacherAnnouncementModal();">📢 Создать объявление</button>
           <button class="teacher-action-btn" onclick="closeProfileModal(); openTeacherDutyModal();">🧹 Назначить дежурных</button>
@@ -1261,34 +1237,8 @@
         </div>
         <div class="form-group"><label>Тип урока</label><select id="t-edit-type" class="form-input"><option value="">Обычный урок</option><option value="К/Р">К/Р</option><option value="П/Р">П/Р</option><option value="С/Р">С/Р</option><option value="Тест">Тест</option></select></div>
         <button type="submit" id="t-edit-save-btn" class="submit-btn">Сохранить изменения</button>
-        <button type="button" class="secondary-btn" onclick="openGradeBookModal()">📊 Выставить оценки</button>
         <button type="button" id="t-edit-del-btn" class="danger-btn" onclick="deleteCurrentLesson()">🗑️ Убрать урок</button>
       </form>
-    </div>
-  </div>
-
-  <div id="direct-grades-modal" class="modal-overlay" onclick="closeDirectGradeBookModal(event)">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>📊 Прямой журнал</h3><button class="close-btn" onclick="closeDirectGradeBookModal()">✕</button></div>
-      <div style="overflow-y: auto; max-height: 68vh; padding-right: 2px;">
-        <div style="display: flex; gap: 8px;">
-          <div class="form-group" style="flex: 1;"><label>Дата</label><input type="date" id="dg-date-picker" class="form-input" onchange="loadExistingDirectGrades()"></div>
-          <div class="form-group" style="flex: 1;"><label>Вес</label><select id="dg-weight-select" class="form-input"><option value="3">Вес 3</option><option value="5" selected>Вес 5</option><option value="7">Вес 7</option><option value="10">Вес 10</option></select></div>
-        </div>
-        <div class="form-group"><label>Предмет</label><input type="text" id="dg-subject-input" list="dg-subjects-datalist" class="form-input" oninput="loadExistingDirectGrades()" required><datalist id="dg-subjects-datalist"></datalist></div>
-        <div id="dg-students-list" style="margin-bottom: 12px;"></div>
-        <button type="button" class="submit-btn" id="dg-save-btn" onclick="submitDirectGrades()">Сохранить оценки</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="grades-modal" class="modal-overlay" onclick="closeGradeBookModal(event)">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header"><h3>📊 Журнал оценок</h3><button class="close-btn" onclick="closeGradeBookModal()">✕</button></div>
-      <div id="grades-lesson-header" style="font-size: 13px; color: var(--hint); margin-bottom: 10px;">—</div>
-      <div class="form-group"><label>Вес</label><select id="grade-weight-select" class="form-input"><option value="3">Вес 3</option><option value="5" selected>Вес 5</option><option value="7">Вес 7</option><option value="10">Вес 10</option></select></div>
-      <div id="grades-students-list" style="overflow-y: auto; max-height: 45vh; margin-bottom: 12px;"></div>
-      <button type="button" class="submit-btn" id="save-grades-btn" onclick="submitGrades()">Сохранить оценки</button>
     </div>
   </div>
 
@@ -1315,7 +1265,7 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzoRZ_Fd9Yv2FJq79lpF4HPg-NETJm4gSCqLVxU7_6pp2CHNON2A09U1X0eYRE4cyQ5/exec';
-    const CACHE_KEY = 'diary_cached_data_v40_no_xp_temp_calc';
+    const CACHE_KEY = 'diary_cached_data_v41_clean_starosta';
 
     const GRADE_THRESHOLDS = { 5: 4.56, 4: 3.56, 3: 2.56 };
     const TEMP_GRADES_TTL_MS = 10 * 60 * 1000;
@@ -1348,11 +1298,11 @@
 
     const APP_CHANGELOG = [
       {
-        version: 'v4.0 — Без XP, все темы открыты и временный расчёт оценок',
+        version: 'v4.1 — Профиль старосты без оценок',
         date: '15.12.2026',
         changes: [
-          'Полностью убраны XP, цвета ников и продажа — все темы доступны сразу в профиле.',
-          'Добавлен расчёт оценок с хранением 10 минут и окном 5 минут для гипотетической оценки.'
+          'Убраны кнопки управления журналом и оценками из профиля старосты и карточек уроков.',
+          'Сохранён временный калькулятор оценок (10 минут хранения и 5 минут на гипотетическую оценку).'
         ]
       }
     ];
@@ -1427,7 +1377,7 @@
 
     const VACATION_DATE = new Date(2026, 11, 28);
 
-    let allItems = [], allNews = [], allDuty = [], allStudents = [], allGrades = [], allAbsences = [], allSchoolClasses = [];
+    let allItems = [], allNews = [], allDuty = [], allStudents = [], allAbsences = [], allSchoolClasses = [];
     let twoWeeks = [], currentWeekIndex = 0, selectedDateInfo = null, currentRenderedDayLessons = [];
     let currentEditingLessonKey = null, currentTeacherLessonItem = null;
     let selectedFeedbackRating = 5, activeBankSubject = '', activeFlashSubject = '', flashcardsList = [], flashIndex = 0, flashShowingBack = false;
@@ -1709,44 +1659,6 @@
       }
     }
 
-    /* МАССОВЫЙ ИМПОРТ */
-    function openBulkGradesModal() { document.getElementById('bulk-grades-modal').classList.add('open'); }
-    function closeBulkGradesModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('bulk-grades-modal').classList.remove('open'); }
-
-    async function submitBulkGrades(e) {
-      e.preventDefault();
-      const rawText = document.getElementById('bulk-grades-text').value.trim();
-      if (!rawText) return;
-      const btn = document.getElementById('bulk-grades-btn');
-      btn.innerText = 'Загрузка...';
-      btn.disabled = true;
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'bulkImportGrades',
-            auth: savedAuth,
-            className: normalizeClassStr(currentUser ? currentUser.className : '8А'),
-            rawText
-          })
-        });
-        const respData = await res.json();
-        if (respData.status === 'success') {
-          showToastNotification(`📥 Обработано оценок: <b>${respData.savedCount || 0}</b>`);
-          document.getElementById('bulk-grades-text').value = '';
-          closeBulkGradesModal();
-          await loadData(true);
-        } else {
-          alert(respData.message || 'Ошибка при импорте');
-        }
-      } catch (err) {
-        alert('Ошибка сети при импорте');
-      } finally {
-        btn.innerText = 'Загрузить в журнал';
-        btn.disabled = false;
-      }
-    }
-
     /* БАНК КОНСПЕКТОВ */
     function getBankStorageKey(subj) {
       const cls = normalizeClassStr(currentUser && currentUser.className ? currentUser.className : '8А');
@@ -1881,7 +1793,6 @@
     }
     function closeChangelogModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('changelog-modal').classList.remove('open'); }
 
-    /* ВСЕ ТЕМЫ И ЧАСТИЦЫ В СВОБОДНОМ ДОСТУПЕ */
     function applyThemeAndParticles() {
       const themeObj = THEMES_REGISTRY[selectedThemeId] || THEMES_REGISTRY.default;
       const root = document.documentElement;
@@ -2273,13 +2184,13 @@
     }
 
     function syncSnapshotFromMemory() {
-      saveLocalSnapshot({ schedule: allItems, announcements: allNews, duty: allDuty, students: allStudents, grades: allGrades, absences: allAbsences, allClasses: allSchoolClasses });
+      saveLocalSnapshot({ schedule: allItems, announcements: allNews, duty: allDuty, students: allStudents, absences: allAbsences, allClasses: allSchoolClasses });
     }
 
     function applyDataToApp(data) {
       if (!data || typeof data !== 'object') return;
       allItems = data.schedule || []; allNews = data.announcements || []; allDuty = data.duty || [];
-      allStudents = data.students || []; allGrades = data.grades || []; allAbsences = data.absences || []; allSchoolClasses = data.allClasses || [];
+      allStudents = data.students || []; allAbsences = data.absences || []; allSchoolClasses = data.allClasses || [];
 
       if (currentUser && allStudents.length) {
         const fresh = allStudents.find(s => isSamePerson(s['Имя'] || s['ФИО'] || '', currentUser.name));
@@ -2388,66 +2299,6 @@
         Object.assign(currentTeacherLessonItem, { 'Предмет': payload.newSubject, 'Кабинет': payload.room, 'Тема': payload.topic, 'Задание': payload.homework, 'Тип': payload.type });
         syncSnapshotFromMemory(); btn.innerText = 'Сохранено! ✓'; setTimeout(() => { closeTeacherEditModal(); btn.innerText = 'Сохранить изменения'; btn.disabled = false; renderLessons(); }, 700);
       } else { alert(respData.message || 'Ошибка'); btn.innerText = 'Сохранить изменения'; btn.disabled = false; }
-    }
-
-    function formatPickerDateToRu(iso) { const p = (iso || '').split('-'); const m = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']; return p.length === 3 ? `${Number(p[2])} ${m[Number(p[1]) - 1] || ''}` : iso; }
-    function openDirectGradeBookModal() {
-      const now = new Date(); document.getElementById('dg-date-picker').value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-      const subjSet = new Set(); allItems.forEach(i => { if (i['Предмет']) subjSet.add(i['Предмет']); }); allGrades.forEach(g => { if (g['Предмет']) subjSet.add(g['Предмет']); });
-      const dl = document.getElementById('dg-subjects-datalist'); dl.innerHTML = ''; Array.from(subjSet).sort().forEach(s => { const o = document.createElement('option'); o.value = s; dl.appendChild(o); });
-      document.getElementById('dg-subject-input').value = ''; loadExistingDirectGrades(); document.getElementById('direct-grades-modal').classList.add('open');
-    }
-    function closeDirectGradeBookModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('direct-grades-modal').classList.remove('open'); }
-
-    function loadExistingDirectGrades() {
-      const targetClass = normalizeClassStr(currentUser ? currentUser.className : '8А');
-      const container = document.getElementById('dg-students-list'); container.innerHTML = '';
-      allStudents.filter(s => normalizeClassStr(s['Класс'] || '') === targetClass && String(s['Роль'] || 'student').toLowerCase() !== 'teacher').forEach(st => {
-        const name = String(st['Имя'] || st['ФИО'] || '').trim();
-        const row = document.createElement('div'); row.className = 'grades-table-row';
-        row.innerHTML = `<span>${name}</span><select class="grade-select dg-grade-select" data-student="${name}"><option value="">—</option><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="Н">Н</option></select>`;
-        container.appendChild(row);
-      });
-    }
-
-    async function submitDirectGrades() {
-      const subject = document.getElementById('dg-subject-input').value.trim(), isoVal = document.getElementById('dg-date-picker').value;
-      if (!isoVal || !subject) { alert('Выберите дату и укажите предмет'); return; }
-      const gradesData = []; document.querySelectorAll('.dg-grade-select').forEach(sel => { if (sel.value) gradesData.push({ studentName: sel.getAttribute('data-student'), grade: sel.value }); });
-      if (!gradesData.length) { alert('Выберите хотя бы одну оценку'); return; }
-      const btn = document.getElementById('dg-save-btn'); btn.innerText = 'Сохранение...'; btn.disabled = true;
-      const targetClass = normalizeClassStr(currentUser ? currentUser.className : '8А'), ruDate = formatPickerDateToRu(isoVal), baseWeight = safeNum(document.getElementById('dg-weight-select').value, 5);
-      const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'saveGrades', auth: savedAuth, className: targetClass, subject, date: ruDate, weight: baseWeight, grades: gradesData }) });
-      const respData = await res.json();
-      if (respData.status === 'success') {
-        gradesData.forEach(item => allGrades.push({ 'Дата': ruDate, 'Класс': targetClass, 'Предмет': subject, 'Ученик': item.studentName, 'Оценка': item.grade, 'Вес': item.grade === 'Н' ? 0 : baseWeight, 'Выставил': currentUser ? currentUser.name : '' }));
-        syncSnapshotFromMemory(); btn.innerText = 'Сохранено! ✓'; setTimeout(() => { closeDirectGradeBookModal(); btn.innerText = 'Сохранить оценки'; btn.disabled = false; renderLessons(); }, 700);
-      } else { alert(respData.message || 'Ошибка'); btn.innerText = 'Сохранить оценки'; btn.disabled = false; }
-    }
-
-    function openGradeBookModal() {
-      if (!currentTeacherLessonItem) return;
-      const targetClass = normalizeClassStr(currentTeacherLessonItem['Класс'] || (currentUser ? currentUser.className : '8А'));
-      document.getElementById('grades-lesson-header').innerText = `${currentTeacherLessonItem['Предмет'] || ''} (${targetClass})`;
-      const container = document.getElementById('grades-students-list'); container.innerHTML = '';
-      allStudents.filter(s => normalizeClassStr(s['Класс'] || '') === targetClass && String(s['Роль'] || 'student').toLowerCase() !== 'teacher').forEach(st => {
-        const name = String(st['Имя'] || st['ФИО'] || '').trim();
-        const row = document.createElement('div'); row.className = 'grades-table-row';
-        row.innerHTML = `<span>${name}</span><select class="grade-select" data-student="${name}"><option value="">—</option><option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="Н">Н</option></select>`;
-        container.appendChild(row);
-      });
-      document.getElementById('grades-modal').classList.add('open');
-    }
-    function closeGradeBookModal(e) { if (e && e.target !== e.currentTarget && !e.target.classList.contains('close-btn')) return; document.getElementById('grades-modal').classList.remove('open'); }
-
-    async function submitGrades() {
-      const gradesData = []; document.querySelectorAll('.grade-select:not(.dg-grade-select)').forEach(sel => { if (sel.value) gradesData.push({ studentName: sel.getAttribute('data-student'), grade: sel.value }); });
-      if (!gradesData.length) { alert('Выберите хотя бы одну оценку'); return; }
-      const btn = document.getElementById('save-grades-btn'); btn.innerText = 'Сохранение...'; btn.disabled = true;
-      const targetClass = normalizeClassStr(currentTeacherLessonItem['Класс'] || (currentUser ? currentUser.className : '8А')), subject = document.getElementById('t-edit-subject').value.trim(), date = cleanDateStr(currentTeacherLessonItem['Дата'] || selectedDateInfo.padded), baseWeight = safeNum(document.getElementById('grade-weight-select').value, 5);
-      await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'saveGrades', auth: savedAuth, className: targetClass, subject, date, weight: baseWeight, grades: gradesData }) });
-      gradesData.forEach(item => allGrades.push({ 'Дата': date, 'Класс': targetClass, 'Предмет': subject, 'Ученик': item.studentName, 'Оценка': item.grade, 'Вес': item.grade === 'Н' ? 0 : baseWeight, 'Выставил': currentUser ? currentUser.name : '' }));
-      syncSnapshotFromMemory(); btn.innerText = 'Сохранено! ✓'; setTimeout(() => { closeGradeBookModal(); btn.innerText = 'Сохранить оценки'; btn.disabled = false; renderLessons(); }, 700);
     }
 
     function switchWeek(w) { currentWeekIndex = w; updateWeekButtons(); selectedDateInfo = w === 0 ? twoWeeks[0] : twoWeeks[7]; renderDaysGrid(); renderLessons(); }
